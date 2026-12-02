@@ -1,0 +1,860 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>USTHB — Architectural Campus Model</title>
+<style>
+:root{--ink:#28312f;--muted:#72766e;--glass:rgba(250,247,239,.94);--line:rgba(66,57,45,.16);--green:#3d6755;--mint:#e2eadc;--gold:#c68b56}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;font-family:Inter,"Segoe UI",Tahoma,Arial,sans-serif;color:var(--ink);background:#e9e3d7}
+#scene{position:absolute;inset:0}canvas{display:block}
+.topbar{position:absolute;top:16px;left:16px;right:16px;display:flex;gap:10px;align-items:center;z-index:5;pointer-events:none}
+.brand,.search,.pill,.panel,.tool{background:var(--glass);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.76);box-shadow:0 8px 24px #39372c18}
+.brand{pointer-events:auto;border-radius:12px;padding:10px 14px;display:flex;align-items:center;gap:10px;min-width:190px}
+.logo{width:36px;height:36px;border-radius:10px;background:linear-gradient(145deg,#385e50,#76927b);display:grid;place-items:center;color:white;font-weight:900}
+.brand b{display:block;font-size:14px;letter-spacing:.5px}.brand small{color:var(--muted);font-size:10px}
+.search{pointer-events:auto;flex:1;border-radius:16px;display:flex;align-items:center;padding:0 14px;gap:8px;max-width:560px}
+.search input{border:0;outline:0;background:transparent;width:100%;height:46px;font-size:14px;color:var(--ink)}
+.top-actions{margin-inline-start:auto;display:flex;gap:8px;pointer-events:auto}
+.pill{border-radius:10px;padding:10px 14px;font-size:12px;font-weight:700;cursor:pointer;color:#385748}
+.pill.active{background:#3d6755;color:white}
+.side{position:absolute;top:82px;right:16px;bottom:86px;width:280px;z-index:4;display:flex;flex-direction:column;gap:10px;pointer-events:none}
+.panel{pointer-events:auto;border-radius:13px;padding:15px;overflow:auto}
+.panel h3{font-size:14px;margin:0 0 10px}.sub{font-size:11px;color:var(--muted);line-height:1.6}
+.sub a{color:#315b45}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:12px}
+.stat{background:#f0ede4;border-radius:9px;padding:9px 7px;text-align:center}.stat b{display:block;font-size:17px;color:var(--green)}.stat small{font-size:10px;color:var(--muted)}
+.categories{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chip{border:1px solid var(--line);background:#fbfaf6;border-radius:8px;padding:7px 10px;font-size:11px;cursor:pointer}
+.chip.selected{background:var(--mint);border-color:#b9c9b5;color:#315b45;font-weight:700}
+.results{display:flex;flex-direction:column;gap:5px;margin-top:9px}
+.place{border:0;background:#f2efe7;border-radius:8px;padding:9px 10px;display:flex;justify-content:space-between;align-items:center;text-align:right;cursor:pointer;color:var(--ink);font-size:12px}
+.place:hover{background:#e6e9df}.place small{color:var(--muted);font-size:10px}.place.room-result{background:#e2eadc;border:1px solid #b9c9b5}.place.room-result small{white-space:nowrap}.info .pill{text-decoration:none;display:inline-block;margin-top:8px}
+.bottom{position:absolute;bottom:14px;left:16px;right:16px;z-index:5;display:flex;align-items:end;justify-content:space-between;pointer-events:none}
+.info{pointer-events:auto;max-width:min(520px,calc(100% - 150px));background:var(--glass);backdrop-filter:blur(12px);border:1px solid white;border-radius:12px;padding:12px 16px;box-shadow:0 8px 24px #39372c18}
+.info strong{font-size:14px}.info p{font-size:11px;color:var(--muted);margin:5px 0 0;line-height:1.5}.info p a{color:#315b45;display:inline-block;margin-top:3px}
+.attribution{position:absolute;left:12px;bottom:67px;z-index:5;padding:5px 8px;border-radius:7px;background:rgba(250,247,239,.86);font-size:10px;color:var(--muted);direction:ltr}
+.attribution a{color:#315b45}
+.controls{display:flex;gap:7px;pointer-events:auto}.tool{width:43px;height:43px;border:0;border-radius:11px;font-size:18px;cursor:pointer;color:#385748}
+#toast{position:absolute;z-index:8;top:76px;left:50%;transform:translateX(-50%);background:#354a40;color:white;padding:9px 14px;border-radius:10px;font-size:12px;opacity:0;transition:.25s;pointer-events:none}
+#toast.show{opacity:1}
+.legend{display:flex;gap:12px;flex-wrap:wrap;margin-top:10px}.legend span{font-size:10px;color:var(--muted);display:flex;align-items:center;gap:5px}.dot{width:8px;height:8px;border-radius:3px;display:inline-block}
+.menuBtn{display:none;pointer-events:auto;width:44px;height:44px;border:0;border-radius:14px;font-size:20px;cursor:pointer;color:#174d37;background:var(--glass);backdrop-filter:blur(16px);box-shadow:0 8px 28px #1a3d2b18}
+.side{transition:transform .3s ease,opacity .3s}
+body.collapsed .side{transform:translateX(calc(100% + 30px));opacity:0;pointer-events:none}
+body.collapsed .side .panel{pointer-events:none}
+.closeSide{display:none;float:left;border:0;background:#eef4ef;border-radius:10px;width:30px;height:30px;cursor:pointer;font-size:15px}
+body.mobile .menuBtn,body.mobile .closeSide{display:block}
+body.mobile .side{top:auto;bottom:0;left:0;right:0;width:auto;max-height:62vh;padding:0 10px 10px;z-index:9}
+body.mobile .side .panel{border-radius:20px}
+body.mobile .side .panel:first-child{max-height:38vh}
+body.mobile.collapsed .side{transform:translateY(105%)}
+body.mobile .stats,body.mobile .sub:first-of-type{display:none}
+body.mobile .info{max-width:calc(100% - 140px)}
+body.mobile .brand>div:last-child{display:none}
+@media(max-width:760px){
+ .topbar{top:10px;left:10px;right:10px;flex-wrap:wrap}.brand{min-width:0;padding:7px 10px}.brand small{display:none}.logo{width:31px;height:31px}.search{order:3;flex-basis:100%;max-width:none}.search input{height:42px}.top-actions{margin-inline-start:auto}.top-actions .pill{padding:8px 10px}
+ .side{top:112px;right:10px;bottom:80px;width:min(230px,62vw)}.panel{padding:12px}.stats{gap:4px}.stat{padding:7px 3px}
+ .bottom{left:10px;right:10px;bottom:10px}.info{max-width:calc(100% - 145px);padding:10px 12px}.info p{font-size:10px}.tool{width:40px;height:40px}
+}
+</style>
+</head>
+<body>
+<div id="scene"></div>
+<div class="topbar">
+ <div class="brand"><div class="logo">U</div><div><b>USTHB — مجسم معماري</b><small>ARCHITECTURAL CAMPUS MODEL</small></div></div>
+ <div class="search">⌕ <input id="search" placeholder="ابحث عن قاعة مثل 102 أو R1 أو مدخل... / Search campus"></div>
+ <div class="top-actions"><button class="menuBtn" id="menuBtn" title="القائمة">☰</button><button class="pill" id="hybrid">GRID</button><button class="pill" id="labels">الأسماء</button></div>
+</div>
+<aside class="side">
+ <section class="panel">
+  <h3><button class="closeSide" id="closeSide">✕</button>استكشف الحرم الجامعي</h3>
+  <div class="sub">واجهات المباني بيضاء، والمدرجات والمسمع والريكتورات ومباني TP رمادي غامق <b>#55585A</b>. بلوكا الماستر بواجهة بيضاء سفلية وزجاج داكن في الجزء العلوي. <a href="https://www.usthb.dz/pages/-study-in-algeria" target="_blank" rel="noopener">الجامعة تنسب تصميم الحرم إلى Oscar Niemeyer</a>.</div>
+  <div class="sub">اكتب «مدخل» لإظهار البوابات المسجلة على الخريطة. الأشجار المسجلة في OpenStreetMap موضوعة على إحداثياتها؛ الإضافات البصرية تقريبية لأن مسح الأشجار غير مكتمل.</div>
+  <div class="stats"><div class="stat"><b>24</b><small>مدرجاً</small></div><div class="stat"><b>3D</b><small>عرض تفاعلي</small></div><div class="stat"><b>360°</b><small>استكشاف</small></div></div>
+  <div class="categories" id="categories">
+   <button class="chip selected" data-cat="all">الكل</button><button class="chip" data-cat="amphi">المدرجات</button><button class="chip" data-cat="block">الكتل</button><button class="chip" data-cat="faculty">الكليات</button><button class="chip" data-cat="tp">TP</button><button class="chip" data-cat="service">المرافق</button>
+  </div>
+  <div class="results" id="results"></div>
+ </section>
+ <section class="panel">
+  <h3>الملاحة</h3>
+  <div class="sub" id="routeText">اختر وجهة من القائمة، ثم اضغط «ابدأ المسار». يمكن تدوير المشهد وسحبه والتقريب بإصبعين.</div>
+  <div style="display:flex;gap:7px;margin-top:10px">
+   <button class="pill active" id="routeBtn">ابدأ المسار</button><button class="pill" id="clearBtn">مسح</button>
+  </div>
+  <div class="legend"><span><i class="dot" style="background:#e0a534"></i>مدرج</span><span><i class="dot" style="background:#3f74a8"></i>كتلة</span><span><i class="dot" style="background:#5aa0b8"></i>TP</span><span><i class="dot" style="background:#8a6fb8"></i>كلية</span><span><i class="dot" style="background:#3f9a6a"></i>مرفق</span></div>
+ </section>
+</aside>
+<div id="toast"></div>
+<div class="bottom">
+ <div class="info"><strong id="selectedName">USTHB — الحرم الجامعي</strong><p id="selectedDesc">اسحب لتدوير الخريطة · قرّب بإصبعين أو عجلة الفأرة · اضغط على أي مبنى لاختياره</p></div>
+ <div class="controls"><button class="tool" id="reset" title="إعادة العرض">⌂</button><button class="tool" id="zoomIn" title="تكبير">＋</button><button class="tool" id="zoomOut" title="تصغير">－</button></div>
+</div>
+<div class="attribution">البيانات الجغرافية: <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© مساهمو OpenStreetMap</a> · ODbL</div>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script src="usthb-map-data.js"></script>
+<script>
+const root=document.getElementById('scene');
+const scene=new THREE.Scene();{const c=document.createElement('canvas');c.width=2;c.height=256;const x=c.getContext('2d');const g=x.createLinearGradient(0,0,0,256);g.addColorStop(0,'#b9c5c1');g.addColorStop(.58,'#dedfd6');g.addColorStop(1,'#f1ecdf');x.fillStyle=g;x.fillRect(0,0,2,256);scene.background=new THREE.CanvasTexture(c);}
+const camera=new THREE.PerspectiveCamera(42,innerWidth/innerHeight,1,7000);camera.position.set(1300,1850,1550);
+const MOB=matchMedia('(pointer:coarse)').matches||innerWidth<900;const renderer=new THREE.WebGLRenderer({antialias:!MOB,powerPreference:'high-performance',logarithmicDepthBuffer:true});renderer.setPixelRatio(Math.min(devicePixelRatio,MOB?1.5:2));renderer.setSize(innerWidth,innerHeight);renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFShadowMap;renderer.shadowMap.autoUpdate=false;renderer.outputEncoding=THREE.sRGBEncoding;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=.95;root.appendChild(renderer.domElement);
+const controls=new THREE.OrbitControls(camera,renderer.domElement);controls.enableDamping=true;controls.dampingFactor=.18;controls.rotateSpeed=.45;controls.zoomSpeed=.7;controls.panSpeed=.6;controls.screenSpacePanning=false;controls.minPolarAngle=.1;controls.maxPolarAngle=Math.PI*.42;controls.minDistance=25;controls.maxDistance=3400;controls.target.set(80,0,-60);
+controls.addEventListener('change',()=>{const t=controls.target;const cx=THREE.MathUtils.clamp(t.x,-900,1050),cz=THREE.MathUtils.clamp(t.z,-920,800);if(cx!==t.x||cz!==t.z){camera.position.x+=cx-t.x;camera.position.z+=cz-t.z;t.x=cx;t.z=cz}t.y=0});
+scene.add(new THREE.HemisphereLight(0xf1eadb,0x77776b,.9));const sun=new THREE.DirectionalLight(0xffe6c6,1.25);sun.position.set(-300,700,300);sun.target.position.set(100,0,-80);scene.add(sun.target);sun.castShadow=true;sun.shadow.mapSize.set(MOB?2048:4096,MOB?2048:4096);sun.shadow.bias=-.0006;Object.assign(sun.shadow.camera,{left:-1200,right:1200,top:950,bottom:-950,far:3000});scene.add(sun);
+const slabTex=(()=>{const c=document.createElement('canvas');c.width=c.height=512;const x=c.getContext('2d');x.fillStyle='#8c8f90';x.fillRect(0,0,512,512);
+ for(let i=0;i<2;i++)for(let j=0;j<2;j++){const v=148+Math.floor(Math.random()*20);x.fillStyle='rgb('+v+','+(v+1)+','+(v+2)+')';x.fillRect(i*256+2,j*256+2,252,252);
+  for(let k=0;k<900;k++){const g=v-22+Math.random()*44;x.fillStyle='rgba('+g+','+g+','+g+',.30)';x.fillRect(i*256+2+Math.random()*252,j*256+2+Math.random()*252,1.6,1.6)}
+  x.strokeStyle='rgba(60,62,64,.55)';x.lineWidth=2;x.strokeRect(i*256+1,j*256+1,254,254)}
+ const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.encoding=THREE.sRGBEncoding;t.anisotropy=8;return t})();
+const grassTex=(()=>{const c=document.createElement('canvas');c.width=c.height=256;const x=c.getContext('2d');x.fillStyle='#87916a';x.fillRect(0,0,256,256);
+ for(let k=0;k<3200;k++){const r=Math.random();x.fillStyle=r<.18?'rgba(181,157,112,.32)':r<.5?'rgba(91,119,78,.30)':'rgba(166,169,116,.30)';x.fillRect(Math.random()*256,Math.random()*256,2+Math.random()*3,2+Math.random()*3)}
+ const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(3200/22,2600/22);t.encoding=THREE.sRGBEncoding;t.anisotropy=4;return t})();
+const facTex=(()=>{const c=document.createElement('canvas');c.width=c.height=256;const x=c.getContext('2d');x.fillStyle='#cfcac0';x.fillRect(0,0,256,256);
+ for(let k=0;k<2200;k++){const g=190+Math.random()*40;x.fillStyle='rgba('+g+','+g+','+(g-6)+',.35)';x.fillRect(Math.random()*256,Math.random()*256,1.5,1.5)}
+ const rr=(a,b,w,h,r)=>{x.beginPath();x.moveTo(a+r,b);x.arcTo(a+w,b,a+w,b+h,r);x.arcTo(a+w,b+h,a,b+h,r);x.arcTo(a,b+h,a,b,r);x.arcTo(a,b,a+w,b,r);x.closePath()};
+ [[22,22],[22,150]].forEach(([wx,wy])=>{x.fillStyle='#b9b3a7';rr(wx-8,wy-8,228,100,18);x.fill();x.fillStyle='#2a3a48';rr(wx,wy,212,84,12);x.fill();x.fillStyle='rgba(120,150,170,.35)';x.fillRect(wx+4,wy+4,204,24);x.strokeStyle='#c8c4ba';x.lineWidth=3;x.beginPath();x.moveTo(wx+106,wy);x.lineTo(wx+106,wy+84);x.moveTo(wx,wy+42);x.lineTo(wx+212,wy+42);x.stroke()});
+ const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.encoding=THREE.sRGBEncoding;t.anisotropy=8;return t})();
+const ground=new THREE.Mesh(new THREE.PlaneGeometry(3200,2600),new THREE.MeshStandardMaterial({map:grassTex,color:0xffffff,roughness:1}));const slabMat=new THREE.MeshStandardMaterial({map:slabTex,roughness:.95});ground.position.set(100,0,-80);ground.rotation.x=-Math.PI/2;ground.receiveShadow=true;scene.add(ground);
+const grid=new THREE.GridHelper(2400,120,0x5d8445,0x5d8445);grid.position.y=.03;grid.material.opacity=.12;grid.material.transparent=true;grid.visible=false;scene.add(grid);
+function mat(color,rough=.86){return new THREE.MeshStandardMaterial({color,roughness:rough})}
+const asphaltTex=(()=>{const c=document.createElement('canvas');c.width=c.height=256;const x=c.getContext('2d');x.fillStyle='#68706d';x.fillRect(0,0,256,256);for(let k=0;k<2600;k++){const g=76+Math.random()*32;x.fillStyle='rgba('+g+','+g+','+(g-2)+',.48)';x.fillRect(Math.random()*256,Math.random()*256,1.6,1.6)}const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.encoding=THREE.sRGBEncoding;t.anisotropy=8;return t})();
+const markTex=(()=>{const c=document.createElement('canvas');c.width=c.height=256;const x=c.getContext('2d');x.drawImage(asphaltTex.image,0,0);x.fillStyle='rgba(235,235,225,.9)';x.fillRect(0,126,128,4);x.fillRect(0,8,256,3);x.fillRect(0,245,256,3);const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.encoding=THREE.sRGBEncoding;t.anisotropy=8;return t})();
+const asphaltMat=new THREE.MeshStandardMaterial({map:asphaltTex,roughness:.95}),roadMarkMat=new THREE.MeshStandardMaterial({map:markTex,roughness:.95});asphaltMat.userData.tile=12;roadMarkMat.userData.tile=12;roadMarkMat.userData.fullV=1;slabMat.userData.tile=7;
+const roadMat=mat(0x58615e,.95),curbMat=mat(0xd0c8b7),walkMat=mat(0xd3cbb9),grassMat=mat(0x87916a),treeMat=mat(0x647a50),trunkMat=mat(0x80664f),waterMat=new THREE.MeshStandardMaterial({color:0x729d9a,roughness:.18,metalness:.12});
+const buildings=[],occ=[];
+const LABELS=[];function makeLabel(text,sc=2){const c=document.createElement('canvas');const x=c.getContext('2d');x.font='bold 40px Segoe UI, Arial';const w=Math.ceil(x.measureText(text).width)+40;c.width=w;c.height=64;x.font='bold 40px Segoe UI, Arial';x.fillStyle='rgba(255,255,255,.95)';x.beginPath();x.roundRect?x.roundRect(0,0,w,64,32):x.rect(0,0,w,64);x.fill();x.fillStyle='#1b2a24';x.textBaseline='middle';x.fillText(text,20,34);const t=new THREE.CanvasTexture(c);t.minFilter=THREE.LinearFilter;const s=new THREE.Sprite(new THREE.SpriteMaterial({map:t,depthTest:false,transparent:true}));s.visible=false;s.scale.set(w/64*sc,sc,1);s.renderOrder=10;s.userData={w:w/64,sc};LABELS.push(s);return s}
+function label(text,x,z,y=2,sc=1.4){const l=makeLabel(text,sc);l.position.set(x,y,z);scene.add(l);return l}
+function add(item){buildings.push(item);return item}
+const legacyStart=scene.children.length;
+// ---------- roads ----------
+function seg(a,b,w,m,y,hh){const L=Math.hypot(b[0]-a[0],b[1]-a[1]);const r=new THREE.Mesh(new THREE.BoxGeometry(L+w*.3,hh,w),m);if(m.userData.tile){const uv=r.geometry.attributes.uv,T=m.userData.tile;for(let i=8;i<12;i++)uv.setXY(i,uv.getX(i)*(L+w*.3)/T,m.userData.fullV?uv.getY(i):uv.getY(i)*w/T);uv.needsUpdate=true}r.position.set((a[0]+b[0])/2,y,(a[1]+b[1])/2);r.rotation.y=-Math.atan2(b[1]-a[1],b[0]-a[0]);r.receiveShadow=true;r.userData.road=1;scene.add(r)}
+const RECTS=[];function plaza(x0,z0,x1,z1,y=.07){const w=x1-x0,d=z1-z0,m=new THREE.Mesh(new THREE.BoxGeometry(w,.1,d),slabMat);const uv=m.geometry.attributes.uv;for(let i=8;i<12;i++)uv.setXY(i,uv.getX(i)*w/7,uv.getY(i)*d/7);uv.needsUpdate=true;m.position.set((x0+x1)/2,y,(z0+z1)/2);m.receiveShadow=true;m.userData.area=1;scene.add(m);RECTS.push([x0,z0,x1,z1])}
+const NAV=[];function R(pts,w=5){for(let i=0;i<pts.length-1;i++)NAV.push([pts[i],pts[i+1],w]);for(let i=0;i<pts.length-1;i++){seg(pts[i],pts[i+1],w+.8,curbMat,.05,.1);seg(pts[i],pts[i+1],w,w>=10?roadMarkMat:asphaltMat,.09,.12)}}
+function Wk(pts,w=3){for(let i=0;i<pts.length-1;i++)NAV.push([pts[i],pts[i+1],w]);for(let i=0;i<pts.length-1;i++){seg(pts[i],pts[i+1],w+.7,curbMat,.07,.16);seg(pts[i],pts[i+1],w,slabMat,.09,.08)}}
+function ring(x,z,r,w){const m=new THREE.Mesh(new THREE.RingGeometry(r-w/2,r+w/2,40),roadMat);m.rotation.x=-Math.PI/2;m.position.set(x,.13,z);m.userData.area=1;scene.add(m)}
+// ===== USTHB layout in real metres (x = screen right, z = screen down), read from the OSM screenshots =====
+const MXp=[[-900,-470],[-406,-543],[-177,-575],[60,-600],[261,-630],[506,-690]];
+const KRp=[[506,-690],[560,-600],[660,-410],[760,-200],[880,130],[914,215],[1000,470]];
+R(MXp,14);label('Route de Bab Ezzouar',-250,-555,3,1.8);
+R(KRp,18);label('Bd Kada Rezig',730,-290,3,1.8);
+R([[-900,440],[-300,445],[300,450],[1000,470]],18);label("Bd de l'Université",-200,443,3,1.8);
+R([[-12,-585],[-12,-340]],8);ring(-12,-590,16,5);Wk([[-12,-340],[-12,200]],4);
+NAV.push([[-337,-234],[300,-234]]);Wk([[-337,-234],[-182,-234]],5);
+R([[-260,33],[217,33]],6);label('Chemin des classes',-20,33,2,1.3);ring(217,29,14,5);
+R([[217,29],[170,110],[145,170],[120,195]],6);
+R([[-110,200],[-3,200],[120,195],[400,200],[700,205],[914,215]],7);
+[[[-100,-234],[-100,-90]],[[90,-234],[90,-90]],[[-100,33],[-100,200]],[[90,33],[90,200]],[[-100,-90],[-100,33]],[[90,-90],[90,33]]].forEach(p=>Wk(p,4));
+Wk([[-365,-420],[-365,60]],4);Wk([[-365,60],[-260,60]],4);Wk([[-257,33],[-257,190]],4);Wk([[-365,-100],[-600,-100]],4);Wk([[-480,-100],[-480,60]],4);
+Wk([[196,-471],[301,-321],[307,-175],[217,-16],[217,29]],3);
+Wk([[300,-234],[560,-234]],5);Wk([[560,-234],[600,-200]],4);Wk([[560,-234],[585,-106],[690,-10],[690,205]],5);Wk([[613,92],[613,205]],4);
+Wk([[307,-175],[400,-100],[369,-40],[329,30],[217,29]],5);Wk([[301,-321],[392,-300]],4);
+plaza(-190,-300,310,-214);plaza(-138,18,138,56);
+// ---------- generic building ----------
+function building(id,name,cat,x,z,w,d,h,rot=0,desc='',roofC){const g=new THREE.Group();
+ const colr=roofC||0xb57b58;
+ const base=new THREE.Mesh(new THREE.BoxGeometry(w+1.4,.25,d+1.4),mat(0xb9b4a8));base.position.y=.13;base.receiveShadow=true;g.add(base);
+ const fm=new THREE.MeshStandardMaterial({map:facTex,roughness:.92,color:{faculty:0xe2dacb,block:0xece6da,tp:0xf2efe6}[cat]||0xffffff});const body=new THREE.Mesh(new THREE.BoxGeometry(w-.4,h,d-.4),fm);{const uv=body.geometry.attributes.uv,vb=Math.max(1,Math.round(h/6));for(let f=0;f<6;f++){const len=f<2?d-.4:w-.4;for(let i=f*4;i<f*4+4;i++){if(f===2||f===3)uv.setXY(i,.02,.02);else uv.setXY(i,uv.getX(i)*Math.max(1,Math.round(len/6)),uv.getY(i)*vb)}}uv.needsUpdate=true}body.position.y=.25+h/2;body.castShadow=true;body.receiveShadow=true;g.add(body);
+ const roof=new THREE.Mesh(new THREE.BoxGeometry(w,.55,d),mat(colr,.6));roof.position.y=.25+h+.27;roof.castShadow=true;g.add(roof);
+ g.position.set(x,0,z);g.rotation.y=rot;scene.add(g);occ.push({x,z,r:Math.max(w,d)/2+2});
+ const l=name?label(name,x,z,h+2.6,cat==='faculty'?1.6:1.0):null;return add({id,name,category:cat,x,z,desc:desc||name,group:g,label:l||{visible:true}})}
+function lot(id,name,x,z,w,d,rot=0,desc){const g=new THREE.Group();const p=new THREE.Mesh(new THREE.BoxGeometry(w,.1,d),mat(0x6f777b));p.position.y=.14;p.receiveShadow=true;g.add(p);
+ for(let k=-w/2+1.5;k<=w/2-1.2;k+=2.4)[-1,1].forEach(sd=>{const ln=new THREE.Mesh(new THREE.BoxGeometry(.15,.05,d*.3),mat(0xffffff));ln.position.set(k,.21,sd*d*.27);g.add(ln)});
+ g.position.set(x,0,z);g.rotation.y=rot;scene.add(g);occ.push({x,z,r:Math.max(w,d)/2});return add({id,name,category:'service',x,z,desc,group:g,label:label('P  '+name,x,z,2.6,1.3)})}
+function gate(id,name,x,z,rot,desc){const g=new THREE.Group();const gm=mat(0x176b4b);[-4,4].forEach(o=>{const p=new THREE.Mesh(new THREE.BoxGeometry(1,5,1),gm);p.position.set(o,2.5,0);p.castShadow=true;g.add(p)});const t=new THREE.Mesh(new THREE.BoxGeometry(9,1,1),gm);t.position.y=5.2;g.add(t);g.position.set(x,0,z);g.rotation.y=rot;scene.add(g);return add({id,name,category:'service',x,z,desc,group:g,label:label(name,x,z,8,1.6)})}
+
+// ---------- NORTH: entrance, Rectorat, lakes, auditorium ----------
+gate('entree','Entrée principale',-12,-598,0,'المدخل الرئيسي من Route de Bab Ezzouar — رئاسة الجامعة على يمين الطريق، والمسمع مقابلها.');
+lot('pk-n1','Parking',-151,-537,44,16,-.12,'موقف السيارات عند المدخل الرئيسي.');lot('pk-n2','Parking',-42,-526,32,18,-.12,'موقف السيارات عند المدخل الرئيسي.');
+function arcadeNS(id,name,x,z,len,dep,h,desc){const g=new THREE.Group();const con=mat(0xb4ad9f,.95);const gl=new THREE.Mesh(new THREE.BoxGeometry(dep-1.6,h-1,len-1),new THREE.MeshStandardMaterial({color:0x2b3d4c,roughness:.1,metalness:.6}));gl.position.y=(h-1)/2;g.add(gl);
+ const top=new THREE.Mesh(new THREE.BoxGeometry(dep,1,len),con);top.position.y=h-.5;top.castShadow=true;g.add(top);const n=Math.round(len/5);
+ for(let i=0;i<=n;i++){const zz=-len/2+i*len/n;[-1,1].forEach(sd=>{const c=new THREE.Mesh(new THREE.BoxGeometry(.7,h-1,.7),con);c.position.set(sd*(dep/2-.35),(h-1)/2,zz);c.castShadow=true;g.add(c);
+  if(i<n){const a=new THREE.Mesh(new THREE.TorusGeometry(len/n/2,.35,6,16,Math.PI),con);a.rotation.y=Math.PI/2;a.position.set(sd*(dep/2-.35),h-1.4-len/n/2*.6,zz+len/n/2);a.scale.y=.6;g.add(a)}})}
+ g.position.set(x,0,z);scene.add(g);occ.push({x,z,r:len/2});return add({id,name,category:'service',x,z,desc,group:g,label:label(name,x,z,h+2.6)})}
+arcadeNS('rect','Rectorat',-90,-387,124,28,12,'رئاسة الجامعة (Rectorat) — على يمينك عند الدخول من المدخل الرئيسي.');
+building('annex','Annexe Rectorat','service',-132,-403,28,190,10,0,'ملحقة رئاسة الجامعة (Annexe Rectorat).',0xc0503a);
+function water(pts,y=.2){const sh=new THREE.Shape();pts.forEach((p,i)=>i?sh.lineTo(p[0],-p[1]):sh.moveTo(p[0],-p[1]));const rim=new THREE.Mesh(new THREE.ShapeGeometry(sh),mat(0xf3eee0));rim.rotation.x=-Math.PI/2;rim.position.y=y-.04;rim.scale.set(1.04,1.04,1);rim.userData.area=1;scene.add(rim);const m=new THREE.Mesh(new THREE.ShapeGeometry(sh),waterMat);m.rotation.x=-Math.PI/2;m.position.y=y;m.userData.area=1;scene.add(m)}
+water([[6,-474],[66,-474],[66,-440],[6,-440]]);label('Petit lac',36,-457,2,1.2);occ.push({x:36,z:-457,r:34});
+water([[7,-414],[36,-414],[36,-366],[50,-340],[72,-318],[72,-267],[-3,-267],[-3,-300],[20,-320],[7,-350]]);label('Grand lac',30,-300,2,1.2);occ.push({x:30,z:-340,r:55});
+{const ax=63,az=-401,g=new THREE.Group(),cm=new THREE.MeshStandardMaterial({color:0xc9bfae,roughness:.95,flatShading:true});
+ const shp=new THREE.Shape();[[-44,-13],[44,-19],[44,19],[-44,15]].forEach((q,i)=>i?shp.lineTo(q[0],-q[1]):shp.moveTo(q[0],-q[1]));
+ const geo=new THREE.ExtrudeGeometry(shp,{depth:1,bevelEnabled:false});geo.rotateX(-Math.PI/2);const pos=geo.attributes.position,hL=7,hH=15;
+ for(let i=0;i<pos.count;i++){if(pos.getY(i)>.5)pos.setY(i,hL+(hH-hL)*((pos.getX(i)+44)/88))}geo.computeVertexNormals();
+ const body=new THREE.Mesh(geo,cm);body.castShadow=true;body.receiveShadow=true;g.add(body);
+ for(let k=0;k<12;k++){const x=-40+k*7.3,hh=hL+(hH-hL)*((x+44)/88)-.8,ze=15+(x+44)/88*4;const rb=new THREE.Mesh(new THREE.BoxGeometry(2.2,hh,3.4),cm);rb.position.set(x,hh/2,ze+.8);rb.rotation.x=-.28;rb.castShadow=true;g.add(rb)}
+ const tr=new THREE.Mesh(new THREE.BoxGeometry(90,.3,7),new THREE.MeshStandardMaterial({color:0xcfc9bb,roughness:.95}));tr.position.set(0,.2,25);tr.receiveShadow=true;g.add(tr);
+ g.position.set(ax,0,az);g.rotation.y=-.09;scene.add(g);occ.push({x:ax,z:az,r:50});
+ add({id:'auditorium',name:'Auditorium — المسمع (qat mhadrat)',category:'service',x:ax,z:az,desc:'المسمع (Salle des conférences) — شبه منحرف مساحته 3276 م² وقاعة بـ 1800 مقعد، سقف مائل وواجهة بدعامات خرسانية مثلثة تطل على البحيرة.',group:g,label:label('Auditorium — المسمع (qat mhadrat)',ax,az,19,1.4)})}
+// ---------- WEST: Village universitaire, Maison de la science, Omnisport ----------
+{const x=-260,z=-215,W=155,D=171,th=24;const g=new THREE.Group();[[0,-D/2+th/2,W,th],[0,D/2-th/2,W,th],[-W/2+th/2,0,th,D],[W/2-th/2,0,th,D]].forEach(([a,b,w,d])=>{const m=new THREE.Mesh(new THREE.BoxGeometry(w,12,d),mat(0xf7f4ee,.7));m.position.set(a,6,b);m.castShadow=true;m.receiveShadow=true;g.add(m);const r=new THREE.Mesh(new THREE.BoxGeometry(w+.3,.6,d+.3),mat(0xd08a2e,.6));r.position.set(a,12.3,b);g.add(r)});
+ const c=new THREE.Mesh(new THREE.CircleGeometry(30,32),grassMat);c.rotation.x=-Math.PI/2;c.position.y=.12;g.add(c);g.position.set(x,0,z);scene.add(g);occ.push({x,z,r:90});
+ add({id:'village',name:'Village universitaire',category:'service',x,z,desc:'القرية الجامعية (qryt aljamt) — منها يبدأ Passage couvert (le serpent). فيها مطعم الأساتذة ومكتب البريد.',group:g,label:label('Village universitaire',x,z,15,1.8)})}
+building('resto-ens','Restaurant des enseignants','service',-324,-224,14,12,6,0,'مطعم الأساتذة داخل القرية الجامعية.',0xe0a534);
+building('poste','Bureau d\'Algérie Poste USTHB','service',-301,-157,12,9,6,0,'مكتب البريد (Algérie Poste) داخل القرية الجامعية.',0x555d63);
+building('maison-sc','Maison de la science','service',-210,-432,52,60,10,0,'Maison de la science (byt allm).');
+building('omni','Salle omnisport','service',-300,-415,38,54,12,0,'القاعة متعددة الرياضات.');
+building('buv-nw','Buvette','service',-286,-358,8,6,3,0,'Buvette.',0xe0a534);
+// sports zone (west)
+function flat(id,name,x,z,w,d,col,desc){const m=new THREE.Mesh(new THREE.BoxGeometry(w,.3,d),mat(col,.95));m.position.set(x,.2,z);m.receiveShadow=true;scene.add(m);occ.push({x,z,r:Math.max(w,d)/2});
+ const e=new THREE.Mesh(new THREE.BoxGeometry(w-4,.34,d-4),mat(0xffffff,1));e.material.transparent=true;e.material.opacity=.0;m.add(e);
+ return add({id,name,category:'service',x,z,desc,group:{traverse:f=>f(m)},label:label(name,x,z,3,1.0)})}
+{const x=-448,z=-196;const g=new THREE.Group();const rr=(s,w,d,r)=>{const a=w/2,b=d/2;s.moveTo(-a+r,-b);s.lineTo(a-r,-b);s.quadraticCurveTo(a,-b,a,-b+r);s.lineTo(a,b-r);s.quadraticCurveTo(a,b,a-r,b);s.lineTo(-a+r,b);s.quadraticCurveTo(-a,b,-a,b-r);s.lineTo(-a,-b+r);s.quadraticCurveTo(-a,-b,-a+r,-b)};
+ const base=new THREE.Mesh(new THREE.BoxGeometry(86,.3,128),mat(0x7a9a52,.95));base.position.y=.2;base.receiveShadow=true;g.add(base);
+ const sh=new THREE.Shape();rr(sh,83,120,36);const hole=new THREE.Path();rr(hole,67,104,24);sh.holes.push(hole);const tg=new THREE.ExtrudeGeometry(sh,{depth:.12,bevelEnabled:false});tg.rotateX(-Math.PI/2);const tr=new THREE.Mesh(tg,mat(0xb5654a,.95));tr.position.y=.36;tr.receiveShadow=true;g.add(tr);
+ const pt=new THREE.Mesh(new THREE.BoxGeometry(66,.12,80),mat(0x4f9a3c,.95));pt.position.set(0,.36,-4);pt.receiveShadow=true;g.add(pt);
+ g.position.set(x,0,z);scene.add(g);occ.push({x,z,r:72});add({id:'terrain-foot',name:"Terrain football de l'USTHB",category:'service',x,z,desc:'ملعب كرة القدم بمضمار ألعاب القوى حوله (نحو 86×128 م).',group:g,label:label("Terrain football de l'USTHB",x,z,3,1.0)})}
+
+
+
+
+
+
+// ---------- PASSAGE COUVERT (le serpent) ----------
+{const x0=-182,x1=300,z=-234,L=x1-x0;const g=new THREE.Group();const con=mat(0xc2bba9,.95);
+ const p=new THREE.Mesh(new THREE.BoxGeometry(L,.12,6),mat(0xd6cfbf));p.position.y=.1;p.receiveShadow=true;g.add(p);
+ const v=new THREE.Mesh(new THREE.CylinderGeometry(3.2,3.2,L,20,1,true,0,Math.PI),con);v.material.side=THREE.DoubleSide;v.rotation.z=Math.PI/2;v.rotation.x=Math.PI/2;v.scale.set(1,1,.35);v.position.y=4.2;v.castShadow=true;g.add(v);
+ for(let q=-L/2;q<=L/2;q+=6){const c=new THREE.Mesh(new THREE.BoxGeometry(.6,4.2,.6),con);c.position.set(q,2.1,2.7);c.castShadow=true;g.add(c)}
+ g.position.set((x0+x1)/2,0,z);scene.add(g);add({id:'serpent',name:'Passage couvert — طريق الأفعى',category:'service',x:60,z,desc:'Passage couvert (le serpent) — ممر مسقوف طويل من القرية الجامعية إلى Bloc de liaison وكلية الهندسة المدنية. المكتبة على جانبه.',group:g,label:label('Passage couvert (le serpent) — طريق الأفعى',60,z,9,1.6)})}
+building('library','Bibliothèque de l\'USTHB','service',180,-180,78,68,10,0,'المكتبة المركزية — على جانب طريق الأفعى.');
+// ---------- AMPHI COMPLEX ----------
+function floorsEW(id,x,z,len,d,low,up){const g=new THREE.Group();const glass=new THREE.MeshStandardMaterial({color:0x26394a,roughness:.15,metalness:.6}),och=mat(0xb4aea1,.9);
+ const lo=new THREE.Mesh(new THREE.BoxGeometry(len,3.6,d-.8),glass);lo.position.y=1.8;lo.castShadow=true;g.add(lo);const sl=new THREE.Mesh(new THREE.BoxGeometry(len+.3,.4,d+.3),och);sl.position.y=3.8;g.add(sl);
+ const hi=new THREE.Mesh(new THREE.BoxGeometry(len,3.6,d-.8),glass);hi.position.y=5.8;hi.castShadow=true;g.add(hi);const rf=new THREE.Mesh(new THREE.BoxGeometry(len+.8,.6,d+.8),och);rf.position.y=7.9;rf.castShadow=true;g.add(rf);
+ for(let xx=-len/2+2;xx<=len/2-2;xx+=6)[-1,1].forEach(sd=>{const f=new THREE.Mesh(new THREE.BoxGeometry(.6,7.6,.6),och);f.position.set(xx,3.8,sd*(d/2-.1));f.castShadow=true;g.add(f)});
+ if(id==='bA'){const ym=mat(0xe2b01f,.7),cm=mat(0xaea899,.9);const yb=new THREE.Mesh(new THREE.BoxGeometry(len/2,7.2,.6),ym);yb.position.set(0,3.8,d/2-.1);yb.castShadow=true;g.add(yb);[-1,1].forEach(sd=>{const st=new THREE.Mesh(new THREE.BoxGeometry(16,.7,2.4),cm);st.position.set(sd*len*.375,1.9,d/2+1.2);st.rotation.z=-sd*.227;st.castShadow=true;g.add(st);const ld=new THREE.Mesh(new THREE.BoxGeometry(3.4,.5,2.6),cm);ld.position.set(sd*(len*.375-8),3.8,d/2+1.2);g.add(ld)})}
+ g.position.set(x,0,z);scene.add(g);occ.push({x,z,r:len/2});
+ add({id:id+'a',name:low+' (RDC)',category:'block',x,z,desc:low+' في الطابق الأرضي — الفردية (impaires) في النصف الغربي والزوجية (paires) في النصف الشرقي.',group:{traverse:f=>f(lo)},label:label(low+' · RDC',x-len/4,z,6.5,1.0)});
+ add({id:id+'b',name:up+' (1er étage)',category:'block',x,z,desc:up+' في الطابق الأول — الفردية (impaires) في النصف الغربي والزوجية (paires) في النصف الشرقي.',group:{traverse:f=>{f(hi);f(rf)}},label:label(up+' · 1er étage',x+len/4,z,10,1.0)})}
+floorsEW('bA',0,1,276,34,'Salles 100','Salles 200');label('Bloc de classes A — Ancien bloc (100–200)',0,1,14,1.5);
+floorsEW('bB',0,72,276,32,'Salles 300','Salles 400');label('Bloc de classes B — Nouveau bloc (300–400)',0,72,14,1.5);
+const tz=new THREE.Shape();tz.moveTo(-2.6,-2.6);tz.lineTo(2.6,-2.6);tz.lineTo(1.6,2.6);tz.lineTo(-1.6,2.6);tz.lineTo(-2.6,-2.6);
+const amphiMaterial=mat(0x55585a,.92);
+function amphi(n,x,z,flip){const g=new THREE.Group();const bg=new THREE.ExtrudeGeometry(tz,{depth:3,bevelEnabled:false});bg.rotateX(Math.PI/2);bg.translate(0,3,0);const b=new THREE.Mesh(bg,amphiMaterial);b.castShadow=true;b.receiveShadow=true;g.add(b);
+ const rg=new THREE.ExtrudeGeometry(tz,{depth:.5,bevelEnabled:false});rg.rotateX(Math.PI/2);rg.translate(0,3.5,0);g.add(new THREE.Mesh(rg,amphiMaterial));
+ g.scale.set(4,3.2,4.4);g.position.set(x,0,z);g.rotation.y=flip?Math.PI:0;scene.add(g);occ.push({x,z,r:12});add({id:'amphi-'+n,name:'Amphi '+n,category:'amphi',x,z,desc:'مدرج '+n+' — مجمع المدرجات (Bloc de classes A/B).',group:g,label:label('Amphi '+n,x,z,14,1.0)})}
+[['L',-115,-96],['K',-109,-66],['H',-90,-96],['G',-77,-66],['I',-67,-96],['F',-55,-66],['J',-45,-96],['A',22,-96],['E',35,-66],['B',46,-96],['D',61,-66],['C',70,-96]].forEach(([n,x,z])=>amphi(n,x,z,false));
+[['X',-122,143],['W',-92,158],['V',-88,128],['U',-66,158],['T',-60,128],['S',-42,158],['R',-34,128],['Z',30,158],['P',57,158],['O',76,128],['N',82,158],['M',110,143]].forEach(([n,x,z])=>amphi(n,x,z,true));
+building('musalla','Salle de prière — المصلى','service',-184,82,20,18,6,0,'مصلى الجامعة (Salle de prière USTHB) — غرب Bloc de classes B.',0x2f8f6a);
+building('chaufferie','Chaufferie centrale des blocs','service',-178,25,10,10,5,0,'المحطة الحرارية للمدرجات والقاعات.',0x666b70);
+building('buv-c','Buvette','service',-165,129,8,6,3,0,'Buvette.',0xe0a534);
+building('buv-c2','Buvette 1','service',-173,-88,8,6,3,0,'Buvette 1.',0xe0a534);
+lot('parking','Parking USTHB',215,125,100,110,.45,'موقف السيارات الكبير شرق مجمع المدرجات، مع محطة الحافلات.');
+building('bus','Station de bus','service',151,169,12,6,4,0,'محطة الحافلات.',0x2a6fb0);
+building('wc-n','WC','service',13,-81,8,6,3,0,'WC بين مجموعتي المدرجات الشمالية.',0x9aa5ad);building('wc-s','WC','service',42,143,8,6,3,0,'WC بين مجموعتي المدرجات الجنوبية.',0x9aa5ad);
+building('h1b','Hall TP N°1 · Bloc B — R1–R8 / E1–E8','tp',-76,305,100,18,8,0,'القاعات R1–R8 (الأرضي) وE1–E8 (الطابق) — مع WC.',0x9c8f7a);
+building('h2b','Hall TP N°2 · Bloc B’ — C1–C8 / D1–D8','tp',50,305,100,18,8,0,'القاعات C1–C8 (الأرضي) وD1–D8 (الطابق) — مع WC.',0x9c8f7a);
+building('ceil','Centre d\'enseignement intensif des langues (CEIL)','service',200,255,30,16,8,0,'مركز التعليم المكثف للغات (CEIL) — قرب مركز الأرشيف.');
+building('infirmerie','Infirmerie','service',200,285,16,12,5,0,'المستوصف (Infirmerie) — قرب مركز الأرشيف.',0xc0503a);
+building('archives','Centre des archives de l\'USTHB','service',158,213,20,16,6,0,'مركز الأرشيف.');
+lot('pk-s1','Parking',126,245,18,14,0,'موقف سيارات.');lot('pk-s2','Parking',166,237,18,14,0,'موقف سيارات.');lot('pk-s3','Parking',150,290,18,14,0,'موقف سيارات.');
+// residences south of the amphis
+[['h1c','Hall TP N°1 · Bloc C — TP Physique L1',-117,'TP de Physique L1 — الطابق: STU وSNV = TP INFO L1 · الأرضي: SM وST.'],['h1a','Hall TP N°1 · Bloc A — TP Chim/Biol L1',-34,'TP Chimie/Biologie L1 — الأرضي: SNV · الطابق: SM وST.'],['h2c','Hall TP N°2 · Bloc C’ — TP L2 et L3',8,'TP de L2 وL3 — كل التخصصات (Biologie, Électronique, Chimie, STU).'],['h2a','Hall TP N°2 · Bloc A’ — TP L2, L3, Master',92,'TP de L2 (VOM: GP, GC وINFO) وL3 وMaster — كل التخصصات.']].forEach(([id,n,x,d])=>building(id,n,'tp',x,250,28,90,15,0,d,0x9c8f7a));
+
+[[-76,245],[51,240]].forEach(([x,z])=>water([[x-8,z-8],[x+8,z-8],[x+8,z+8],[x-8,z+8]]));
+function masterU(id,name,x,z,info=''){const g=new THREE.Group(),lowerMat=mat(0xffffff,.86),upperMat=new THREE.MeshStandardMaterial({color:0x435364,roughness:.25,metalness:.16});
+ const box=(w,h,d,px,pz,ry=0)=>{const lowerHeight=h/2,lower=new THREE.Mesh(new THREE.BoxGeometry(w,lowerHeight,d),lowerMat),upper=new THREE.Mesh(new THREE.BoxGeometry(w,h-lowerHeight,d),upperMat);lower.position.set(px,lowerHeight/2,pz);upper.position.set(px,lowerHeight+(h-lowerHeight)/2,pz);[lower,upper].forEach(b=>{b.rotation.y=ry;b.castShadow=true;g.add(b)})};
+ box(120,12,20,0,0);box(18,12,60,-51,-35);box(18,12,60,51,-35);
+ for(let k=0;k<9;k++){const a=Math.PI*(k+.5)/9;box(14,9,18,Math.cos(a)*46,10+Math.sin(a)*38,a-Math.PI/2)}
+ g.position.set(x,0,z);scene.add(g);occ.push({x,z,r:70});return add({id,name,category:'service',x,z,desc:name+' — مبنى على شكل U جنوب مجمع المدرجات. '+info,group:g,label:label(name,x,z,16,1.2)})}
+masterU('master1','Bloc de master 1',-321,270,'بلوك الماستر 1.'||'Bloc C: TP Physique L1 · INFO L1 (SM وST). Bloc B: القاعات R1–R8 (الأرضي) وE1–E8 (الطابق). Bloc A: TP Chimie/Biologie L1 (SNV؛ SM وST).');masterU('master2','Bloc de master 2',-192,268,'بلوك الماستر 2.'||'Bloc C: TP L2 وL3 لكل التخصصات. Bloc B: القاعات C1–C8 وD1–D8. Bloc A: TP L2 (GP, GC, INFO) وL3 وMaster.');
+// TP halls (west of Blocs A/B) — positions approximate, not on the OSM map
+function hallU(n,x,z,info){const p=n==1?'':"'";building('h'+n+'c','Bloc C'+p,'tp',x,z-11,24,5,4.5,0,info[0]);building('h'+n+'a','Bloc A'+p,'tp',x,z+11,24,5,4.5,0,info[2]);building('h'+n+'b','Bloc B'+p,'tp',x-13,z,5,27,4.5,0,info[1]);label('Hall de TP N°'+n,x,z,3,1.3)}
+
+
+
+// ---------- EAST: faculties ----------
+building('civil','Faculté de Génie Civil','faculty',425,-234,217,26,14,0,'كلية الهندسة المدنية — في نهاية طريق الأفعى بعد Bloc de liaison.');
+[['fgmgp','Faculté de Génie Mécanique et Génie des Procédés',324,-503],['earth','Faculté des Sciences de la Terre (FSTGAT)',365,-444],['elec','Faculté de Génie Électrique',404,-385]].forEach(([id,n,x,z])=>building(id,n,'faculty',x,z,228,28,14,.55,n));
+[['phys','Faculté de Physique',419,-97],['chem','Faculté de Chimie',381,-33],['bio','Faculté des Sciences Biologiques',341,37]].forEach(([id,n,x,z])=>building(id,n,'faculty',x,z,226,28,14,-.56,n));
+{const x=471,z=-331;const g=new THREE.Group();const tt=new THREE.Mesh(new THREE.TorusGeometry(14,5,10,40),mat(0xf7f4ee,.7));tt.rotation.x=Math.PI/2;tt.position.y=5;tt.castShadow=true;g.add(tt);const r=new THREE.Mesh(new THREE.RingGeometry(9,19.5,40),mat(0x2fa3b3,.6));r.rotation.x=-Math.PI/2;r.position.y=10.3;g.add(r);g.position.set(x,0,z);scene.add(g);occ.push({x,z,r:22});
+ add({id:'cri',name:'Centre de calcul (CRI)',category:'service',x,z,desc:'مركز الحساب — مبنى دائري شرق كلية الهندسة الكهربائية.',group:g,label:label('Centre de calcul (CRI)',x,z,14,1.2)})}
+building('plateau','Plateau technique des analyses physico-chimiques','service',382,-598,40,30,8,0,'Plateau technique des analyses physico-chimiques.');
+building('docmeca','Service de gestion du fond documentaire (génie mécanique)','service',200,-440,16,14,6,0,'مصلحة التوثيق — الهندسة الميكانيكية.');
+{const P=[[196,-471],[301,-321],[307,-175],[217,-16]];const g=new THREE.Group();const con=mat(0xc2bba9,.95);
+ for(let s=0;s<P.length-1;s++){const a=P[s],b=P[s+1],L=Math.hypot(b[0]-a[0],b[1]-a[1]);const sg=new THREE.Group();
+  const fl=new THREE.Mesh(new THREE.BoxGeometry(L,.12,7),mat(0xd6cfbf));fl.position.y=.1;fl.receiveShadow=true;sg.add(fl);
+  const v=new THREE.Mesh(new THREE.CylinderGeometry(3.4,3.4,L,20,1,true,0,Math.PI),con);v.material.side=THREE.DoubleSide;v.rotation.z=Math.PI/2;v.rotation.x=Math.PI/2;v.scale.set(1,1,.35);v.position.y=4.2;v.castShadow=true;sg.add(v);
+  for(let q=-L/2+3;q<=L/2-3;q+=6)[-1,1].forEach(sd=>{const c=new THREE.Mesh(new THREE.BoxGeometry(.6,4.2,.6),con);c.position.set(q,2.1,sd*2.9);c.castShadow=true;sg.add(c)});
+  sg.position.set((a[0]+b[0])/2,0,(a[1]+b[1])/2);sg.rotation.y=-Math.atan2(b[1]-a[1],b[0]-a[0]);g.add(sg)}
+ scene.add(g);add({id:'passage-fac',name:'Passage couvert des facultés (Bloc de liaison) — ممر مغطى',category:'service',x:307,z:-200,desc:'ممر مغطى مثل طريق الأفعى أمام الكليات: من كلية الهندسة الميكانيكية وهندسة الطرائق إلى كلية العلوم البيولوجية.',group:g,label:label('Bloc de liaison — passage couvert des facultés',307,-200,9,1.6)})}
+building('maths','Faculté de Mathématiques','faculty',617,-418,60,36,14,0,'كلية الرياضيات (مع إدارة الكلية) — قرب Bd Kada Rezig.');
+building('blocB','Bloc pédagogique B','faculty',574,-441,30,20,10,0,'Bloc pédagogique B.');
+building('info','Faculté d\'Informatique','faculty',635,-240,40,100,14,0,'كلية الإعلام الآلي — جنوب كلية الرياضيات.');
+building('conf','Salle de conférence','service',617,-159,22,16,8,0,'قاعة المحاضرات بجانب كلية الإعلام الآلي.');
+building('buv-e','Buvette','service',587,-106,8,6,3,0,'Buvette.',0xe0a534);
+building('halltech','Hall Technologique','tp',700,20,45,90,12,0,'Hall technologie — قرب Bd Kada Rezig.');
+building('cryo','Annexes + Cryogénie (les ateliers)','service',613,92,24,30,8,0,'Annexes + Cryogénie (les ateliers).');
+building('magbio','Magasin de biologie','service',620,134,16,14,5,0,'Magasin de biologie.');
+building('chalets','Chalets Génie Civil + salles de dessin','service',580,161,30,24,5,0,'Chalets génie civil + salles de dessin.',0x3f9a6a);
+gate('entree-bd2','Entrée Bd Kada Rezig (Facultés)',752,-192,-1.1,'مدخل من Bd Kada Rezig نحو الكليات الشرقية.');Wk([[585,-106],[752,-192]],5);
+gate('entree-bd','Entrée Bd Kada Rezig',925,216,Math.PI/2,'مدخل من Bd Kada Rezig — الطريق الشرقي يؤدي إلى Hall Technologique والكليات.');
+lot('pk-e1','Parking',730,-190,12,120,.3,'موقف سيارات على Bd Kada Rezig.');lot('pk-e2','Parking',730,60,12,60,.3,'موقف سيارات على Bd Kada Rezig.');
+NAV.push([[914,215],[925,216]]);
+
+// ---------- trees ----------
+function distSeg(px,pz,a,b){const dx=b[0]-a[0],dz=b[1]-a[1],L=dx*dx+dz*dz||1;const t=Math.max(0,Math.min(1,((px-a[0])*dx+(pz-a[1])*dz)/L));return Math.hypot(a[0]+t*dx-px,a[1]+t*dz-pz)}
+function lerpPoly(P,v,ix,iy){if(v<=P[0][ix])return P[0][iy];for(let i=1;i<P.length;i++)if(v<=P[i][ix]){const a=P[i-1],b=P[i],k=(v-a[ix])/((b[ix]-a[ix])||1);return a[iy]+(b[iy]-a[iy])*k}return P[P.length-1][iy]}
+function inCampus(x,z){if(z>425||x<-880)return false;if(z<lerpPoly(MXp,x,0,1)+25)return false;if(x>lerpPoly(KRp,z,1,0)-30)return false;return true}
+function free(x,z){if(!inCampus(x,z))return false;if(x<-365&&Math.random()>.15)return false;if(occ.some(o=>Math.hypot(x-o.x,z-o.z)<o.r+4))return false;if(RECTS.some(r=>x>r[0]-3&&x<r[2]+3&&z>r[1]-3&&z<r[3]+3))return false;for(const sg of NAV)if(distSeg(x,z,sg[0],sg[1])<(sg[2]||4)/2+3.6)return false;return true}
+const TP=[];
+NAV.forEach(([a,b])=>{const L=Math.hypot(b[0]-a[0],b[1]-a[1]);if(L<40)return;const nx=-(b[1]-a[1])/L,nz=(b[0]-a[0])/L;for(let t=10;t<L-10;t+=18){[-1,1].forEach(sd=>{const x=a[0]+(b[0]-a[0])*t/L+nx*sd*12,z=a[1]+(b[1]-a[1])*t/L+nz*sd*12;if(free(x,z)&&Math.random()<.7)TP.push([x,z,.9+Math.random()*.4])})}});
+for(let i=0;i<(MOB?900:1700);i++){const x=-880+Math.random()*1840,z=-640+Math.random()*1070;if(free(x,z))TP.push([x,z,.8+Math.random()*.6])}
+{const n=TP.length,d=new THREE.Object3D();
+ const trunk=new THREE.InstancedMesh(new THREE.CylinderGeometry(.22,.3,1,6),trunkMat,n);
+ const crown=new THREE.InstancedMesh(new THREE.IcosahedronGeometry(1,1),new THREE.MeshStandardMaterial({color:0xffffff,roughness:.9}),n);crown.castShadow=!MOB;
+ const cols=[0x4f7f3a,0x5d8f43,0x3f6e33,0x6b9a4a].map(c=>new THREE.Color(c));
+ TP.forEach(([x,z,k],i)=>{d.rotation.set(0,0,0);d.position.set(x,1.4*k*1.5/2,z);d.scale.set(k*1.6,k*2.8,k*1.6);d.updateMatrix();trunk.setMatrixAt(i,d.matrix);
+  d.position.set(x,k*4.6,z);d.rotation.y=Math.random()*6;d.scale.set(k*2.6,k*2.3,k*2.6);d.updateMatrix();crown.setMatrixAt(i,d.matrix);crown.setColorAt(i,cols[i%4])});
+ scene.add(trunk,crown)}
+{const Lp=[];NAV.forEach(([a,b,w])=>{if(w>6)return;const l=Math.hypot(b[0]-a[0],b[1]-a[1]);if(l<45)return;const nx=-(b[1]-a[1])/l,nz=(b[0]-a[0])/l,o=(w||4)/2+1.2;for(let t=15;t<l-10;t+=32){const x=a[0]+(b[0]-a[0])*t/l+nx*o,z=a[1]+(b[1]-a[1])*t/l+nz*o;if(inCampus(x,z)&&!RECTS.some(r=>x>r[0]&&x<r[2]&&z>r[1]&&z<r[3])&&!occ.some(q=>Math.hypot(x-q.x,z-q.z)<q.r))Lp.push([x,z])}});
+ const pole=new THREE.InstancedMesh(new THREE.CylinderGeometry(.12,.16,6,6),mat(0xaeb6bd,.5),Lp.length),head=new THREE.InstancedMesh(new THREE.BoxGeometry(1.5,.22,.5),mat(0xdfe5ea,.4),Lp.length),dm=new THREE.Object3D();
+ Lp.forEach(([x,z],i)=>{dm.position.set(x,3,z);dm.updateMatrix();pole.setMatrixAt(i,dm.matrix);dm.position.set(x+.5,6.1,z);dm.updateMatrix();head.setMatrixAt(i,dm.matrix)});scene.add(pole,head)}
+renderer.shadowMap.needsUpdate=true;
+
+if(!window.USTHB_MAP_DATA)throw new Error('تعذر تحميل بيانات خريطة OpenStreetMap المحلية.');
+const mapData=window.USTHB_MAP_DATA;
+scene.children.slice(legacyStart).forEach(o=>{if(!o.userData.keepVisible)o.visible=false});
+NAV.length=0;RECTS.length=0;
+const actualMeshes=[];
+function cleanRing(points){const ring=[];points.forEach(p=>{const prev=ring[ring.length-1];if(!prev||Math.hypot(p[0]-prev[0],p[1]-prev[1])>1e-3)ring.push(p)});if(ring.length>1&&Math.hypot(ring[0][0]-ring[ring.length-1][0],ring[0][1]-ring[ring.length-1][1])<=1e-3)ring.pop();if(ring.length<3)throw new Error('Invalid map polygon: fewer than three unique vertices.');return ring}
+function shapeFrom(points,holes=[]){const outer=cleanRing(points),s=new THREE.Shape();outer.forEach((p,i)=>i?s.lineTo(p[0],-p[1]):s.moveTo(p[0],-p[1]));s.closePath();holes.forEach(r=>{const ring=cleanRing(r),h=new THREE.Path();ring.forEach((p,i)=>i?h.lineTo(p[0],-p[1]):h.moveTo(p[0],-p[1]));h.closePath();s.holes.push(h)});return s}
+function polygonCenter(points){let area=0,x=0,z=0;for(let i=0;i<points.length;i++){const a=points[i],b=points[(i+1)%points.length],c=a[0]*b[1]-b[0]*a[1];area+=c;x+=(a[0]+b[0])*c;z+=(a[1]+b[1])*c}return Math.abs(area)<1e-6?[points[0][0],points[0][1]]:[x/(3*area),z/(3*area)]}
+function flatArea(points,material,y){const g=new THREE.ShapeGeometry(shapeFrom(points));g.rotateX(-Math.PI/2);const m=new THREE.Mesh(g,material);m.position.y=y;m.receiveShadow=true;scene.add(m);return m}
+const facadeFrames=[],facadeGlazing=[],arcadeFrames=[],arcadeGlazing=[],liaisonPiers=[],facultyPiers=[],serpentSupports=[],facadeTransform=new THREE.Object3D();
+function addFacadeInstance(target,x,y,z,rotation,width,height,depth){
+ facadeTransform.position.set(x,y,z);facadeTransform.rotation.set(0,rotation,0);facadeTransform.scale.set(width,height,depth);facadeTransform.updateMatrix();target.push(facadeTransform.matrix.clone())
+}
+function archShape(width,rise){
+ const radius=Math.min(width/2,rise*.48),springline=rise-radius,s=new THREE.Shape();s.moveTo(-width/2,0);s.lineTo(width/2,0);s.lineTo(width/2,springline);s.absarc(0,springline,radius,0,Math.PI,false);s.closePath();return s
+}
+const archFrameGeometry=(()=>{
+ const s=archShape(1,1),h=new THREE.Path();h.moveTo(-.41,0);h.lineTo(.41,0);h.lineTo(.41,.55);h.absarc(0,.55,.41,0,Math.PI,false);h.closePath();s.holes.push(h);
+ const g=new THREE.ExtrudeGeometry(s,{depth:.12,bevelEnabled:false,curveSegments:8});g.translate(0,0,-.06);return g
+})();
+const archGlassGeometry=new THREE.ShapeGeometry(archShape(.82,.88));
+function addArchInstance(target,x,y,z,rotation,width,height){
+ addFacadeInstance(target,x,y,z,rotation,width,height,1)
+}
+function beamBetween(start,end,width,depth,material){
+ const a=new THREE.Vector3(start[0],start[1],start[2]),b=new THREE.Vector3(end[0],end[1],end[2]),direction=b.clone().sub(a);
+ const mesh=new THREE.Mesh(new THREE.BoxGeometry(width,direction.length(),depth),material);mesh.position.copy(a.add(b).multiplyScalar(.5));mesh.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),direction.normalize());mesh.castShadow=true;scene.add(mesh)
+}
+flatArea(mapData.campus,new THREE.MeshStandardMaterial({color:0x89936c,roughness:1}),.015);
+mapData.water.forEach(w=>flatArea(w.p,waterMat,.08));
+const gateNames={
+ entree:{name:'المدخل الرئيسي — باب الزوار',desc:'مدخل الجامعة من جهة Route de Bab Ezzouar. موضع العلامة مأخوذ من بيانات OpenStreetMap.'},
+ 'entree-bd':{name:'مدخل شارع كادا رزيق',desc:'مدخل الجامعة من جهة Bd Kada Rezig. موضع العلامة مأخوذ من بيانات OpenStreetMap.'}
+};
+mapData.gates.forEach(g=>{
+ g.x=g.p[0];g.z=g.p[1];const info=gateNames[g.id]||{name:'مدخل — '+g.n,desc:'مدخل مسجل على خريطة OpenStreetMap.'};g.name=info.name;g.desc=info.desc+' ('+g.n+')';
+ const marker=new THREE.Group(),pinMat=new THREE.MeshBasicMaterial({color:0x28664d}),ring=new THREE.Mesh(new THREE.RingGeometry(4.5,6.5,28),new THREE.MeshBasicMaterial({color:0xe6b85c,side:THREE.DoubleSide}));
+ ring.rotation.x=-Math.PI/2;ring.position.y=.2;marker.add(ring);
+ const stem=new THREE.Mesh(new THREE.CylinderGeometry(.8,1,8.5,10),pinMat);stem.position.y=4.2;marker.add(stem);
+ const head=new THREE.Mesh(new THREE.SphereGeometry(3.2,14,10),pinMat);head.position.y=10.4;marker.add(head);
+ marker.position.set(g.x,0,g.z);scene.add(marker);g.marker=marker;g.markerParts=marker.children;
+ g.markerLabel=label(g.name,g.x-(g.id==='entree-bd'?38:0),g.z,16,1.7);g.markerLabel.userData.alwaysVisible=true;g.markerLabel.visible=true;
+ g.markerParts.forEach(part=>actualMeshes.push(part))
+});
+mapData.buildings.forEach(f=>{
+ const n=String(f.n||'').toLowerCase(),normalizedName=n.normalize('NFD').replace(/[\u0300-\u036f]/g,''),isAmphi=normalizedName.startsWith('amphitheatre')||/^amphi(?:\s|$)/.test(normalizedName),isLinkage=n==='bloc de liaison',isSerpent=/passage couvert.*serpent/.test(normalizedName),isFaculty=/facult/.test(normalizedName),isAuditorium=n==='auditorium',isRectorat=normalizedName==='rectorat',isClassroom=/bloc de classes|salles (impaires|paires)/.test(n);
+ const height=isSerpent?Math.max(.3,f.h-f.b):isAuditorium?18:isClassroom?Math.max(6.6,f.h-f.b):Math.max(2,f.h-f.b),g=new THREE.ExtrudeGeometry(shapeFrom(f.p,f.holes),{depth:height,bevelEnabled:false});
+ g.rotateX(-Math.PI/2);
+ if(isAuditorium){
+  const xs=f.p.map(p=>p[0]),minX=Math.min(...xs),span=Math.max(...xs)-minX||1,pos=g.attributes.position;
+  for(let i=0;i<pos.count;i++)if(pos.getY(i)>.5)pos.setY(i,6+12*(pos.getX(i)-minX)/span);
+  g.computeVertexNormals()
+ }
+ const darkFacade=isAmphi||isAuditorium||isRectorat,wall=mat(darkFacade?0x55585a:0xffffff,.94),roof=mat(darkFacade?0x55585a:0xffffff,.88);
+ const mesh=new THREE.Mesh(g,[wall,roof]);mesh.position.y=f.b+.06;mesh.castShadow=true;mesh.receiveShadow=true;mesh.userData.osmFeature=f;scene.add(mesh);
+ const area=f.p.reduce((sum,p,i)=>{const q=f.p[(i+1)%f.p.length];return sum+p[0]*q[1]-q[0]*p[1]},0);
+ const points=f.p.length>2&&f.p[0][0]===f.p[f.p.length-1][0]&&f.p[0][1]===f.p[f.p.length-1][1]?f.p.slice(0,-1):f.p;
+ const floors=isClassroom?2:Math.max(1,Math.min(7,Math.floor(height/3.4))),floorHeight=height/floors;
+ let longestEdge=null;
+ for(let i=0;i<points.length;i++){
+  const a=points[i],b=points[(i+1)%points.length],dx=b[0]-a[0],dz=b[1]-a[1],length=Math.hypot(dx,dz);
+  if(!longestEdge||length>longestEdge.length)longestEdge={a,b,dx,dz,length};
+  if(length<4.5)continue;
+  const nx=(area>0?dz:-dz)/length,nz=(area>0?-dx:dx)/length,rotation=Math.atan2(-dz,dx)+(area>0?Math.PI:0);
+  if(isSerpent){
+   const count=Math.floor(length/7);
+   for(let index=1;index<=count;index++){
+    const offset=length*index/(count+1),x=a[0]+dx/length*offset-nx*.45,z=a[1]+dz/length*offset-nz*.45;
+    addFacadeInstance(serpentSupports,x,(f.b+.04)/2,z,0,.42,f.b+.04,.42)
+   }
+  }else if(isLinkage||isClassroom){
+   const step=isLinkage?5.8:5.6,count=Math.floor(length/step),spacing=length/(count+1),bayWidth=Math.min(4.2,spacing*.82),levels=isClassroom?2:1;
+   for(let level=0;level<levels;level++)for(let index=1;index<=count;index++){
+    const offset=spacing*index,x=a[0]+dx/length*offset+nx*.08,z=a[1]+dz/length*offset+nz*.08,base=f.b+.12+level*floorHeight;
+    const archHeight=Math.min(isLinkage?3.5:2.9,floorHeight*.88);
+    addArchInstance(arcadeFrames,x,base,z,rotation,bayWidth,archHeight);
+    addArchInstance(arcadeGlazing,x+nx*.12,base+.06,z+nz*.12,rotation,bayWidth,archHeight*.94)
+   }
+   if(isLinkage&&f.b>0){
+    for(let offset=3.2;offset<length;offset+=6.2){
+     const x=a[0]+dx/length*offset+nx*.22,z=a[1]+dz/length*offset+nz*.22;
+     addFacadeInstance(liaisonPiers,x,f.b/2,z,rotation,.62,f.b,.62)
+    }
+   }
+  }else if(isFaculty&&length>25){
+   const bays=Math.max(2,Math.floor(length/5.8)),spacing=length/bays,windowWidth=Math.min(1.35,spacing*.34),windowHeight=Math.min(3.6,floorHeight*.82);
+   for(let level=0;level<floors;level++)for(let bay=0;bay<bays;bay++){
+    const offset=spacing*(bay+.5),x=a[0]+dx/length*offset+nx*.04,z=a[1]+dz/length*offset+nz*.04,y=f.b+.06+floorHeight*(level+.52);
+    addFacadeInstance(facadeFrames,x,y,z,rotation,windowWidth,windowHeight,.16);
+    addFacadeInstance(facadeGlazing,x+nx*.1,y,z+nz*.1,rotation,windowWidth*.78,windowHeight*.88,.06)
+   }
+   for(let joint=0;joint<=bays;joint++){
+    const offset=spacing*joint,x=a[0]+dx/length*offset+nx*.17,z=a[1]+dz/length*offset+nz*.17;
+    addFacadeInstance(facultyPiers,x,f.b+height/2,z,rotation,.48,height,.34)
+   }
+  }else if(isAuditorium&&length>25){
+   const count=Math.max(2,Math.floor(length/8)),spacing=length/(count+1),bayWidth=1.15,slitHeight=1.35;
+   for(let index=1;index<=count;index++){
+    const offset=spacing*index,x=a[0]+dx/length*offset+nx*.06,z=a[1]+dz/length*offset+nz*.06;
+    addArchInstance(arcadeFrames,x,.38,z,rotation,bayWidth,slitHeight);
+    addArchInstance(arcadeGlazing,x+nx*.1,.42,z+nz*.1,rotation,bayWidth*.82,slitHeight*.78)
+   }
+  }else{
+   const count=Math.min(16,Math.floor(length/3.8)),spacing=length/(count+1),windowWidth=Math.min(1.8,spacing*.58),windowHeight=Math.min(1.25,floorHeight*.46);
+   if(windowHeight<.45)continue;
+   for(let level=0;level<floors;level++)for(let index=1;index<=count;index++){
+    const offset=spacing*index,x=a[0]+dx/length*offset+nx*.04,z=a[1]+dz/length*offset+nz*.04,y=f.b+.06+floorHeight*(level+.52);
+    addFacadeInstance(facadeFrames,x,y,z,rotation,windowWidth,windowHeight,.14);
+    addFacadeInstance(facadeGlazing,x+nx*.09,y,z+nz*.09,rotation,windowWidth*.76,windowHeight*.72,.05);
+   }
+  }
+ }
+ if(isAuditorium&&longestEdge){
+  const {a,b,dx,dz,length}=longestEdge,nx=(area>0?dz:-dz)/length,nz=(area>0?-dx:dx)/length,span=Math.max(...f.p.map(p=>p[0]))-Math.min(...f.p.map(p=>p[0]))||1,minX=Math.min(...f.p.map(p=>p[0]));
+  const ribCount=Math.max(6,Math.floor(length/9)),ribMaterial=mat(0x55585a,.95);
+  for(let i=1;i<=ribCount;i++){
+   const t=i/(ribCount+1),x=a[0]+dx*t,z=a[1]+dz*t,top=6+12*(x-minX)/span;
+   beamBetween([x+nx*1.6,.35,z+nz*1.6],[x+nx*.16,top-.4,z+nz*.16],1.05,.8,ribMaterial)
+  }
+ }
+ if(isLinkage&&longestEdge&&f.b>0){
+  const {a,b,dx,dz,length}=longestEdge,nx=(area>0?dz:-dz)/length,nz=(area>0?-dx:dx)/length,tx=dx/length,tz=dz/length,rotation=Math.atan2(-dz,dx)+(area>0?Math.PI:0),run=17,steps=10,stairMaterial=mat(0xffffff,.94);
+  for(let i=0;i<steps;i++){
+   const offset=run-(i+.5)*run/steps,stair=new THREE.Mesh(new THREE.BoxGeometry(5,.36,run/steps+0.14),stairMaterial);
+   stair.position.set((a[0]+b[0])/2+nx*offset,(i+.5)*f.b/steps,(a[1]+b[1])/2+nz*offset);stair.rotation.y=rotation;stair.castShadow=true;stair.receiveShadow=true;scene.add(stair)
+  }
+  [-1,1].forEach(side=>beamBetween([(a[0]+b[0])/2+nx*run+tx*side*2.35,.35,(a[1]+b[1])/2+nz*run+tz*side*2.35],[(a[0]+b[0])/2+tx*side*2.35,f.b,(a[1]+b[1])/2+tz*side*2.35],.45,.45,stairMaterial))
+ }
+ const center=polygonCenter(f.p);
+ f.x=center[0];f.z=center[1];f.mesh=mesh;actualMeshes.push(mesh);
+ if(f.n)label(f.n,f.x,f.z,height+1,.75);
+});
+if(facadeFrames.length){
+ const frames=new THREE.InstancedMesh(new THREE.BoxGeometry(1,1,1),mat(0xffffff,.94),facadeFrames.length);
+ const glazing=new THREE.InstancedMesh(new THREE.BoxGeometry(1,1,1),new THREE.MeshStandardMaterial({color:0x435364,roughness:.28,metalness:.16}),facadeGlazing.length);
+ facadeFrames.forEach((matrix,i)=>frames.setMatrixAt(i,matrix));
+ facadeGlazing.forEach((matrix,i)=>glazing.setMatrixAt(i,matrix));
+ frames.instanceMatrix.needsUpdate=true;glazing.instanceMatrix.needsUpdate=true;
+ frames.receiveShadow=true;glazing.receiveShadow=true;scene.add(frames,glazing);
+}
+if(facultyPiers.length){
+ const piers=new THREE.InstancedMesh(new THREE.BoxGeometry(1,1,1),mat(0xeae5dc,.92),facultyPiers.length);
+ facultyPiers.forEach((matrix,i)=>piers.setMatrixAt(i,matrix));piers.instanceMatrix.needsUpdate=true;piers.castShadow=true;piers.receiveShadow=true;scene.add(piers)
+}
+if(serpentSupports.length){
+ const supports=new THREE.InstancedMesh(new THREE.BoxGeometry(1,1,1),mat(0xb9b4a8,.95),serpentSupports.length);
+ serpentSupports.forEach((matrix,i)=>supports.setMatrixAt(i,matrix));supports.instanceMatrix.needsUpdate=true;supports.castShadow=true;supports.receiveShadow=true;scene.add(supports)
+}
+if(arcadeFrames.length){
+ const frames=new THREE.InstancedMesh(archFrameGeometry,mat(0xffffff,.94),arcadeFrames.length);
+ const glazing=new THREE.InstancedMesh(archGlassGeometry,new THREE.MeshStandardMaterial({color:0x324456,roughness:.24,metalness:.2,side:THREE.DoubleSide}),arcadeGlazing.length);
+ arcadeFrames.forEach((matrix,i)=>frames.setMatrixAt(i,matrix));arcadeGlazing.forEach((matrix,i)=>glazing.setMatrixAt(i,matrix));
+ frames.instanceMatrix.needsUpdate=true;glazing.instanceMatrix.needsUpdate=true;frames.receiveShadow=true;glazing.receiveShadow=true;scene.add(frames,glazing)
+}
+if(liaisonPiers.length){
+ const piers=new THREE.InstancedMesh(new THREE.BoxGeometry(1,1,1),mat(0xffffff,.94),liaisonPiers.length);
+ liaisonPiers.forEach((matrix,i)=>piers.setMatrixAt(i,matrix));piers.instanceMatrix.needsUpdate=true;piers.castShadow=true;scene.add(piers)
+}
+const normName=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[’‘′]/g,"'").toLowerCase().replace(/[^a-z0-9']+/g,'').replace(/'{2,}/g,"'");
+const words=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().match(/[a-z0-9]+/g)||[];
+const placeAliases={
+ 'rect':'Rectorat','annex':'Annexe Rectorat','auditorium':'Auditorium',
+ 'library':"Bibliothèque de l'USTHB",'civil':'Faculty of Civil Engineering',
+ 'fgmgp':'Faculty of Process and Mechanical Engineering',
+ 'earth':'Faculty of Earth Sciences, Geography and Territorial Planning',
+ 'elec':'Faculty of Electrical Engineering','phys':'Faculty of Physics',
+ 'chem':'Faculty of Chemistry','bio':'Faculty of Biological Sciences',
+ 'maths':'Faculty of Mathematics','info':'Faculty of Computer Science',
+ 'ceil':"CEIL - Centre d'Enseignement Intensif des Langues",
+ 'infirmerie':"Unité de Médecine Préventive (UMP) - infirmerie de l'USTHB",
+ 'archives':"Centre des archives de l'USTHB",
+ 'plateau':'Plateau technique des analyses physico-chimiques',
+ 'docmeca':'Service de gestion du fond documentaire (génie mécanique)',
+ 'village':'Village Universitaire','cri':'Centre de cacul CRI',
+ 'maison-sc':'Maison de la science','omni':'Salle omnisport',
+ 'musalla':"Salle de prière de l'USTHB",'serpent':'Passage couvert (le serpent)',
+ 'halltech':'Hall technologie',
+ 'bAa':'Bloc de classes A (salles 100-200)','bAb':'Bloc de classes A (salles 100-200)',
+ 'bBa':'Bloc de classes B (salles 300-400)','bBb':'Bloc de classes B (salles 300-400)',
+ 'h1a':'Bloc A','h1b':'Bloc B','h2a':"Bloc A'",'h2b':"Bloc B'",
+ 'h1c':'Bloc C : TP de Physique L1',"h2c":"Bloc C'"
+};
+buildings.forEach(b=>{if(b.id!=='master1'&&b.id!=='master2')b.group=null});
+buildings.forEach(b=>{
+ const target=placeAliases[b.id]||(b.id.startsWith('amphi-')?'Amphithéâtre '+b.id.slice(6):b.name);
+ const tn=normName(target),tw=words(target);
+ let best=null,bestScore=-Infinity;
+ mapData.buildings.forEach(f=>{
+  const d=Math.hypot(f.x-b.x,f.z-b.z),fn=normName(f.n),fw=words(f.n);
+  if(!placeAliases[b.id]&&!b.id.startsWith('amphi-')&&d>250)return;
+  const shared=tw.filter(w=>w.length>3&&!['usthb','faculty','facult','bloc','hall','centre','service','salle'].includes(w)&&fw.includes(w)).length;
+  let nameScore=shared*150;
+  if(tn&&fn&&tn===fn)nameScore=1500;
+  else if(tn&&fn&&(tn.includes(fn)||fn.includes(tn)))nameScore=700;
+  const score=nameScore-d*.05;
+  if(score>bestScore){bestScore=score;best=f}
+ });
+ if(best&&((bestScore>0)||Math.hypot(best.x-b.x,best.z-b.z)<45)){
+  b.x=best.x;b.z=best.z;b.group={traverse:fn=>fn(best.mesh)};best.item=b;
+ }
+});
+mapData.buildings.forEach(f=>{
+ if(f.item)return;
+ let nearest=null,distance=28;
+ buildings.forEach(b=>{if(b.group)return;const d=Math.hypot(f.x-b.x,f.z-b.z);if(d<distance){nearest=b;distance=d}});
+ if(nearest){nearest.x=f.x;nearest.z=f.z;nearest.group={traverse:fn=>fn(f.mesh)};f.item=nearest}
+});
+mapData.gates.forEach(g=>{
+ const item=buildings.find(b=>b.id===g.id)||add({id:g.id,name:g.name,category:'service',x:g.x,z:g.z,desc:g.desc});
+ Object.assign(item,{name:g.name,category:'service',x:g.x,z:g.z,desc:g.desc,group:{traverse:fn=>g.marker.traverse(fn)},label:g.markerLabel,isEntrance:true});
+ g.item=item;g.markerParts.forEach(part=>{part.userData.mapItem=item})
+});
+const tpBlockIds=new Set(['h1a','h1b','h1c','h2a','h2b','h2c']);
+mapData.buildings.forEach(f=>{if(f.item&&tpBlockIds.has(f.item.id)){f.mesh.material[0].color.setHex(0x55585a);f.mesh.material[1].color.setHex(0x55585a)}});
+const roadTypes=new Set(['primary','primary_link','secondary','secondary_link','tertiary','tertiary_link','residential','unclassified','service','busway','track','living_street']);
+const roadBuffers={walk:{positions:[],indices:[],uvs:[]},drive:{positions:[],indices:[],uvs:[]}};
+mapData.roads.forEach(r=>{
+ const walk=!roadTypes.has(r.t),buffer=roadBuffers[walk?'walk':'drive'];
+ for(let i=1;i<r.p.length;i++){
+  const a=r.p[i-1],b=r.p[i],length=Math.hypot(b[0]-a[0],b[1]-a[1]);
+  if(length<.1)continue;
+  const nx=-(b[1]-a[1])/length*r.w/2,nz=(b[0]-a[0])/length*r.w/2,y=walk?.1:.12,base=buffer.positions.length/3;
+  buffer.positions.push(a[0]+nx,y,a[1]+nz,a[0]-nx,y,a[1]-nz,b[0]-nx,y,b[1]-nz,b[0]+nx,y,b[1]+nz);
+  const tile=walk?7:12;buffer.uvs.push(0,0,0,r.w/tile,length/tile,r.w/tile,length/tile,0);
+  buffer.indices.push(base,base+2,base+1,base,base+3,base+2);
+ }
+});
+Object.keys(roadBuffers).forEach(k=>{
+ const b=roadBuffers[k],g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(b.positions,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(b.uvs,2));g.setIndex(b.indices);g.computeVertexNormals();
+ const m=new THREE.Mesh(g,k==='walk'?slabMat:asphaltMat);m.receiveShadow=true;m.userData.road=1;scene.add(m);
+});
+// OSM natural=tree nodes inside the campus boundary, projected into the local map.
+const mappedTreePoints=[
+ [304.3,-39.5],[633.8,-230.3],[196.3,280.8],[237.9,253.8],
+ [294.9,215.7],[457.5,228.6],[-41,583.1],[171,-537.9]
+];
+function pointInRing(x,z,ring){
+ let inside=false;
+ for(let i=0,j=ring.length-1;i<ring.length;j=i++){
+  const a=ring[i],b=ring[j];
+  if((a[1]>z)!==(b[1]>z)&&x<(b[0]-a[0])*(z-a[1])/((b[1]-a[1])||1e-9)+a[0])inside=!inside
+ }
+ return inside
+}
+const buildingBounds=mapData.buildings.map(f=>({p:f.p,holes:f.holes||[],minX:Math.min(...f.p.map(p=>p[0])),maxX:Math.max(...f.p.map(p=>p[0])),minZ:Math.min(...f.p.map(p=>p[1])),maxZ:Math.max(...f.p.map(p=>p[1]))}));
+const treeRoadSegments=[];
+mapData.roads.forEach(r=>{for(let i=1;i<r.p.length;i++)treeRoadSegments.push({a:r.p[i-1],b:r.p[i],clearance:r.w/2+(roadTypes.has(r.t)?4:2)})});
+const treeLocations=mappedTreePoints.map((p,i)=>[p[0],p[1],.85+(i%4)*.1]);
+function clearTreeSpot(x,z){
+ if(!pointInRing(x,z,mapData.campus))return false;
+ if(buildingBounds.some(f=>x>=f.minX&&x<=f.maxX&&z>=f.minZ&&z<=f.maxZ&&pointInRing(x,z,f.p)&&!f.holes.some(h=>pointInRing(x,z,h))))return false;
+ if(mapData.water.some(w=>pointInRing(x,z,w.p)))return false;
+ if(treeRoadSegments.some(s=>distSeg(x,z,s.a,s.b)<s.clearance))return false;
+ return true
+}
+function treeHash(x,z){const n=Math.sin(x*12.9898+z*78.233)*43758.5453;return n-Math.floor(n)}
+for(let z=-780;z<=680;z+=46)for(let x=-700;x<=850;x+=46){
+ const seed=treeHash(x+13,z-9);if(seed>.38)continue;
+ const tx=x+(treeHash(x,z+19)-.5)*22,tz=z+(treeHash(x-7,z)-.5)*22;
+ if(!clearTreeSpot(tx,tz)||treeLocations.some(t=>Math.hypot(tx-t[0],tz-t[1])<18))continue;
+ treeLocations.push([tx,tz,.8+treeHash(x+7,z+3)*.65])
+}
+{
+ const count=treeLocations.length,d=new THREE.Object3D(),trunks=new THREE.InstancedMesh(new THREE.CylinderGeometry(.16,.25,1,7),new THREE.MeshStandardMaterial({color:0x725a40,roughness:1}),count);
+ const foliageMaterial=new THREE.MeshStandardMaterial({color:0xffffff,roughness:.96}),foliageGeometry=new THREE.SphereGeometry(1,9,7);
+ const crowns=[0,1,2].map(()=>new THREE.InstancedMesh(foliageGeometry,foliageMaterial,count)),foliage=[0x476f3b,0x537a42,0x3f6736,0x63894a].map(c=>new THREE.Color(c));
+ trunks.castShadow=!MOB;crowns.forEach(c=>c.castShadow=!MOB);
+ treeLocations.forEach(([x,z,k],i)=>{
+  const broad=i%5!==0,scaleX=k*(broad?2.0:.82),scaleY=k*(broad?1.8:2.05),scaleZ=k*(broad?1.85:.82),crownY=k*(broad?4.2:4.55),color=foliage[i%foliage.length];
+  d.position.set(x,k*1.55,z);d.rotation.set(0,0,0);d.scale.set(k*.48,k*3.1,k*.48);d.updateMatrix();trunks.setMatrixAt(i,d.matrix);
+  [[x,crownY,z,scaleX,scaleY,scaleZ],[x-scaleX*.52,crownY-scaleY*.12,z+scaleZ*.08,scaleX*.72,scaleY*.76,scaleZ*.72],[x+scaleX*.48,crownY-scaleY*.1,z-scaleZ*.12,scaleX*.68,scaleY*.72,scaleZ*.7]].forEach((v,j)=>{
+   d.position.set(v[0],v[1],v[2]);d.rotation.set(0,(i*2.399+j*.8)%6.28,0);d.scale.set(v[3],v[4],v[5]);d.updateMatrix();crowns[j].setMatrixAt(i,d.matrix);crowns[j].setColorAt(i,color)
+  })
+ });
+ trunks.instanceMatrix.needsUpdate=true;crowns.forEach(c=>{c.instanceMatrix.needsUpdate=true;if(c.instanceColor)c.instanceColor.needsUpdate=true});
+ scene.add(trunks,...crowns)
+}
+renderer.shadowMap.needsUpdate=true;
+
+// ---------- navigation graph ----------
+const G=(()=>{
+ const nodes=[],adj=[],nodeByKey=Object.create(null),edges=new Set();
+ const id=p=>{const k=p[0].toFixed(1)+','+p[1].toFixed(1);if(nodeByKey[k]===undefined){nodeByKey[k]=nodes.length;nodes.push(p);adj.push([])}return nodeByKey[k]};
+ mapData.roads.forEach(r=>{for(let i=1;i<r.p.length;i++){
+  const u=id(r.p[i-1]),v=id(r.p[i]);if(u===v)continue;
+  const key=u<v?u+','+v:v+','+u;if(edges.has(key))continue;edges.add(key);
+  const w=Math.hypot(nodes[u][0]-nodes[v][0],nodes[u][1]-nodes[v][1]);adj[u].push([v,w]);adj[v].push([u,w]);
+ }});
+ return{nodes,adj};
+})();
+function nearestNode(x,z){let bi=0,bd=1e9;G.nodes.forEach((p,i)=>{const d=Math.hypot(p[0]-x,p[1]-z);if(d<bd){bd=d;bi=i}});return bi}
+function shortest(s,t){const n=G.nodes.length,dist=new Array(n).fill(Infinity),prev=new Array(n).fill(-1),heap=[];dist[s]=0;
+ const push=(v,d)=>{let i=heap.length;heap.push([v,d]);while(i){const p=(i-1)>>1;if(heap[p][1]<=d)break;heap[i]=heap[p];i=p}heap[i]=[v,d]};
+ const pop=()=>{const first=heap[0],last=heap.pop();if(heap.length){let i=0;heap[0]=last;for(;;){const l=i*2+1,r=l+1;let c=i;if(l<heap.length&&heap[l][1]<heap[c][1])c=l;if(r<heap.length&&heap[r][1]<heap[c][1])c=r;if(c===i)break;[heap[i],heap[c]]=[heap[c],heap[i]];i=c}}return first};
+ push(s,0);while(heap.length){const[u,d]=pop();if(d!==dist[u])continue;if(u===t)break;G.adj[u].forEach(([v,w])=>{const nd=d+w;if(nd<dist[v]){dist[v]=nd;prev[v]=u;push(v,nd)}})}
+ if(!Number.isFinite(dist[t]))return null;const path=[];for(let v=t;v!==-1;v=prev[v])path.unshift(G.nodes[v]);return path}
+let routeMarker=null,routeAnim=null,followCam=true,userTouch=0;
+function drawRoute(path){const g=new THREE.Group();const e=path[path.length-1];
+ const pin=new THREE.Mesh(new THREE.ConeGeometry(6,16,20),new THREE.MeshBasicMaterial({color:0xd61f45}));pin.rotation.x=Math.PI;pin.position.set(e[0],20,e[1]);g.add(pin);
+ const routeGeo=new THREE.BufferGeometry().setFromPoints(path.map(p=>new THREE.Vector3(p[0],1.6,p[1])));
+ const routePath=new THREE.Line(routeGeo,new THREE.LineDashedMaterial({color:0xe8902c,dashSize:7,gapSize:3}));routePath.computeLineDistances();g.add(routePath);
+ scene.add(g);
+ const ar=new THREE.Group();const sh=new THREE.Shape();sh.moveTo(0,-4.5);sh.lineTo(3.6,3.5);sh.lineTo(0,1.6);sh.lineTo(-3.6,3.5);sh.lineTo(0,-4.5);
+ const geo=new THREE.ExtrudeGeometry(sh,{depth:1,bevelEnabled:false});geo.rotateX(Math.PI/2);const m=new THREE.Mesh(geo,new THREE.MeshBasicMaterial({color:0x0a84ff}));m.position.y=1.6;ar.add(m);
+ const ring=new THREE.Mesh(new THREE.RingGeometry(5,6.2,32),new THREE.MeshBasicMaterial({color:0x0a84ff,transparent:true,opacity:.35}));ring.rotation.x=-Math.PI/2;ring.position.y=.5;ar.add(ring);
+ ar.scale.setScalar(2.4);scene.add(ar);routeMarker=ar;
+ const cum=[0];for(let i=1;i<path.length;i++)cum.push(cum[i-1]+Math.hypot(path[i][0]-path[i-1][0],path[i][1]-path[i-1][1]));
+ const turns=[];for(let i=1;i<path.length-1;i++){const d1=[path[i][0]-path[i-1][0],path[i][1]-path[i-1][1]],d2=[path[i+1][0]-path[i][0],path[i+1][1]-path[i][1]];const l1=Math.hypot(...d1),l2=Math.hypot(...d2);if(l1<1||l2<1)continue;
+  const cr=(d1[0]*d2[1]-d1[1]*d2[0])/(l1*l2),dt=(d1[0]*d2[0]+d1[1]*d2[1])/(l1*l2);if(dt<.85)turns.push({at:cum[i],dir:cr>0?'يميناً':'يساراً'})}
+ routeAnim={path,cum,turns,d:0,last:performance.now(),paused:false,heading:0,done:false};followCam=true;g.userData.len=cum[cum.length-1];return g}
+function stepRoute(){if(!routeAnim||!routeMarker)return;const now=performance.now(),A=routeAnim,{path,cum}=A,T=cum[cum.length-1];const dt=Math.min(.1,(now-A.last)/1000);A.last=now;
+ if(!A.paused&&!A.done){A.d+=dt*45;if(A.d>=T){A.d=T;A.done=true;document.getElementById('routeText').textContent='✅ وصلت إلى '+destination.name;toast('وصلت إلى وجهتك')}}
+ let i=1;while(i<cum.length-1&&cum[i]<A.d)i++;const k=(A.d-cum[i-1])/((cum[i]-cum[i-1])||1);const x=path[i-1][0]+(path[i][0]-path[i-1][0])*k,z=path[i-1][1]+(path[i][1]-path[i-1][1])*k;
+ const h=Math.atan2(path[i][0]-path[i-1][0],path[i][1]-path[i-1][1]);let dh=h-A.heading;dh=Math.atan2(Math.sin(dh),Math.cos(dh));A.heading+=dh*Math.min(1,dt*6);
+ routeMarker.position.set(x,0,z);routeMarker.rotation.y=A.heading+Math.PI;
+ if(!A.done){const nt=A.turns.find(t=>t.at>A.d);const left=Math.round((T-A.d));document.getElementById('routeText').textContent=(nt?('بعد '+Math.max(0,Math.round((nt.at-A.d)))+' م انعطف '+nt.dir):'تابع مباشرة حتى '+destination.name)+' — باقي '+left+' م'+(A.paused?' (متوقف)':'')}
+ if(followCam&&now-userTouch>2500){fly=null;const tgt=new THREE.Vector3(x,0,z);controls.target.lerp(tgt,Math.min(1,dt*4));const back=new THREE.Vector3(-Math.sin(A.heading)*110,90,-Math.cos(A.heading)*110);camera.position.lerp(tgt.clone().add(back),Math.min(1,dt*2.5))}}
+renderer.domElement.addEventListener('pointerdown',()=>{userTouch=performance.now()});
+function createPathLine(a,b){let pts=[new THREE.Vector3(a.x,1.2,a.z),new THREE.Vector3((a.x+b.x)/2,1.2,(a.z+b.z)/2),new THREE.Vector3(b.x,1.2,b.z)];const geo=new THREE.BufferGeometry().setFromPoints(pts);const line=new THREE.Line(geo,new THREE.LineDashedMaterial({color:0x087eaa,dashSize:1.8,gapSize:.8,linewidth:3}));line.computeLineDistances();scene.add(line);return line}
+let selected=null,destination=null,routeLine=null,category='all',labelsVisible=false,hybrid=false;
+function toast(s){const el=document.getElementById('toast');el.textContent=s;el.classList.add('show');setTimeout(()=>el.classList.remove('show'),2100)}
+let fly=null;function flyTo(tx,tz,dist){const t=new THREE.Vector3(tx,0,tz);const dir=camera.position.clone().sub(controls.target).normalize();fly={t0:performance.now(),fromT:controls.target.clone(),toT:t,fromP:camera.position.clone(),toP:t.clone().add(dir.multiplyScalar(dist))}}
+function zoomBy(f){const off=camera.position.clone().sub(controls.target);const L=THREE.MathUtils.clamp(off.length()*f,controls.minDistance,controls.maxDistance);flyTo(controls.target.x,controls.target.z,L)}
+let highlightedRoomMeshes=[];
+function clearRoomBuildingHighlight(){
+ highlightedRoomMeshes.forEach(entry=>{entry.mesh.material=entry.original;entry.highlighted.forEach(material=>material.dispose())});
+ highlightedRoomMeshes=[]
+}
+function focusRoomBuilding(item){
+ const blockPrefix=String(item.interiorFloorId||'').slice(0,2);
+ const featureNames={
+  bA:new Set(['sallesimpaires100200','sallespaires100200','blocdeclassesasalles100200']),
+  bB:new Set(['sallesimpaires300400','sallespaires300400','blocdeclassesbsalles300400'])
+ }[blockPrefix];
+ const features=featureNames?mapData.buildings.filter(f=>f.mesh&&featureNames.has(normName(f.n))):[];
+ if(!features.length){toast('تعذر تحديد مبنى هذه القاعة على الخريطة');flyTo(item.x,item.z,190);return}
+ const bounds=new THREE.Box3();
+ features.forEach(feature=>{
+  feature.p.forEach(p=>bounds.expandByPoint(new THREE.Vector3(p[0],0,p[1])));
+  const original=feature.mesh.material,materials=Array.isArray(original)?original:[original],highlighted=materials.map((material,index)=>{
+   const clone=material.clone();clone.color.setHex(index===0?0xb4aea1:0xd6d0c3);
+   return clone
+  });
+  feature.mesh.material=Array.isArray(original)?highlighted:highlighted[0];
+  highlightedRoomMeshes.push({mesh:feature.mesh,original,highlighted})
+ });
+ bounds.expandByScalar(6);
+ const center=bounds.getCenter(new THREE.Vector3()),width=bounds.max.x-bounds.min.x,depth=bounds.max.z-bounds.min.z;
+ const halfVertical=THREE.MathUtils.degToRad(camera.fov/2),halfHorizontal=Math.atan(Math.tan(halfVertical)*camera.aspect);
+ const distance=Math.max(width/(2*Math.tan(halfHorizontal)),depth/(2*Math.tan(halfVertical)))*1.25;
+ const target=new THREE.Vector3(center.x,0,center.z);
+ fly={t0:performance.now(),fromT:controls.target.clone(),toT:target,fromP:camera.position.clone(),toP:new THREE.Vector3(center.x,distance,center.z+distance*.07)}
+}
+const classroomFloorIds=new Set(['bAa','bAb','bBa','bBb']);
+function openInteriorView(floorId,roomCode='',confirmed=false){
+ const params=new URLSearchParams({floor:floorId});
+ if(roomCode){params.set('room',roomCode);params.set('confirmed',confirmed?'1':'0')}
+ window.location.href='usthb-interior-corridor.html?'+params.toString()
+}
+function addInteriorEntryButton(floorId,roomCode='',confirmed=false){
+ const button=document.createElement('a');button.className='pill active';
+ button.textContent=roomCode?'دخول إلى ممر القاعة '+roomCode:'دخول إلى الممر';
+ const params=new URLSearchParams({floor:floorId});
+ if(roomCode){params.set('room',roomCode);params.set('confirmed',confirmed?'1':'0')}
+ button.href='usthb-interior-corridor.html?'+params.toString();
+ const description=document.getElementById('selectedDesc');
+ description.append(document.createElement('br'),button)
+}
+var select=function(item){
+ if(item.roomCode){openInteriorView(item.floorId||'bAa',item.roomCode,!!item.roomConfirmed);return}
+ clearRoomBuildingHighlight();if(!item.roomCode)hideRoomMarker();selected=item;document.getElementById('selectedName').textContent=item.name;document.getElementById('selectedDesc').textContent=item.desc;if(item.roomPreview)focusRoomBuilding(item);else flyTo(item.x,item.z,190);document.getElementById('routeText').textContent='الوجهة المحددة: '+item.name+' — اضغط ابدأ المسار لرسم مسار إرشادي.';destination=item
+ const floorId=item.interiorFloorId||(classroomFloorIds.has(item.id)?item.id:'');
+ if(floorId)addInteriorEntryButton(floorId,item.interiorRoomCode||'',!!item.interiorConfirmed)
+}
+function roomTargetFromQuery(value){
+ const query=String(value||'').trim().replace(/[٠-٩]/g,d=>String(d.charCodeAt(0)-1632)).replace(/[۰-۹]/g,d=>String(d.charCodeAt(0)-1776));
+ const tpMatch=query.match(/^(?:(?:salle|room|classroom|قاعة)(?:\s*(?:n(?:°|o)?|number|رقم))?\s*)?(?:tp\s*)?([RECD])\s*([1-8])$/i);
+ if(tpMatch){
+  const letter=tpMatch[1].toUpperCase(),roomNumber=Number(tpMatch[2]),secondHall=letter==='C'||letter==='D',upperFloor=letter==='E'||letter==='D';
+  const id=secondHall?'h2b':'h1b',block=buildings.find(b=>b.id===id);
+  if(!block||!block.group)return null;
+  const zone={id,block:secondHall?'Hall TP N°2 · Bloc B’':'Hall TP N°1 · Bloc B',section:`Salles ${letter}1–${letter}8`,floor:upperFloor?'الطابق الأول (étage)':'الطابق الأرضي (RDC)',levelY:upperFloor?4.1:.25};
+  return{code:letter+roomNumber,zone,x:block.x,z:block.z,y:zone.levelY,guide:`وفق مخطط USTHB، القاعة ${letter}${roomNumber} ضمن ${zone.section} في ${zone.block}. المخطط يحدد المبنى والطابق ولا يحدد إحداثيات الغرفة داخل الطابق.`,order:roomNumber,total:8};
+ }
+ const match=query.match(/^(?:(?:salle|room|classroom|قاعة)(?:\s*(?:n(?:°|o)?|number|رقم))?\s*)?([1-4]\d{2})$/i);
+ if(!match)return null;
+ const code=match[1],prefix=code[0];
+ if(code.slice(1)==='00')return null;
+ const number=Number(code);
+ if(prefix==='1'&&!((number>=102&&number<=128&&number%2===0)||(number>=132&&number<=170&&number%2===0)))return null;
+ const zones={
+  '1':{id:'bAa',block:'Bloc de classes A',section:'Salles 100',floor:'الطابق الأرضي (RDC)',levelY:.25},
+  '2':{id:'bAb',block:'Bloc de classes A',section:'Salles 200',floor:'الطابق الأول (1er étage)',levelY:4.1},
+  '3':{id:'bBa',block:'Bloc de classes B',section:'Salles 300',floor:'الطابق الأرضي (RDC)',levelY:.25},
+  '4':{id:'bBb',block:'Bloc de classes B',section:'Salles 400',floor:'الطابق الأول (1er étage)',levelY:4.1}
+ };
+ const zone=zones[prefix],base=buildings.find(b=>b.id===zone.id);
+ if(!base)return null;
+ if(prefix!=='1')return{code,zone,confirmed:false,guide:'أرقام هذا الطابق لم تُحدَّد بعد؛ سيظهر الممر دون ترقيم إلى أن تزودني بالقائمة.'};
+ const feature=mapData.buildings.find(f=>normName(f.n).includes(normName(zone.section))),rectorat=buildings.find(b=>b.id==='rect');
+ if(!base||!feature||!rectorat)return null;
+ const dx=rectorat.x-feature.x,dz=rectorat.z-feature.z,len=Math.hypot(dx,dz)||1,ux=dx/len,uz=dz/len;
+ let edgeDistance=Infinity;
+ for(let i=1;i<feature.p.length;i++){
+  const a=feature.p[i-1],b=feature.p[i],ex=b[0]-a[0],ez=b[1]-a[1],den=ux*ez-uz*ex;
+  if(Math.abs(den)<1e-8)continue;
+  const t=((a[0]-feature.x)*ez-(a[1]-feature.z)*ex)/den,u=((a[0]-feature.x)*uz-(a[1]-feature.z)*ux)/den;
+  if(t>0&&u>=0&&u<=1&&t<edgeDistance)edgeDistance=t
+ }
+ if(!Number.isFinite(edgeDistance))return null;
+ const entry={x:feature.x+ux*(edgeDistance+2),z:feature.z+uz*(edgeDistance+2)};
+ const rightSide=number>=102&&number<=128,side=rightSide?'يمين الممر':'يسار الممر',order=rightSide?(number-102)/2+1:(170-number)/2+1,total=rightSide?14:20;
+ const guide=number===102
+  ?'من جهة الريكتوراه: ادخل مبنى 100، وبعد مساحة الدخول اتجه إلى الممر الأيسر؛ القاعة 102 أول قاعة على يمينك.'
+  :rightSide
+   ?'من جهة الريكتوراه: ادخل إلى مساحة المبنى ثم اتجه إلى الممر الأيسر؛ القاعات 102–128 على يمين الممر حسب وصفك.'
+   :'من جهة الريكتوراه: ادخل إلى مساحة المبنى ثم اتجه إلى الممر الأيسر؛ القاعات 170–132 على يسار الممر حسب وصفك.';
+ return{code,zone,x:entry.x,z:entry.z,y:zone.levelY,guide,side,order,total,confirmed:true};
+}
+let roomPin=null,roomTag=null;
+function hideRoomMarker(){if(roomPin)roomPin.visible=false;if(roomTag)roomTag.visible=false}
+function showRoomMarker(room){
+ if(!roomPin){
+  roomPin=new THREE.Group();
+  const pole=new THREE.Mesh(new THREE.CylinderGeometry(.38,.48,5,10),new THREE.MeshBasicMaterial({color:0xd64b36}));
+  pole.position.y=2.5;roomPin.add(pole);
+  const head=new THREE.Mesh(new THREE.SphereGeometry(1.7,14,10),new THREE.MeshBasicMaterial({color:0xffcb45}));
+  head.position.y=5.8;roomPin.add(head);scene.add(roomPin)
+ }
+ roomPin.position.set(room.x,room.y,room.z);roomPin.visible=true;
+ if(roomTag){scene.remove(roomTag);const i=LABELS.indexOf(roomTag);if(i>=0)LABELS.splice(i,1);if(roomTag.material.map)roomTag.material.map.dispose();roomTag.material.dispose()}
+ roomTag=makeLabel('Salle '+room.code,1.15);roomTag.position.set(room.x,room.y+9,room.z);roomTag.visible=true;scene.add(roomTag)
+}
+function selectRoom(room){
+ const building=buildings.find(b=>b.id===room.zone.id);
+ if(!building){toast('تعذر تحديد المبنى الخارجي لهذه القاعة');return}
+ select({
+  id:'room-preview-'+room.code,name:building.name+' — قاعة '+room.code,category:building.category,
+  x:building.x,z:building.z,
+  desc:'المبنى الخارجي: '+building.name+' · '+room.zone.floor+' · '+room.guide,
+   roomPreview:true,interiorFloorId:room.zone.id,interiorRoomCode:room.code,interiorConfirmed:room.confirmed
+ })
+}
+function renderList(query=''){
+ const list=document.getElementById('results');list.innerHTML='';
+ const q=String(query||'').trim().toLowerCase(),room=roomTargetFromQuery(query);
+ if(room){
+  const btn=document.createElement('button');btn.className='place room-result';btn.dataset.searchResult='true';
+  const title=document.createElement('span');title.textContent='قاعة '+room.code+' — '+room.zone.section;
+  const detail=document.createElement('small');detail.textContent=room.confirmed?room.zone.floor+(room.order?' · '+room.order+'/'+room.total:'')+(room.side?' · '+room.side:''):room.zone.floor+' · الترقيم بانتظار التأكيد';
+  btn.append(title,detail);btn.onclick=()=>selectRoom(room);list.appendChild(btn)
+ }
+ const matches=buildings.filter(b=>{
+  if(!b.name||!b.group||(category!=='all'&&b.category!==category))return false;
+  if(!q)return true;
+  return[b.name,b.desc,placeAliases[b.id]].some(s=>String(s||'').toLowerCase().includes(q))
+ });
+ matches.forEach(b=>{const btn=document.createElement('button');btn.className='place';btn.dataset.searchResult='true';btn.innerHTML='<span>'+b.name+'</span><small>'+(b.isEntrance?'مدخل':({amphi:'مدرج',block:'كتلة',tp:'TP',faculty:'كلية',service:'مرفق'}[b.category]))+'</small>';btn.onclick=()=>select(b);list.appendChild(btn)});
+ if(!room&&!matches.length){const empty=document.createElement('div');empty.className='sub';empty.textContent='لا توجد نتيجة مطابقة.';list.appendChild(empty)}
+}
+renderList();
+
+function detectDevice(){const m=matchMedia('(max-width:760px)').matches||(matchMedia('(pointer:coarse)').matches&&innerWidth<1024);const was=document.body.classList.contains('mobile');document.body.classList.toggle('mobile',m);if(m&&!was)document.body.classList.add('collapsed');if(!m)document.body.classList.remove('collapsed')}
+detectDevice();addEventListener('resize',detectDevice);
+document.getElementById('menuBtn').onclick=()=>document.body.classList.toggle('collapsed');
+document.getElementById('closeSide').onclick=()=>document.body.classList.add('collapsed');
+const _sel=select;select=function(it){_sel(it);if(document.body.classList.contains('mobile'))document.body.classList.add('collapsed')};
+document.querySelectorAll('.chip').forEach(c=>c.onclick=()=>{document.querySelectorAll('.chip').forEach(x=>x.classList.remove('selected'));c.classList.add('selected');category=c.dataset.cat;renderList(document.getElementById('search').value)});
+document.getElementById('search').addEventListener('input',e=>{renderList(e.target.value);const room=roomTargetFromQuery(e.target.value);if(room)selectRoom(room)});
+document.getElementById('search').addEventListener('keydown',e=>{if(e.key!=='Enter')return;const room=roomTargetFromQuery(e.currentTarget.value);if(room){selectRoom(room);return}const first=document.querySelector('#results [data-search-result]');if(first)first.click()});
+const fromSel=document.createElement('select');fromSel.id='fromSel';fromSel.style.cssText='width:100%;margin:8px 0;padding:9px;border-radius:12px;border:1px solid #cfd8d3;font:inherit;background:#fff';
+fromSel.innerHTML='<option value="entree">من: المدخل الرئيسي — باب الزوار</option><option value="entree-bd">من: مدخل شارع كادا رزيق</option><option value="village">من: القرية الجامعية</option><option value="cur">من: المكان المحدد سابقاً</option>';
+document.getElementById('routeBtn').parentNode.before(fromSel);let prevSel=null;
+const _s2=select;select=function(it){if(destination&&destination!==it)prevSel=destination;_s2(it);if(typeof gpsWatch!=='undefined'&&gpsWatch!==null)setTimeout(gpsUpdate,950)};
+function clearRoute(){routeBtn.textContent='ابدأ المسار';if(routeLine)scene.remove(routeLine);if(routeMarker)scene.remove(routeMarker);routeLine=routeMarker=routeAnim=null}
+const routeBtn=document.getElementById('routeBtn');routeBtn.onclick=()=>{if(routeAnim&&!routeAnim.done){routeAnim.paused=!routeAnim.paused;routeBtn.textContent=routeAnim.paused?'متابعة':'إيقاف مؤقت';return}if(!destination){toast('اختر الوجهة أولاً');return}
+ let from=fromSel.value==='cur'?prevSel:fromSel.value==='village'?buildings.find(b=>b.id==='village'):mapData.gates.find(g=>g.id===fromSel.value);if(!from){toast('حدد مكان البداية أولاً');return}
+ if(from===destination){toast('البداية والوجهة نفس المكان');return}
+ const path=shortest(nearestNode(from.x,from.z),nearestNode(destination.x,destination.z));if(!path){toast('لا يوجد طريق متصل');return}
+ path.unshift([from.x,from.z]);path.push([destination.x,destination.z]);clearRoute();routeLine=drawRoute(path);
+ const m=Math.round(routeLine.userData.len/10)*10,min=Math.max(1,Math.round(m/75));
+ document.getElementById('routeText').textContent='من '+from.name+' إلى '+destination.name+' — حوالي '+m+' م ('+min+' د مشياً). اتبع الخط البرتقالي على الطرق.';
+ let x0=1e9,x1=-1e9,z0=1e9,z1=-1e9;path.forEach(p=>{x0=Math.min(x0,p[0]);x1=Math.max(x1,p[0]);z0=Math.min(z0,p[1]);z1=Math.max(z1,p[1])});
+ toast('ابدأ المشي — اتبع السهم الأزرق');routeBtn.textContent='إيقاف مؤقت'};
+
+// ---------- GPS follow ----------
+const gpsWrap=document.createElement('div');gpsWrap.style.cssText='display:flex;gap:6px;flex-wrap:wrap;margin-top:8px';
+gpsWrap.innerHTML='<button class="pill" id="gpsBtn">📍 تتبع GPS</button><button class="pill" id="calBtn">🎯 أنا هنا (معايرة)</button><button class="pill" id="calClr">مسح المعايرة</button>';
+routeBtn.parentNode.after(gpsWrap);
+const LAT0=36.7117,LON0=3.1797,U=1;let cal=[];try{cal=JSON.parse(localStorage.getItem('usthbCal_v2')||'[]')}catch(e){}
+const toM=(lat,lon)=>[(lon-LON0)*111320*Math.cos(LAT0*Math.PI/180),-(lat-LAT0)*110574];
+function fit(){if(cal.length===0)return{a:[U,0],b:[0,0]};const P=cal.map(c=>toM(c.lat,c.lon)),Q=cal.map(c=>[c.x,c.z]);
+ if(cal.length===1)return{a:[U,0],b:[Q[0][0]-U*P[0][0],Q[0][1]-U*P[0][1]]};
+ const n=P.length,pm=[0,0],qm=[0,0];P.forEach(p=>{pm[0]+=p[0]/n;pm[1]+=p[1]/n});Q.forEach(q=>{qm[0]+=q[0]/n;qm[1]+=q[1]/n});
+ let nr=0,ni=0,dd=0;P.forEach((p,i)=>{const px=p[0]-pm[0],py=p[1]-pm[1],qx=Q[i][0]-qm[0],qy=Q[i][1]-qm[1];nr+=qx*px+qy*py;ni+=qy*px-qx*py;dd+=px*px+py*py});
+ const a=dd>1?[nr/dd,ni/dd]:[U,0];return{a,b:[qm[0]-(a[0]*pm[0]-a[1]*pm[1]),qm[1]-(a[0]*pm[1]+a[1]*pm[0])]}}
+let T=fit();const geo2scene=(lat,lon)=>{const p=toM(lat,lon);return[T.a[0]*p[0]-T.a[1]*p[1]+T.b[0],T.a[0]*p[1]+T.a[1]*p[0]+T.b[1]]};
+let gpsWatch=null,gpsArrow=null,lastFix=null,gpsPos=null,gpsHead=0;
+function makeArrow(){const ar=new THREE.Group();const sh=new THREE.Shape();sh.moveTo(0,-4.5);sh.lineTo(3.6,3.5);sh.lineTo(0,1.6);sh.lineTo(-3.6,3.5);sh.lineTo(0,-4.5);
+ const g=new THREE.ExtrudeGeometry(sh,{depth:1,bevelEnabled:false});g.rotateX(Math.PI/2);const m=new THREE.Mesh(g,new THREE.MeshBasicMaterial({color:0x0a84ff}));m.position.y=1.6;ar.add(m);
+ const ring=new THREE.Mesh(new THREE.RingGeometry(5,6.2,32),new THREE.MeshBasicMaterial({color:0x0a84ff,transparent:true,opacity:.35}));ring.rotation.x=-Math.PI/2;ring.position.y=.5;ar.add(ring);ar.scale.setScalar(2.4);scene.add(ar);return ar}
+let gpsPin=null;
+function gpsUpdate(){if(!gpsPos)return;const[x,z]=gpsPos;if(!gpsArrow)gpsArrow=makeArrow();gpsArrow.position.set(x,0,z);gpsArrow.rotation.y=gpsHead+Math.PI;
+ let txt='موقعك على الخريطة'+(lastFix?' (دقة ±'+Math.round(lastFix.coords.accuracy)+' م)':'');
+ if(destination){const path=shortest(nearestNode(x,z),nearestNode(destination.x,destination.z));
+  if(path){path.unshift([x,z]);path.push([destination.x,destination.z]);let L=0;for(let i=1;i<path.length;i++)L+=Math.hypot(path[i][0]-path[i-1][0],path[i][1]-path[i-1][1]);
+   const toDest=Math.hypot(destination.x-x,destination.z-z);
+   if(toDest<12){txt='✅ وصلت إلى '+destination.name}else{let acc=0,turn=null;for(let i=1;i<path.length-1;i++){acc+=Math.hypot(path[i][0]-path[i-1][0],path[i][1]-path[i-1][1]);
+     const d1=[path[i][0]-path[i-1][0],path[i][1]-path[i-1][1]],d2=[path[i+1][0]-path[i][0],path[i+1][1]-path[i][1]],l1=Math.hypot(...d1),l2=Math.hypot(...d2);if(l1<3||l2<3)continue;
+     if((d1[0]*d2[0]+d1[1]*d2[1])/(l1*l2)<.85){turn={at:acc,dir:(d1[0]*d2[1]-d1[1]*d2[0])>0?'يميناً':'يساراً'};break}}
+    const k=1/Math.hypot(T.a[0],T.a[1]);txt=(turn?'بعد '+Math.round(turn.at*k)+' م انعطف '+turn.dir:'تابع مباشرة')+' — باقي '+Math.round(L*k)+' م إلى '+destination.name;
+    if(path.length>1){const h=Math.atan2(path[1][0]-x,path[1][1]-z);if(!lastFix||lastFix.coords.heading==null)gpsHead=gpsHead}
+   }
+   if(gpsPin)scene.remove(gpsPin);gpsPin=new THREE.Mesh(new THREE.ConeGeometry(6,16,20),new THREE.MeshBasicMaterial({color:0xd61f45}));gpsPin.rotation.x=Math.PI;gpsPin.position.set(destination.x,20,destination.z);scene.add(gpsPin)}}
+ document.getElementById('routeText').textContent=txt;
+ if(performance.now()-userTouch>2500){fly=null;const tgt=new THREE.Vector3(x,0,z);controls.target.copy(tgt);camera.position.copy(tgt.clone().add(new THREE.Vector3(-Math.sin(gpsHead)*110,90,-Math.cos(gpsHead)*110)))}}
+const gpsBtn=document.getElementById('gpsBtn');
+gpsBtn.onclick=()=>{if(gpsWatch!==null){navigator.geolocation.clearWatch(gpsWatch);gpsWatch=null;gpsBtn.textContent='📍 تتبع GPS';gpsBtn.classList.remove('active');if(gpsArrow){scene.remove(gpsArrow);gpsArrow=null}if(gpsPin){scene.remove(gpsPin);gpsPin=null}return}
+ if(!navigator.geolocation){toast('المتصفح لا يدعم GPS');return}clearRoute();
+ gpsWatch=navigator.geolocation.watchPosition(f=>{const np=geo2scene(f.coords.latitude,f.coords.longitude);
+   if(f.coords.heading!=null&&!isNaN(f.coords.heading)&&f.coords.speed>.4)gpsHead=f.coords.heading*Math.PI/180;else if(gpsPos&&Math.hypot(np[0]-gpsPos[0],np[1]-gpsPos[1])>2)gpsHead=Math.atan2(np[0]-gpsPos[0],np[1]-gpsPos[1]);
+   gpsHead=gpsHead;lastFix=f;gpsPos=np;
+   const out=np[0]<-1000||np[0]>1150||np[1]<-800||np[1]>700;if(out)toast('أنت خارج الجامعة حسب GPS — إن كنت داخلها استعمل «أنا هنا» للمعايرة');gpsUpdate()},
+  e=>{toast(e.code===1?'لم يُسمح بالوصول إلى الموقع — افتح الصفحة في المتصفح واسمح بالموقع':'تعذر تحديد الموقع');if(gpsWatch!==null){navigator.geolocation.clearWatch(gpsWatch);gpsWatch=null;gpsBtn.textContent='📍 تتبع GPS';gpsBtn.classList.remove('active')}},
+  {enableHighAccuracy:true,maximumAge:1000,timeout:20000});
+ gpsBtn.textContent='⏹ إيقاف GPS';gpsBtn.classList.add('active');toast('جاري تحديد موقعك...')};
+document.getElementById('calBtn').onclick=()=>{if(!selected){toast('اضغط أولاً على المبنى الذي تقف بجانبه');return}
+ navigator.geolocation.getCurrentPosition(f=>{cal.push({lat:f.coords.latitude,lon:f.coords.longitude,x:selected.x,z:selected.z});if(cal.length>6)cal.shift();try{localStorage.setItem('usthbCal_v2',JSON.stringify(cal))}catch(e){}
+  T=fit();if(lastFix)gpsPos=geo2scene(lastFix.coords.latitude,lastFix.coords.longitude);gpsUpdate();toast('تمت المعايرة عند '+selected.name+' ('+cal.length+' نقاط)'+(cal.length<2?' — أضف نقطة ثانية بعيدة لدقة أفضل':''))},
+  ()=>toast('تعذر تحديد الموقع'),{enableHighAccuracy:true,timeout:20000})};
+document.getElementById('calClr').onclick=()=>{cal=[];try{localStorage.removeItem('usthbCal_v2')}catch(e){}T=fit();toast('تم مسح المعايرة')};
+document.getElementById('clearBtn').onclick=()=>{clearRoute();destination=null;document.getElementById('routeText').textContent='اختر وجهة من القائمة، ثم اضغط «ابدأ المسار».'};
+document.getElementById('labels').onclick=()=>{labelsVisible=!labelsVisible;LABELS.forEach(l=>{l.visible=labelsVisible||!!l.userData.alwaysVisible});document.getElementById('labels').classList.toggle('active',labelsVisible)};
+document.getElementById('hybrid').onclick=()=>{hybrid=!hybrid;grid.visible=hybrid;document.getElementById('hybrid').classList.toggle('active',hybrid)};
+document.getElementById('reset').onclick=()=>{fly={t0:performance.now(),fromT:controls.target.clone(),toT:new THREE.Vector3(80,0,-60),fromP:camera.position.clone(),toP:new THREE.Vector3(1300,1850,1550)}};
+document.getElementById('zoomIn').onclick=()=>zoomBy(.75);
+document.getElementById('zoomOut').onclick=()=>zoomBy(1.33);
+const raycaster=new THREE.Raycaster(),mouse=new THREE.Vector2();
+let down=null;renderer.domElement.addEventListener('pointerdown',e=>{down={x:e.clientX,y:e.clientY};fly=null});renderer.domElement.addEventListener('pointerup',e=>{if(!down||Math.hypot(e.clientX-down.x,e.clientY-down.y)>6)return;down=null;mouse.x=e.clientX/innerWidth*2-1;mouse.y=-(e.clientY/innerHeight)*2+1;raycaster.setFromCamera(mouse,camera);const hits=raycaster.intersectObjects(actualMeshes,false);if(hits.length){const hit=hits[0].object,feature=hit.userData.osmFeature;if(hit.userData.mapItem)select(hit.userData.mapItem);else if(feature&&feature.item)select(feature.item)}});
+function updLabels(){const cp=camera.position,H=innerHeight;LABELS.forEach(s=>{const d=cp.distanceTo(s.position),sc=s.userData.sc;const hh=Math.max(sc*.7,d*14*sc/(1.4*H));s.scale.set(s.userData.w*hh,hh,1);s.material.opacity=(sc<1.35&&d>1400)?0:1})}
+function animate(){requestAnimationFrame(animate);if(fly){let k=Math.min(1,(performance.now()-fly.t0)/900);k=1-Math.pow(1-k,3);controls.target.lerpVectors(fly.fromT,fly.toT,k);camera.position.lerpVectors(fly.fromP,fly.toP,k);if(k>=1)fly=null}stepRoute();controls.update();updLabels();renderer.render(scene,camera)}animate();
+addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});
+</script>
+</body></html>
+</body></html>
