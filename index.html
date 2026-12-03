@@ -14,21 +14,15 @@
 .brand{pointer-events:auto;border-radius:12px;padding:10px 14px;display:flex;align-items:center;gap:10px;min-width:190px}
 .logo{width:36px;height:36px;border-radius:10px;background:linear-gradient(145deg,#385e50,#76927b);display:grid;place-items:center;color:white;font-weight:900}
 .brand b{display:block;font-size:14px;letter-spacing:.5px}.brand small{color:var(--muted);font-size:10px}
-.search{pointer-events:auto;flex:1;border-radius:16px;display:flex;align-items:center;padding:0 14px;gap:8px;max-width:560px}
+.search{pointer-events:auto;position:relative;flex:1;border-radius:16px;display:flex;align-items:center;padding:0 14px;gap:8px;max-width:720px}
 .search input{border:0;outline:0;background:transparent;width:100%;height:46px;font-size:14px;color:var(--ink)}
-.top-actions{margin-inline-start:auto;display:flex;gap:8px;pointer-events:auto}
+.languageSelect{pointer-events:auto;height:38px;min-width:105px;border:1px solid rgba(66,57,45,.16);border-radius:10px;padding:0 10px;background:var(--glass);color:#385748;font-size:12px;font-weight:700;cursor:pointer;outline:none}
+.languageSelect:focus{border-color:#b9c9b5;box-shadow:0 0 0 3px rgba(61,103,85,.10)}
 .pill{border-radius:10px;padding:10px 14px;font-size:12px;font-weight:700;cursor:pointer;color:#385748}
 .pill.active{background:#3d6755;color:white}
-.side{position:absolute;top:82px;right:16px;bottom:86px;width:280px;z-index:4;display:flex;flex-direction:column;gap:10px;pointer-events:none}
-.panel{pointer-events:auto;border-radius:13px;padding:15px;overflow:auto}
-.panel h3{font-size:14px;margin:0 0 10px}.sub{font-size:11px;color:var(--muted);line-height:1.6}
-.sub a{color:#315b45}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:12px}
-.stat{background:#f0ede4;border-radius:9px;padding:9px 7px;text-align:center}.stat b{display:block;font-size:17px;color:var(--green)}.stat small{font-size:10px;color:var(--muted)}
-.categories{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
-.chip{border:1px solid var(--line);background:#fbfaf6;border-radius:8px;padding:7px 10px;font-size:11px;cursor:pointer}
-.chip.selected{background:var(--mint);border-color:#b9c9b5;color:#315b45;font-weight:700}
-.results{display:flex;flex-direction:column;gap:5px;margin-top:9px}
+.sub{font-size:11px;color:var(--muted);line-height:1.6}
+.results{display:none;position:absolute;top:calc(100% + 8px);inset-inline:0;z-index:12;flex-direction:column;gap:5px;margin:0;padding:8px;max-height:min(65vh,540px);overflow:auto;border:1px solid rgba(66,57,45,.16);border-radius:13px;background:var(--glass);backdrop-filter:blur(14px);box-shadow:0 12px 32px #39372c26}
+.results.open{display:flex}
 .place{border:0;background:#f2efe7;border-radius:8px;padding:9px 10px;display:flex;justify-content:space-between;align-items:center;text-align:right;cursor:pointer;color:var(--ink);font-size:12px}
 .place:hover{background:#e6e9df}.place small{color:var(--muted);font-size:10px}.place.room-result{background:#e2eadc;border:1px solid #b9c9b5}.place.room-result small{white-space:nowrap}.info .pill{text-decoration:none;display:inline-block;margin-top:8px}
 .bottom{position:absolute;bottom:14px;left:16px;right:16px;z-index:5;display:flex;align-items:end;justify-content:space-between;pointer-events:none}
@@ -39,23 +33,8 @@
 .controls{display:flex;gap:7px;pointer-events:auto}.tool{width:43px;height:43px;border:0;border-radius:11px;font-size:18px;cursor:pointer;color:#385748}
 #toast{position:absolute;z-index:8;top:76px;left:50%;transform:translateX(-50%);background:#354a40;color:white;padding:9px 14px;border-radius:10px;font-size:12px;opacity:0;transition:.25s;pointer-events:none}
 #toast.show{opacity:1}
-.legend{display:flex;gap:12px;flex-wrap:wrap;margin-top:10px}.legend span{font-size:10px;color:var(--muted);display:flex;align-items:center;gap:5px}.dot{width:8px;height:8px;border-radius:3px;display:inline-block}
-.menuBtn{display:none;pointer-events:auto;width:44px;height:44px;border:0;border-radius:14px;font-size:20px;cursor:pointer;color:#174d37;background:var(--glass);backdrop-filter:blur(16px);box-shadow:0 8px 28px #1a3d2b18}
-.side{transition:transform .3s ease,opacity .3s}
-body.collapsed .side{transform:translateX(calc(100% + 30px));opacity:0;pointer-events:none}
-body.collapsed .side .panel{pointer-events:none}
-.closeSide{display:none;float:left;border:0;background:#eef4ef;border-radius:10px;width:30px;height:30px;cursor:pointer;font-size:15px}
-body.mobile .menuBtn,body.mobile .closeSide{display:block}
-body.mobile .side{top:auto;bottom:0;left:0;right:0;width:auto;max-height:62vh;padding:0 10px 10px;z-index:9}
-body.mobile .side .panel{border-radius:20px}
-body.mobile .side .panel:first-child{max-height:38vh}
-body.mobile.collapsed .side{transform:translateY(105%)}
-body.mobile .stats,body.mobile .sub:first-of-type{display:none}
-body.mobile .info{max-width:calc(100% - 140px)}
-body.mobile .brand>div:last-child{display:none}
 @media(max-width:760px){
- .topbar{top:10px;left:10px;right:10px;flex-wrap:wrap}.brand{min-width:0;padding:7px 10px}.brand small{display:none}.logo{width:31px;height:31px}.search{order:3;flex-basis:100%;max-width:none}.search input{height:42px}.top-actions{margin-inline-start:auto}.top-actions .pill{padding:8px 10px}
- .side{top:112px;right:10px;bottom:80px;width:min(230px,62vw)}.panel{padding:12px}.stats{gap:4px}.stat{padding:7px 3px}
+ .topbar{top:10px;left:10px;right:10px;flex-wrap:wrap}.brand{min-width:0;padding:7px 10px}.brand>div:last-child{display:none}.logo{width:31px;height:31px}.languageSelect{margin-inline-start:auto}.search{order:3;flex-basis:100%;max-width:none}.search input{height:42px}
  .bottom{left:10px;right:10px;bottom:10px}.info{max-width:calc(100% - 145px);padding:10px 12px}.info p{font-size:10px}.tool{width:40px;height:40px}
 }
 </style>
@@ -63,40 +42,181 @@ body.mobile .brand>div:last-child{display:none}
 <body>
 <div id="scene"></div>
 <div class="topbar">
- <div class="brand"><div class="logo">U</div><div><b>USTHB — مجسم معماري</b><small>ARCHITECTURAL CAMPUS MODEL</small></div></div>
- <div class="search">⌕ <input id="search" placeholder="ابحث عن قاعة مثل 102 أو R1 أو مدخل... / Search campus"></div>
- <div class="top-actions"><button class="menuBtn" id="menuBtn" title="القائمة">☰</button><button class="pill" id="hybrid">GRID</button><button class="pill" id="labels">الأسماء</button></div>
+ <div class="brand"><div class="logo">U</div><div><b id="brandTitle">USTHB — مجسم معماري</b><small id="brandSubtitle">نموذج ثلاثي الأبعاد للحرم الجامعي</small></div></div>
+ <select class="languageSelect" id="languageSelector" aria-label="اللغة"><option value="ar">العربية</option><option value="fr">Français</option><option value="en">English</option></select>
+ <div class="search">⌕ <input id="search" autocomplete="off" placeholder="ابحث عن قاعة مثل 102 أو R1 أو مبنى..."><div class="results" id="results" role="listbox"></div></div>
 </div>
-<aside class="side">
- <section class="panel">
-  <h3><button class="closeSide" id="closeSide">✕</button>استكشف الحرم الجامعي</h3>
-  <div class="sub">واجهات المباني بيضاء، والمدرجات والمسمع والريكتورات ومباني TP رمادي غامق <b>#55585A</b>. بلوكا الماستر بواجهة بيضاء سفلية وزجاج داكن في الجزء العلوي. <a href="https://www.usthb.dz/pages/-study-in-algeria" target="_blank" rel="noopener">الجامعة تنسب تصميم الحرم إلى Oscar Niemeyer</a>.</div>
-  <div class="sub">اكتب «مدخل» لإظهار البوابات المسجلة على الخريطة. الأشجار المسجلة في OpenStreetMap موضوعة على إحداثياتها؛ الإضافات البصرية تقريبية لأن مسح الأشجار غير مكتمل.</div>
-  <div class="stats"><div class="stat"><b>24</b><small>مدرجاً</small></div><div class="stat"><b>3D</b><small>عرض تفاعلي</small></div><div class="stat"><b>360°</b><small>استكشاف</small></div></div>
-  <div class="categories" id="categories">
-   <button class="chip selected" data-cat="all">الكل</button><button class="chip" data-cat="amphi">المدرجات</button><button class="chip" data-cat="block">الكتل</button><button class="chip" data-cat="faculty">الكليات</button><button class="chip" data-cat="tp">TP</button><button class="chip" data-cat="service">المرافق</button>
-  </div>
-  <div class="results" id="results"></div>
- </section>
- <section class="panel">
-  <h3>الملاحة</h3>
-  <div class="sub" id="routeText">اختر وجهة من القائمة، ثم اضغط «ابدأ المسار». يمكن تدوير المشهد وسحبه والتقريب بإصبعين.</div>
-  <div style="display:flex;gap:7px;margin-top:10px">
-   <button class="pill active" id="routeBtn">ابدأ المسار</button><button class="pill" id="clearBtn">مسح</button>
-  </div>
-  <div class="legend"><span><i class="dot" style="background:#e0a534"></i>مدرج</span><span><i class="dot" style="background:#3f74a8"></i>كتلة</span><span><i class="dot" style="background:#5aa0b8"></i>TP</span><span><i class="dot" style="background:#8a6fb8"></i>كلية</span><span><i class="dot" style="background:#3f9a6a"></i>مرفق</span></div>
- </section>
-</aside>
+<div hidden aria-hidden="true">
+ <div id="routeText"></div>
+ <div><button id="routeBtn">Start</button><button id="clearBtn">Clear</button></div>
+</div>
 <div id="toast"></div>
 <div class="bottom">
- <div class="info"><strong id="selectedName">USTHB — الحرم الجامعي</strong><p id="selectedDesc">اسحب لتدوير الخريطة · قرّب بإصبعين أو عجلة الفأرة · اضغط على أي مبنى لاختياره</p></div>
+ <div class="info"><strong id="selectedName">USTHB — الحرم الجامعي</strong><p id="selectedDesc">ابحث عن قاعة أو مبنى للانتقال إليه.</p></div>
  <div class="controls"><button class="tool" id="reset" title="إعادة العرض">⌂</button><button class="tool" id="zoomIn" title="تكبير">＋</button><button class="tool" id="zoomOut" title="تصغير">－</button></div>
 </div>
-<div class="attribution">البيانات الجغرافية: <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© مساهمو OpenStreetMap</a> · ODbL</div>
+<div class="attribution"><span id="attributionLabel">بيانات الخرائط:</span> <a id="osmCopyright" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© مساهمو OpenStreetMap</a> · ODbL</div>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
 <script src="usthb-map-data.js"></script>
 <script>
+const UI_TEXT={
+ ar:{
+  title:'USTHB — الحرم الجامعي ثلاثي الأبعاد',subtitle:'مجسم معماري للجامعة',
+  search:'ابحث عن قاعة مثل 102 أو R1 أو اسم مبنى...',empty:'لا توجد نتائج مطابقة.',
+  campus:'USTHB — الحرم الجامعي',hint:'ابدأ بكتابة اسم مبنى أو رقم قاعة لعرض الاقتراحات.',
+  selected:'المكان المحدد',room:'قاعة',entrance:'مدخل',faculty:'كلية',block:'كتلة قاعات',
+  tp:'مبنى أعمال تطبيقية',amphi:'مدرج',service:'مرفق',floorGround:'الطابق الأرضي',
+  floorFirst:'الطابق الأول',notConfirmed:'ترقيم القاعات غير مؤكد بعد.',
+  mapData:'بيانات الخرائط:',contributors:'مساهمو OpenStreetMap',language:'اللغة',reset:'إعادة العرض',zoomIn:'تكبير',zoomOut:'تصغير',
+  noRoom:'تعذر تحديد هذه القاعة.',wrongBuilding:'تعذر تحديد المبنى على الخريطة.',
+  roomTitle:'قاعة {code} — {building}',roomDescription:'{building} · {floor}',
+  more:'اكتب للبحث عن مزيد من الأماكن.'
+ },
+ fr:{
+  title:'USTHB — Campus universitaire 3D',subtitle:'Modèle architectural du campus',
+  search:'Rechercher une salle (102, R1) ou un bâtiment...',empty:'Aucun résultat correspondant.',
+  campus:'USTHB — Campus universitaire',hint:'Saisissez un nom ou un numéro de salle pour afficher les suggestions.',
+  selected:'Lieu sélectionné',room:'Salle',entrance:'Entrée',faculty:'Faculté',block:'Bloc de salles',
+  tp:'Travaux pratiques',amphi:'Amphithéâtre',service:'Service',floorGround:'Rez-de-chaussée',
+  floorFirst:'Premier étage',notConfirmed:'Numérotation des salles non confirmée.',
+  mapData:'Données cartographiques :',contributors:'Contributeurs OpenStreetMap',language:'Langue',reset:'Réinitialiser la vue',zoomIn:'Zoom avant',zoomOut:'Zoom arrière',
+  noRoom:'Impossible de localiser cette salle.',wrongBuilding:'Bâtiment introuvable sur la carte.',
+  roomTitle:'Salle {code} — {building}',roomDescription:'{building} · {floor}',
+  more:'Saisissez davantage de caractères pour affiner la recherche.'
+ },
+ en:{
+  title:'USTHB — 3D University Campus',subtitle:'Architectural campus model',
+  search:'Search room (102, R1) or building...',empty:'No matching results.',
+  campus:'USTHB — University Campus',hint:'Type a building name or room number to see suggestions.',
+  selected:'Selected place',room:'Room',entrance:'Entrance',faculty:'Faculty',block:'Classroom block',
+  tp:'Laboratory building',amphi:'Lecture hall',service:'Facility',floorGround:'Ground floor',
+  floorFirst:'First floor',notConfirmed:'Room numbering is not confirmed yet.',
+  mapData:'Map data:',contributors:'OpenStreetMap contributors',language:'Language',reset:'Reset view',zoomIn:'Zoom in',zoomOut:'Zoom out',
+  noRoom:'Could not locate this room.',wrongBuilding:'Could not locate the building on the map.',
+  roomTitle:'Room {code} — {building}',roomDescription:'{building} · {floor}',
+  more:'Type more to narrow the results.'
+ }
+};
+const PLACE_NAMES={
+ ar:{
+  entree:'المدخل الرئيسي — باب الزوار',rect:'مبنى الرئاسة',annex:'ملحقة الرئاسة',
+  auditorium:'قاعة المؤتمرات الكبرى',village:'القرية الجامعية','resto-ens':'مطعم الأساتذة',
+  'maison-sc':'دار العلوم',omni:'القاعة الرياضية متعددة الرياضات',serpent:'الممر المغطى — طريق الأفعى',
+  library:'مكتبة الجامعة',bAa:'قاعات 100 — الطابق الأرضي',bAb:'قاعات 200 — الطابق الأول',
+  bBa:'قاعات 300 — الطابق الأرضي',bBb:'قاعات 400 — الطابق الأول',
+  musalla:'المصلى','parking':'موقف سيارات الجامعة',bus:'محطة الحافلات','wc-s':'دورات المياه',
+  h1b:'قاعة الأعمال التطبيقية 1 — الكتلة B (R1–R8 / E1–E8)',h2b:'قاعة الأعمال التطبيقية 2 — الكتلة B (C1–C8 / D1–D8)',
+  ceil:'مركز التعليم المكثف للغات',infirmerie:'عيادة الجامعة',archives:'مركز أرشيف الجامعة',
+  h1c:'قاعة الأعمال التطبيقية 1 — الكتلة C (فيزياء L1)',h1a:'قاعة الأعمال التطبيقية 1 — الكتلة A (كيمياء وأحياء L1)',
+  h2c:'قاعة الأعمال التطبيقية 2 — الكتلة C (L2 وL3)',h2a:'قاعة الأعمال التطبيقية 2 — الكتلة A (L2 وL3 والماستر)',
+  master1:'مبنى الماستر 1',master2:'مبنى الماستر 2',
+  civil:'كلية الهندسة المدنية',fgmgp:'كلية الهندسة الميكانيكية وهندسة الطرائق',
+  earth:'كلية علوم الأرض والجغرافيا والتهيئة الإقليمية',elec:'كلية الهندسة الكهربائية',
+  phys:'كلية الفيزياء',chem:'كلية الكيمياء',bio:'كلية علوم الطبيعة والحياة',
+  cri:'مركز الحسابات (CRI)',plateau:'المنصة التقنية للتحليلات الفيزيائية والكيميائية',
+  docmeca:'مصلحة الرصيد الوثائقي — الهندسة الميكانيكية',
+  'passage-fac':'الممر المغطى بين الكليات',maths:'كلية الرياضيات',
+  blocB:'الكتلة التعليمية B',info:'كلية الإعلام الآلي',conf:'قاعة المحاضرات',
+  halltech:'القاعة التكنولوجية','entree-bd':'مدخل شارع كادا رزيق'
+ },
+ fr:{
+  entree:'Entrée principale — Bab Ezzouar',rect:'Rectorat',annex:'Annexe du rectorat',
+  auditorium:'Auditorium',village:'Village universitaire','resto-ens':'Restaurant des enseignants',
+  'maison-sc':'Maison de la science',omni:'Salle omnisport',serpent:'Passage couvert — le Serpent',
+  library:'Bibliothèque de l’USTHB',bAa:'Salles 100 — rez-de-chaussée',bAb:'Salles 200 — premier étage',
+  bBa:'Salles 300 — rez-de-chaussée',bBb:'Salles 400 — premier étage',
+  musalla:'Salle de prière','parking':'Parking USTHB',bus:'Station de bus','wc-s':'Toilettes',
+  h1b:'Hall TP 1 — Bloc B (R1–R8 / E1–E8)',h2b:'Hall TP 2 — Bloc B (C1–C8 / D1–D8)',
+  ceil:'Centre d’enseignement intensif des langues',infirmerie:'Infirmerie',
+  archives:'Centre des archives de l’USTHB',h1c:'Hall TP 1 — Bloc C (Physique L1)',
+  h1a:'Hall TP 1 — Bloc A (Chimie/Biologie L1)',h2c:'Hall TP 2 — Bloc C (L2 et L3)',
+  h2a:'Hall TP 2 — Bloc A (L2, L3 et Master)',master1:'Bloc de master 1',master2:'Bloc de master 2',
+  civil:'Faculté de Génie Civil',fgmgp:'Faculté de Génie Mécanique et Génie des Procédés',
+  earth:'Faculté des Sciences de la Terre (FSTGAT)',elec:'Faculté de Génie Électrique',
+  phys:'Faculté de Physique',chem:'Faculté de Chimie',bio:'Faculté des Sciences Biologiques',
+  cri:'Centre de calcul (CRI)',plateau:'Plateau technique des analyses physico-chimiques',
+  docmeca:'Service de gestion du fond documentaire (génie mécanique)',
+  'passage-fac':'Passage couvert des facultés',maths:'Faculté de Mathématiques',
+  blocB:'Bloc pédagogique B',info:'Faculté d’Informatique',conf:'Salle de conférence',
+  halltech:'Hall Technologique','entree-bd':'Entrée — Boulevard Kada Rezig'
+ },
+ en:{
+  entree:'Main entrance — Bab Ezzouar',rect:'Rectorate',annex:'Rectorate Annex',
+  auditorium:'Main Auditorium',village:'University Village','resto-ens':'Faculty Restaurant',
+  'maison-sc':'Science House',omni:'Sports Hall',serpent:'Covered Walkway — The Serpent',
+  library:'USTHB Library',bAa:'Rooms 100 — Ground Floor',bAb:'Rooms 200 — First Floor',
+  bBa:'Rooms 300 — Ground Floor',bBb:'Rooms 400 — First Floor',
+  musalla:'Prayer Room',parking:'USTHB Parking',bus:'Bus Station','wc-s':'Restrooms',
+  h1b:'Lab Hall 1 — Block B (R1–R8 / E1–E8)',h2b:'Lab Hall 2 — Block B (C1–C8 / D1–D8)',
+  ceil:'Intensive Language Teaching Center',infirmerie:'Campus Clinic',
+  archives:'USTHB Archives Center',h1c:'Lab Hall 1 — Block C (Physics L1)',
+  h1a:'Lab Hall 1 — Block A (Chemistry/Biology L1)',h2c:'Lab Hall 2 — Block C (L2 and L3)',
+  h2a:'Lab Hall 2 — Block A (L2, L3 and Master)',master1:'Master Building 1',
+  master2:'Master Building 2',civil:'Faculty of Civil Engineering',
+  fgmgp:'Faculty of Mechanical Engineering and Process Engineering',
+  earth:'Faculty of Earth Sciences (FSTGAT)',elec:'Faculty of Electrical Engineering',
+  phys:'Faculty of Physics',chem:'Faculty of Chemistry',bio:'Faculty of Biological Sciences',
+  cri:'Computing Center (CRI)',plateau:'Physicochemical Analysis Technical Platform',
+  docmeca:'Mechanical Engineering Documentation Service',
+  'passage-fac':'Covered Walkway between Faculties',maths:'Faculty of Mathematics',
+  blocB:'Teaching Block B',info:'Faculty of Computer Science',conf:'Conference Room',
+  halltech:'Technology Hall','entree-bd':'Entrance — Kada Rezig Boulevard'
+ }
+};
+const MAP_LABELS={
+ ar:{'route de bab ezzouar':'طريق باب الزوار','bd kada rezig':'شارع كادا رزيق',
+  "bd de l'universite":'شارع الجامعة','chemin des classes':'ممر القاعات',
+  'petit lac':'البحيرة الصغيرة','grand lac':'البحيرة الكبيرة',
+  'bloc de classes a — ancien bloc (100–200)':'كتلة القاعات A — القديمة (100–200)',
+  'bloc de classes b — nouveau bloc (300–400)':'كتلة القاعات B — الجديدة (300–400)',
+  'passage couvert (le serpent) — طريق الافعى':'الممر المغطى — طريق الأفعى',
+  'passage couvert — طريق الافعى':'الممر المغطى — طريق الأفعى'},
+ fr:{'route de bab ezzouar':'Route de Bab Ezzouar','bd kada rezig':'Boulevard Kada Rezig',
+  "bd de l'universite":"Boulevard de l’Université",'chemin des classes':'Allée des salles',
+  'petit lac':'Petit lac','grand lac':'Grand lac',
+  'bloc de classes a — ancien bloc (100–200)':'Bloc de classes A — ancien bloc (100–200)',
+  'bloc de classes b — nouveau bloc (300–400)':'Bloc de classes B — nouveau bloc (300–400)'},
+ en:{'route de bab ezzouar':'Bab Ezzouar Road','bd kada rezig':'Kada Rezig Boulevard',
+  "bd de l'universite":'University Boulevard','chemin des classes':'Classroom Walkway',
+  'petit lac':'Small Lake','grand lac':'Large Lake',
+  'bloc de classes a — ancien bloc (100–200)':'Classroom Block A — Old Block (100–200)',
+  'bloc de classes b — nouveau bloc (300–400)':'Classroom Block B — New Block (300–400)',
+  'passage couvert (le serpent) — طريق الافعى':'Covered Walkway — The Serpent'}
+};
+const initialLanguage=new URLSearchParams(location.search).get('lang');
+let currentLanguage=UI_TEXT[initialLanguage]?initialLanguage:'ar';
+try{const savedLanguage=localStorage.getItem('usthbLanguage');if(UI_TEXT[savedLanguage])currentLanguage=savedLanguage}catch(e){}
+function tr(key){return UI_TEXT[currentLanguage][key]||UI_TEXT.en[key]||key}
+function normalizeSearchText(value){return String(value||'').normalize('NFD').replace(/[\u0300-\u036f\u064b-\u065f]/g,'').replace(/[٠-٩]/g,d=>String(d.charCodeAt(0)-1632)).replace(/[۰-۹]/g,d=>String(d.charCodeAt(0)-1776)).toLowerCase().replace(/[’'`]/g,'').replace(/[^\p{L}\p{N}]+/gu,' ').trim().replace(/\s+/g,' ')}
+function placeDisplayName(item,language=currentLanguage){
+ const roomCode=item.interiorRoomCode||item.roomCode;
+ if(item.roomPreview&&roomCode){const base=item.baseBuilding||buildings.find(b=>b.id===item.interiorFloorId);return UI_TEXT[language].roomTitle.replace('{code}',roomCode).replace('{building}',base?placeDisplayName(base,language):'USTHB')}
+ const duplicate=duplicatePlaceNames&&duplicatePlaceNames.get(item.id);
+ if(duplicate)return duplicate[language];
+ if(item.id.startsWith('amphi-'))return language==='ar'?'مدرج '+item.id.slice(6):language==='en'?'Lecture Hall '+item.id.slice(6):'Amphi '+item.id.slice(6);
+ return PLACE_NAMES[language][item.id]||item.name||'';
+}
+function categoryDisplayName(item,language=currentLanguage){
+ const key=item.isEntrance?'entrance':item.category;
+ return UI_TEXT[language][key]||UI_TEXT[language].service;
+}
+function selectedDescription(item,language=currentLanguage){
+ if(item.roomPreview&&item.interiorRoomCode){const building=item.baseBuilding||buildings.find(b=>b.id===item.interiorFloorId),floor=UI_TEXT[language][item.floorKey||'floorGround'];return UI_TEXT[language].roomDescription.replace('{building}',building?placeDisplayName(building,language):'USTHB').replace('{floor}',floor)}
+ return UI_TEXT[language].selected+' · '+categoryDisplayName(item,language);
+}
+function translatedMapLabel(source,language=currentLanguage){
+ const normalized=normalizeSearchText(source);
+ const translated=Object.entries(MAP_LABELS[language]).find(([key])=>normalizeSearchText(key)===normalized);
+ if(translated)return translated[1];
+ const roomMatch=String(source).match(/^(?:Salle|Room)\s+([A-Z]?\d+)$/i);
+ if(roomMatch)return UI_TEXT[language].room+' '+roomMatch[1];
+ const mapped=buildings.find(item=>normalizeSearchText(item.name)===normalized);
+ if(mapped)return placeDisplayName(mapped,language);
+ const feature=mapData.buildings.find(item=>normalizeSearchText(item.n)===normalized&&item.item);
+ if(feature)return placeDisplayName(feature.item,language);
+ return source;
+}
 const root=document.getElementById('scene');
 const scene=new THREE.Scene();{const c=document.createElement('canvas');c.width=2;c.height=256;const x=c.getContext('2d');const g=x.createLinearGradient(0,0,0,256);g.addColorStop(0,'#b9c5c1');g.addColorStop(.58,'#dedfd6');g.addColorStop(1,'#f1ecdf');x.fillStyle=g;x.fillRect(0,0,2,256);scene.background=new THREE.CanvasTexture(c);}
 const camera=new THREE.PerspectiveCamera(42,innerWidth/innerHeight,1,7000);camera.position.set(1300,1850,1550);
@@ -125,7 +245,9 @@ const markTex=(()=>{const c=document.createElement('canvas');c.width=c.height=25
 const asphaltMat=new THREE.MeshStandardMaterial({map:asphaltTex,roughness:.95}),roadMarkMat=new THREE.MeshStandardMaterial({map:markTex,roughness:.95});asphaltMat.userData.tile=12;roadMarkMat.userData.tile=12;roadMarkMat.userData.fullV=1;slabMat.userData.tile=7;
 const roadMat=mat(0x58615e,.95),curbMat=mat(0xd0c8b7),walkMat=mat(0xd3cbb9),grassMat=mat(0x87916a),treeMat=mat(0x647a50),trunkMat=mat(0x80664f),waterMat=new THREE.MeshStandardMaterial({color:0x729d9a,roughness:.18,metalness:.12});
 const buildings=[],occ=[];
-const LABELS=[];function makeLabel(text,sc=2){const c=document.createElement('canvas');const x=c.getContext('2d');x.font='bold 40px Segoe UI, Arial';const w=Math.ceil(x.measureText(text).width)+40;c.width=w;c.height=64;x.font='bold 40px Segoe UI, Arial';x.fillStyle='rgba(255,255,255,.95)';x.beginPath();x.roundRect?x.roundRect(0,0,w,64,32):x.rect(0,0,w,64);x.fill();x.fillStyle='#1b2a24';x.textBaseline='middle';x.fillText(text,20,34);const t=new THREE.CanvasTexture(c);t.minFilter=THREE.LinearFilter;const s=new THREE.Sprite(new THREE.SpriteMaterial({map:t,depthTest:false,transparent:true}));s.visible=false;s.scale.set(w/64*sc,sc,1);s.renderOrder=10;s.userData={w:w/64,sc};LABELS.push(s);return s}
+const LABELS=[];
+function labelTexture(text){const c=document.createElement('canvas'),x=c.getContext('2d');x.font='bold 40px Segoe UI, Arial';const w=Math.ceil(x.measureText(text).width)+40;c.width=w;c.height=64;x.font='bold 40px Segoe UI, Arial';x.fillStyle='rgba(255,255,255,.95)';x.beginPath();x.roundRect?x.roundRect(0,0,w,64,32):x.rect(0,0,w,64);x.fill();x.fillStyle='#1b2a24';x.textBaseline='middle';x.fillText(text,20,34);const texture=new THREE.CanvasTexture(c);texture.minFilter=THREE.LinearFilter;return{texture,width:w/64}}
+function makeLabel(text,sc=2){const{texture,width}=labelTexture(text),s=new THREE.Sprite(new THREE.SpriteMaterial({map:texture,depthTest:false,transparent:true}));s.visible=false;s.scale.set(width*sc,sc,1);s.renderOrder=10;s.userData={w:width,sc,sourceText:text};LABELS.push(s);return s}
 function label(text,x,z,y=2,sc=1.4){const l=makeLabel(text,sc);l.position.set(x,y,z);scene.add(l);return l}
 function add(item){buildings.push(item);return item}
 const legacyStart=scene.children.length;
@@ -321,6 +443,7 @@ const actualMeshes=[];
 function cleanRing(points){const ring=[];points.forEach(p=>{const prev=ring[ring.length-1];if(!prev||Math.hypot(p[0]-prev[0],p[1]-prev[1])>1e-3)ring.push(p)});if(ring.length>1&&Math.hypot(ring[0][0]-ring[ring.length-1][0],ring[0][1]-ring[ring.length-1][1])<=1e-3)ring.pop();if(ring.length<3)throw new Error('Invalid map polygon: fewer than three unique vertices.');return ring}
 function shapeFrom(points,holes=[]){const outer=cleanRing(points),s=new THREE.Shape();outer.forEach((p,i)=>i?s.lineTo(p[0],-p[1]):s.moveTo(p[0],-p[1]));s.closePath();holes.forEach(r=>{const ring=cleanRing(r),h=new THREE.Path();ring.forEach((p,i)=>i?h.lineTo(p[0],-p[1]):h.moveTo(p[0],-p[1]));h.closePath();s.holes.push(h)});return s}
 function polygonCenter(points){let area=0,x=0,z=0;for(let i=0;i<points.length;i++){const a=points[i],b=points[(i+1)%points.length],c=a[0]*b[1]-b[0]*a[1];area+=c;x+=(a[0]+b[0])*c;z+=(a[1]+b[1])*c}return Math.abs(area)<1e-6?[points[0][0],points[0][1]]:[x/(3*area),z/(3*area)]}
+function polygonContains(point,points){let inside=false;for(let i=0,j=points.length-1;i<points.length;j=i++){const a=points[i],b=points[j];if((a[1]>point[1])!==(b[1]>point[1])&&point[0]<(b[0]-a[0])*(point[1]-a[1])/((b[1]-a[1])||1e-9)+a[0])inside=!inside}return inside}
 function flatArea(points,material,y){const g=new THREE.ShapeGeometry(shapeFrom(points));g.rotateX(-Math.PI/2);const m=new THREE.Mesh(g,material);m.position.y=y;m.receiveShadow=true;scene.add(m);return m}
 const facadeFrames=[],facadeGlazing=[],arcadeFrames=[],arcadeGlazing=[],liaisonPiers=[],facultyPiers=[],serpentSupports=[],facadeTransform=new THREE.Object3D();
 function addFacadeInstance(target,x,y,z,rotation,width,height,depth){
@@ -511,20 +634,122 @@ buildings.forEach(b=>{
   if(score>bestScore){bestScore=score;best=f}
  });
  if(best&&((bestScore>0)||Math.hypot(best.x-b.x,best.z-b.z)<45)){
-  b.x=best.x;b.z=best.z;b.group={traverse:fn=>fn(best.mesh)};best.item=b;
+  b.x=best.x;b.z=best.z;b.mapFeatures=[best];b.group={traverse:fn=>b.mapFeatures.forEach(feature=>fn(feature.mesh))};best.item=b;
  }
 });
 mapData.buildings.forEach(f=>{
  if(f.item)return;
+ if(!f.n){
+  const center=polygonCenter(f.p);
+  let owner=null,distance=Infinity;
+  buildings.forEach(b=>{
+   if(!b.mapFeatures)return;
+   b.mapFeatures.forEach(parent=>{
+    if(!polygonContains(center,parent.p))return;
+    const d=Math.hypot(center[0]-parent.x,center[1]-parent.z);
+    if(d<distance){owner=b;distance=d}
+   })
+  });
+  if(owner){owner.mapFeatures.push(f);f.item=owner;return}
+ }
  let nearest=null,distance=28;
  buildings.forEach(b=>{if(b.group)return;const d=Math.hypot(f.x-b.x,f.z-b.z);if(d<distance){nearest=b;distance=d}});
- if(nearest){nearest.x=f.x;nearest.z=f.z;nearest.group={traverse:fn=>fn(f.mesh)};f.item=nearest}
+ if(nearest){nearest.x=f.x;nearest.z=f.z;nearest.mapFeatures=[f];nearest.group={traverse:fn=>nearest.mapFeatures.forEach(feature=>fn(feature.mesh))};f.item=nearest}
 });
 mapData.gates.forEach(g=>{
  const item=buildings.find(b=>b.id===g.id)||add({id:g.id,name:g.name,category:'service',x:g.x,z:g.z,desc:g.desc});
  Object.assign(item,{name:g.name,category:'service',x:g.x,z:g.z,desc:g.desc,group:{traverse:fn=>g.marker.traverse(fn)},label:g.markerLabel,isEntrance:true});
  g.item=item;g.markerParts.forEach(part=>{part.userData.mapItem=item})
 });
+const searchablePlaces=buildings.filter(place=>place.name&&place.group&&(place.mapFeatures||place.isEntrance));
+const duplicateBuckets=new Map();
+searchablePlaces.forEach(place=>{
+ const key=normalizeSearchText(place.name).replace(/\s+\d+$/,'');
+ if(!duplicateBuckets.has(key))duplicateBuckets.set(key,[]);
+ duplicateBuckets.get(key).push(place)
+});
+const duplicatePlaceNames=new Map();
+duplicateBuckets.forEach((places,key)=>{
+ if(places.length<2)return;
+ const bases={
+  buvette:{ar:'مقهى',fr:'Buvette',en:'Cafeteria'},
+  parking:{ar:'موقف سيارات',fr:'Parking',en:'Parking'}
+ };
+ const base=bases[key];
+ if(!base)return;
+ places.sort((a,b)=>a.id.localeCompare(b.id)).forEach((place,index)=>{
+  duplicatePlaceNames.set(place.id,{
+   ar:base.ar+' '+(index+1),fr:base.fr+' '+(index+1),en:base.en+' '+(index+1)
+  })
+ })
+});
+const BUILDING_HIGHLIGHT_COLOR=0xff8c00;
+let categoryBuildingHighlights=[];
+function restoreCategoryBuildingColors(){
+ categoryBuildingHighlights.forEach(entry=>{
+  entry.mesh.material=entry.original;
+  entry.highlighted.forEach(material=>material.dispose());
+ });
+ categoryBuildingHighlights=[];
+}
+function categoryOfFeature(feature){
+ const name=String(feature.n||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+ if(/auditorium/.test(name))return 'auditorium';
+ if(/rectorat/.test(name))return 'rectorat';
+ if(/300-400|classes b/.test(name))return 'rooms300';
+ if(/100-200|classes a/.test(name))return 'rooms100';
+ if(/tp|technolog|technologique/.test(name))return 'tp';
+ if(/faculty|facult|mathematique|physique|chimie|biologique|informatique|g.nie|ingenier/.test(name))return 'faculty';
+ if(feature.item&&feature.item.category==='faculty')return 'faculty';
+ if(feature.item&&feature.item.category==='tp')return 'tp';
+ return 'other';
+}
+function applyCategoryBuildingColors(mode){
+ restoreCategoryBuildingColors();
+ let coloredBuildings=0;
+ mapData.buildings.forEach(feature=>{
+  if(!feature.mesh)return;
+  const category=categoryOfFeature(feature);
+  if(mode!=='all'&&mode!==category)return;
+  const original=feature.mesh.material;
+  const materials=Array.isArray(original)?original:[original];
+  const highlighted=materials.map(material=>{
+   const clone=material.clone();
+   clone.color.setHex(BUILDING_HIGHLIGHT_COLOR);
+   if(clone.emissive)clone.emissive.setHex(0x7a3a00);
+   if(typeof clone.emissiveIntensity==='number')clone.emissiveIntensity=.12;
+   if(clone.roughness!==undefined)clone.roughness=.68;
+   return clone;
+  });
+  feature.mesh.material=Array.isArray(original)?highlighted:highlighted[0];
+  categoryBuildingHighlights.push({mesh:feature.mesh,original,highlighted});
+  coloredBuildings++;
+ });
+ const names={
+  all:'تم تلوين كل المباني بالأصفر الذهبي المائل للبرتقالي',
+  faculty:'تم تلوين '+coloredBuildings+' جزءاً من مباني الكليات',
+  rooms100:'تم تلوين '+coloredBuildings+' جزءاً من مباني قاعات 100 / 200',
+  rooms300:'تم تلوين '+coloredBuildings+' جزءاً من مباني قاعات 300 / 400',
+  tp:'تم تلوين '+coloredBuildings+' جزءاً من مباني TP',
+  rectorat:'تم تلوين '+coloredBuildings+' جزءاً من مبنى الريكتوراه',
+  auditorium:'تم تلوين '+coloredBuildings+' جزءاً من مبنى المسمع'
+ };
+ toast(names[mode]||'تمت إعادة الألوان الأصلية');
+}
+function focusCategoryBuildings(mode){
+ const features=mapData.buildings.filter(feature=>feature.mesh&&categoryOfFeature(feature)===mode);
+ if(!features.length){toast('لم أجد مباني مطابقة في بيانات OpenStreetMap');return}
+ const bounds=new THREE.Box3();
+ features.forEach(feature=>feature.p.forEach(point=>bounds.expandByPoint(new THREE.Vector3(point[0],0,point[1]))));
+ const center=bounds.getCenter(new THREE.Vector3()),size=bounds.getSize(new THREE.Vector3());
+ const halfVertical=THREE.MathUtils.degToRad(camera.fov/2);
+ const panelWidth=document.body.classList.contains('mobile')?0:document.querySelector('.side').getBoundingClientRect().width+32;
+ const visibleAspect=Math.max(.45,(innerWidth-panelWidth)/innerHeight);
+ const halfHorizontal=Math.atan(Math.tan(halfVertical)*visibleAspect);
+ const distance=Math.max(size.x/(2*Math.tan(halfHorizontal)),size.z/(2*Math.tan(halfVertical)))*1.3;
+ const target=new THREE.Vector3(center.x,0,center.z),direction=camera.position.clone().sub(controls.target).normalize();
+ fly={t0:performance.now(),fromT:controls.target.clone(),toT:target,fromP:camera.position.clone(),toP:target.clone().add(direction.multiplyScalar(distance))};
+}
 const tpBlockIds=new Set(['h1a','h1b','h1c','h2a','h2b','h2c']);
 mapData.buildings.forEach(f=>{if(f.item&&tpBlockIds.has(f.item.id)){f.mesh.material[0].color.setHex(0x55585a);f.mesh.material[1].color.setHex(0x55585a)}});
 const roadTypes=new Set(['primary','primary_link','secondary','secondary_link','tertiary','tertiary_link','residential','unclassified','service','busway','track','living_street']);
@@ -641,7 +866,45 @@ function clearRoomBuildingHighlight(){
  highlightedRoomMeshes.forEach(entry=>{entry.mesh.material=entry.original;entry.highlighted.forEach(material=>material.dispose())});
  highlightedRoomMeshes=[]
 }
+let highlightedSelectionMeshes=[];
+function clearSelectionHighlight(){
+ highlightedSelectionMeshes.forEach(entry=>{
+  entry.mesh.material=entry.original;
+  entry.highlighted.forEach(material=>material.dispose());
+ });
+ highlightedSelectionMeshes=[];
+ if(selected&&selected.label&&selected.label.userData)selected.label.visible=labelsVisible;
+}
+function highlightSelection(item){
+ clearSelectionHighlight();
+ selected=item;
+ if(item.label&&item.label.userData){
+  item.label.userData.alwaysVisible=true;
+  item.label.visible=true;
+ }
+ if(!item.group)return;
+ item.group.traverse(mesh=>{
+  if(!mesh.isMesh)return;
+  const original=mesh.material;
+  const materials=Array.isArray(original)?original:[original];
+  const highlighted=materials.map(material=>{
+   const clone=material.clone();
+   clone.color.setHex(BUILDING_HIGHLIGHT_COLOR);
+   if(clone.emissive)clone.emissive.setHex(0x7a3a00);
+   if(typeof clone.emissiveIntensity==='number')clone.emissiveIntensity=.28;
+   if(clone.roughness!==undefined)clone.roughness=.38;
+   if(clone.metalness!==undefined)clone.metalness=.08;
+   return clone;
+  });
+  mesh.material=Array.isArray(original)?highlighted:highlighted[0];
+  highlightedSelectionMeshes.push({mesh,original,highlighted});
+ });
+}
 function focusRoomBuilding(item){
+ if(item.label&&item.label.userData){
+  item.label.userData.alwaysVisible=true;
+  item.label.visible=true;
+ }
  const blockPrefix=String(item.interiorFloorId||'').slice(0,2);
  const featureNames={
   bA:new Set(['sallesimpaires100200','sallespaires100200','blocdeclassesasalles100200']),
@@ -652,8 +915,13 @@ function focusRoomBuilding(item){
  const bounds=new THREE.Box3();
  features.forEach(feature=>{
   feature.p.forEach(p=>bounds.expandByPoint(new THREE.Vector3(p[0],0,p[1])));
-  const original=feature.mesh.material,materials=Array.isArray(original)?original:[original],highlighted=materials.map((material,index)=>{
-   const clone=material.clone();clone.color.setHex(index===0?0xb4aea1:0xd6d0c3);
+  const original=feature.mesh.material,materials=Array.isArray(original)?original:[original],highlighted=materials.map(material=>{
+   const clone=material.clone();
+   clone.color.setHex(BUILDING_HIGHLIGHT_COLOR);
+   if(clone.emissive)clone.emissive.setHex(0x7a3a00);
+   if(typeof clone.emissiveIntensity==='number')clone.emissiveIntensity=.28;
+   if(clone.roughness!==undefined)clone.roughness=.38;
+   if(clone.metalness!==undefined)clone.metalness=.08;
    return clone
   });
   feature.mesh.material=Array.isArray(original)?highlighted:highlighted[0];
@@ -668,14 +936,14 @@ function focusRoomBuilding(item){
 }
 const classroomFloorIds=new Set(['bAa','bAb','bBa','bBb']);
 function openInteriorView(floorId,roomCode='',confirmed=false){
- const params=new URLSearchParams({floor:floorId});
+ const params=new URLSearchParams({floor:floorId,lang:currentLanguage});
  if(roomCode){params.set('room',roomCode);params.set('confirmed',confirmed?'1':'0')}
  window.location.href='usthb-interior-corridor.html?'+params.toString()
 }
 function addInteriorEntryButton(floorId,roomCode='',confirmed=false){
  const button=document.createElement('a');button.className='pill active';
- button.textContent=roomCode?'دخول إلى ممر القاعة '+roomCode:'دخول إلى الممر';
- const params=new URLSearchParams({floor:floorId});
+ button.textContent=roomCode?(currentLanguage==='ar'?'دخول إلى ممر القاعة ':currentLanguage==='fr'?'Accéder au couloir de la salle ':'Open room corridor ')+roomCode:(currentLanguage==='ar'?'دخول إلى الممر':currentLanguage==='fr'?'Accéder au couloir':'Open corridor');
+ const params=new URLSearchParams({floor:floorId,lang:currentLanguage});
  if(roomCode){params.set('room',roomCode);params.set('confirmed',confirmed?'1':'0')}
  button.href='usthb-interior-corridor.html?'+params.toString();
  const description=document.getElementById('selectedDesc');
@@ -683,7 +951,7 @@ function addInteriorEntryButton(floorId,roomCode='',confirmed=false){
 }
 var select=function(item){
  if(item.roomCode){openInteriorView(item.floorId||'bAa',item.roomCode,!!item.roomConfirmed);return}
- clearRoomBuildingHighlight();if(!item.roomCode)hideRoomMarker();selected=item;document.getElementById('selectedName').textContent=item.name;document.getElementById('selectedDesc').textContent=item.desc;if(item.roomPreview)focusRoomBuilding(item);else flyTo(item.x,item.z,190);document.getElementById('routeText').textContent='الوجهة المحددة: '+item.name+' — اضغط ابدأ المسار لرسم مسار إرشادي.';destination=item
+ clearRoomBuildingHighlight();clearSelectionHighlight();restoreCategoryBuildingColors();if(!item.roomCode)hideRoomMarker();selected=item;document.getElementById('selectedName').textContent=placeDisplayName(item);document.getElementById('selectedDesc').textContent=selectedDescription(item);if(item.roomPreview)focusRoomBuilding(item);else{highlightSelection(item);flyTo(item.x,item.z,190)}document.getElementById('routeText').textContent=tr('selected')+': '+placeDisplayName(item);destination=item;closeSearchSuggestions()
  const floorId=item.interiorFloorId||(classroomFloorIds.has(item.id)?item.id:'');
  if(floorId)addInteriorEntryButton(floorId,item.interiorRoomCode||'',!!item.interiorConfirmed)
 }
@@ -748,41 +1016,77 @@ function showRoomMarker(room){
 }
 function selectRoom(room){
  const building=buildings.find(b=>b.id===room.zone.id);
- if(!building){toast('تعذر تحديد المبنى الخارجي لهذه القاعة');return}
+ if(!building){toast(tr('wrongBuilding'));return}
  select({
   id:'room-preview-'+room.code,name:building.name+' — قاعة '+room.code,category:building.category,
   x:building.x,z:building.z,
   desc:'المبنى الخارجي: '+building.name+' · '+room.zone.floor+' · '+room.guide,
-   roomPreview:true,interiorFloorId:room.zone.id,interiorRoomCode:room.code,interiorConfirmed:room.confirmed
+   roomPreview:true,baseBuilding:building,floorKey:room.zone.levelY>1?'floorFirst':'floorGround',interiorFloorId:room.zone.id,interiorRoomCode:room.code,interiorConfirmed:room.confirmed
  })
 }
 function renderList(query=''){
  const list=document.getElementById('results');list.innerHTML='';
- const q=String(query||'').trim().toLowerCase(),room=roomTargetFromQuery(query);
+ const q=normalizeSearchText(query),room=roomTargetFromQuery(query);
+ list.classList.toggle('open',!!q);
+ if(!q)return;
  if(room){
   const btn=document.createElement('button');btn.className='place room-result';btn.dataset.searchResult='true';
-  const title=document.createElement('span');title.textContent='قاعة '+room.code+' — '+room.zone.section;
-  const detail=document.createElement('small');detail.textContent=room.confirmed?room.zone.floor+(room.order?' · '+room.order+'/'+room.total:'')+(room.side?' · '+room.side:''):room.zone.floor+' · الترقيم بانتظار التأكيد';
+  const title=document.createElement('span');title.textContent=tr('room')+' '+room.code+' — '+tr(room.zone.levelY>1?'floorFirst':'floorGround');
+  const detail=document.createElement('small');detail.textContent=room.order?room.order+'/'+room.total:tr(room.confirmed?'selected':'notConfirmed');
   btn.append(title,detail);btn.onclick=()=>selectRoom(room);list.appendChild(btn)
  }
- const matches=buildings.filter(b=>{
-  if(!b.name||!b.group||(category!=='all'&&b.category!==category))return false;
-  if(!q)return true;
-  return[b.name,b.desc,placeAliases[b.id]].some(s=>String(s||'').toLowerCase().includes(q))
- });
- matches.forEach(b=>{const btn=document.createElement('button');btn.className='place';btn.dataset.searchResult='true';btn.innerHTML='<span>'+b.name+'</span><small>'+(b.isEntrance?'مدخل':({amphi:'مدرج',block:'كتلة',tp:'TP',faculty:'كلية',service:'مرفق'}[b.category]))+'</small>';btn.onclick=()=>select(b);list.appendChild(btn)});
- if(!room&&!matches.length){const empty=document.createElement('div');empty.className='sub';empty.textContent='لا توجد نتيجة مطابقة.';list.appendChild(empty)}
+ const matches=searchablePlaces.filter(b=>{
+  const terms=[b.name,placeDisplayName(b),placeAliases[b.id],...(b.mapFeatures||[]).map(feature=>feature.n),...Object.keys(PLACE_NAMES).map(language=>PLACE_NAMES[language][b.id])];
+  return terms.some(value=>normalizeSearchText(value).includes(q))
+ }).sort((a,b)=>placeDisplayName(a).localeCompare(placeDisplayName(b),currentLanguage));
+ matches.slice(0,12).forEach(b=>{const btn=document.createElement('button');btn.className='place';btn.dataset.searchResult='true';btn.setAttribute('role','option');const name=document.createElement('span'),type=document.createElement('small');name.textContent=placeDisplayName(b);type.textContent=categoryDisplayName(b);btn.append(name,type);btn.onclick=()=>select(b);list.appendChild(btn)});
+ if(!room&&!matches.length){const empty=document.createElement('div');empty.className='sub';empty.textContent=tr('empty');list.appendChild(empty)}
+ else if(matches.length>12){const more=document.createElement('div');more.className='sub';more.textContent=tr('more');list.appendChild(more)}
 }
-renderList();
+function closeSearchSuggestions(){document.getElementById('results').classList.remove('open')}
+function applyLanguage(language){
+ if(!UI_TEXT[language])return;
+ currentLanguage=language;
+ document.documentElement.lang=language;document.documentElement.dir=language==='ar'?'rtl':'ltr';
+ try{localStorage.setItem('usthbLanguage',language)}catch(e){}
+ const pageUrl=new URL(location.href);pageUrl.searchParams.set('lang',language);history.replaceState(null,'',pageUrl);
+ document.title=tr('title');
+ document.getElementById('brandTitle').textContent=tr('title');
+ document.getElementById('brandSubtitle').textContent=tr('subtitle');
+ const search=document.getElementById('search');search.placeholder=tr('search');
+ const languageSelector=document.getElementById('languageSelector');languageSelector.value=language;languageSelector.setAttribute('aria-label',tr('language'));
+ document.getElementById('selectedName').textContent=selected?placeDisplayName(selected):tr('campus');
+ document.getElementById('selectedDesc').textContent=selected?selectedDescription(selected):tr('hint');
+ if(selected){const floorId=selected.interiorFloorId||(classroomFloorIds.has(selected.id)?selected.id:'');if(floorId)addInteriorEntryButton(floorId,selected.interiorRoomCode||'',!!selected.interiorConfirmed)}
+ document.getElementById('attributionLabel').textContent=tr('mapData');
+ document.getElementById('osmCopyright').textContent='© '+tr('contributors');
+ document.getElementById('reset').title=tr('reset');
+ document.getElementById('zoomIn').title=tr('zoomIn');
+ document.getElementById('zoomOut').title=tr('zoomOut');
+ LABELS.forEach(sprite=>{
+  const{texture,width}=labelTexture(translatedMapLabel(sprite.userData.sourceText,language));
+  const oldTexture=sprite.material.map;sprite.material.map=texture;sprite.material.needsUpdate=true;
+  sprite.userData.w=width;sprite.scale.set(width*sprite.userData.sc,sprite.userData.sc,1);
+  if(oldTexture)oldTexture.dispose()
+ });
+ renderList(search.value)
+}
+document.getElementById('languageSelector').onchange=event=>applyLanguage(event.target.value);
+document.getElementById('search').addEventListener('input',event=>renderList(event.target.value));
+document.getElementById('search').addEventListener('focus',event=>{if(event.target.value.trim())renderList(event.target.value)});
+document.getElementById('search').addEventListener('keydown',event=>{
+ if(event.key==='Escape'){closeSearchSuggestions();return}
+ if(event.key!=='Enter')return;
+ const room=roomTargetFromQuery(event.currentTarget.value);
+ if(room){selectRoom(room);return}
+ const first=document.querySelector('#results [data-search-result]');if(first)first.click()
+});
+document.addEventListener('pointerdown',event=>{if(!event.target.closest('.search'))closeSearchSuggestions()});
+applyLanguage(currentLanguage);
+addEventListener('pageshow',()=>setTimeout(()=>{
+ try{const savedLanguage=localStorage.getItem('usthbLanguage');if(UI_TEXT[savedLanguage]&&(savedLanguage!==currentLanguage||document.getElementById('languageSelector').value!==savedLanguage))applyLanguage(savedLanguage)}catch(e){}
+},0));
 
-function detectDevice(){const m=matchMedia('(max-width:760px)').matches||(matchMedia('(pointer:coarse)').matches&&innerWidth<1024);const was=document.body.classList.contains('mobile');document.body.classList.toggle('mobile',m);if(m&&!was)document.body.classList.add('collapsed');if(!m)document.body.classList.remove('collapsed')}
-detectDevice();addEventListener('resize',detectDevice);
-document.getElementById('menuBtn').onclick=()=>document.body.classList.toggle('collapsed');
-document.getElementById('closeSide').onclick=()=>document.body.classList.add('collapsed');
-const _sel=select;select=function(it){_sel(it);if(document.body.classList.contains('mobile'))document.body.classList.add('collapsed')};
-document.querySelectorAll('.chip').forEach(c=>c.onclick=()=>{document.querySelectorAll('.chip').forEach(x=>x.classList.remove('selected'));c.classList.add('selected');category=c.dataset.cat;renderList(document.getElementById('search').value)});
-document.getElementById('search').addEventListener('input',e=>{renderList(e.target.value);const room=roomTargetFromQuery(e.target.value);if(room)selectRoom(room)});
-document.getElementById('search').addEventListener('keydown',e=>{if(e.key!=='Enter')return;const room=roomTargetFromQuery(e.currentTarget.value);if(room){selectRoom(room);return}const first=document.querySelector('#results [data-search-result]');if(first)first.click()});
 const fromSel=document.createElement('select');fromSel.id='fromSel';fromSel.style.cssText='width:100%;margin:8px 0;padding:9px;border-radius:12px;border:1px solid #cfd8d3;font:inherit;background:#fff';
 fromSel.innerHTML='<option value="entree">من: المدخل الرئيسي — باب الزوار</option><option value="entree-bd">من: مدخل شارع كادا رزيق</option><option value="village">من: القرية الجامعية</option><option value="cur">من: المكان المحدد سابقاً</option>';
 document.getElementById('routeBtn').parentNode.before(fromSel);let prevSel=null;
@@ -845,8 +1149,6 @@ document.getElementById('calBtn').onclick=()=>{if(!selected){toast('اضغط أ�
   ()=>toast('تعذر تحديد الموقع'),{enableHighAccuracy:true,timeout:20000})};
 document.getElementById('calClr').onclick=()=>{cal=[];try{localStorage.removeItem('usthbCal_v2')}catch(e){}T=fit();toast('تم مسح المعايرة')};
 document.getElementById('clearBtn').onclick=()=>{clearRoute();destination=null;document.getElementById('routeText').textContent='اختر وجهة من القائمة، ثم اضغط «ابدأ المسار».'};
-document.getElementById('labels').onclick=()=>{labelsVisible=!labelsVisible;LABELS.forEach(l=>{l.visible=labelsVisible||!!l.userData.alwaysVisible});document.getElementById('labels').classList.toggle('active',labelsVisible)};
-document.getElementById('hybrid').onclick=()=>{hybrid=!hybrid;grid.visible=hybrid;document.getElementById('hybrid').classList.toggle('active',hybrid)};
 document.getElementById('reset').onclick=()=>{fly={t0:performance.now(),fromT:controls.target.clone(),toT:new THREE.Vector3(80,0,-60),fromP:camera.position.clone(),toP:new THREE.Vector3(1300,1850,1550)}};
 document.getElementById('zoomIn').onclick=()=>zoomBy(.75);
 document.getElementById('zoomOut').onclick=()=>zoomBy(1.33);
