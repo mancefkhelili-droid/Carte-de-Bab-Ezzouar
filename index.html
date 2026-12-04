@@ -1684,19 +1684,29 @@ perfBtn.onclick=()=>{
 applyQualityMode(false);
 let isFlat2d=false;
 const viewBtn=document.getElementById('viewBtn');
+function setFlatBuildings(flat){
+ mapData.buildings.forEach(f=>featureMeshes(f).forEach(m=>{
+  if(m.userData.origScaleY===undefined){m.userData.origScaleY=m.scale.y;m.userData.origPosY=m.position.y}
+  m.scale.y=flat?.015:m.userData.origScaleY;
+  m.position.y=flat?.25:m.userData.origPosY;
+ }));
+ sun.castShadow=flat?false:!ecoMode;
+ renderer.shadowMap.needsUpdate=true;
+}
 viewBtn.onclick=()=>{
  isFlat2d=!isFlat2d;
  viewBtn.textContent=isFlat2d?'3D':'2D';
  viewBtn.classList.toggle('active',isFlat2d);
  controls.minPolarAngle=isFlat2d?0:.1;
  controls.maxPolarAngle=isFlat2d?.01:Math.PI*.42;
+ setFlatBuildings(isFlat2d);
  const tgt=controls.target.clone();
  const dist=Math.max(120,camera.position.distanceTo(tgt));
  const toP=isFlat2d?new THREE.Vector3(tgt.x,dist,tgt.z+.01):new THREE.Vector3(tgt.x+dist*.48,dist*.68,tgt.z+dist*.56);
  fly={t0:performance.now(),fromT:tgt,toT:tgt,fromP:camera.position.clone(),toP};
- requestRender(4);
+ labelsDirty=true;requestRender(4);
 };
-document.getElementById('reset').onclick=()=>{isFlat2d=false;viewBtn.textContent='2D';viewBtn.classList.remove('active');controls.minPolarAngle=.1;controls.maxPolarAngle=Math.PI*.42;fly={t0:performance.now(),fromT:controls.target.clone(),toT:new THREE.Vector3(80,0,-60),fromP:camera.position.clone(),toP:new THREE.Vector3(1300,1850,1550)};requestRender(4)};
+document.getElementById('reset').onclick=()=>{if(isFlat2d)setFlatBuildings(false);isFlat2d=false;viewBtn.textContent='2D';viewBtn.classList.remove('active');controls.minPolarAngle=.1;controls.maxPolarAngle=Math.PI*.42;fly={t0:performance.now(),fromT:controls.target.clone(),toT:new THREE.Vector3(80,0,-60),fromP:camera.position.clone(),toP:new THREE.Vector3(1300,1850,1550)};labelsDirty=true;requestRender(4)};
 document.getElementById('zoomIn').onclick=()=>{zoomBy(.75);requestRender(4)};
 document.getElementById('zoomOut').onclick=()=>{zoomBy(1.33);requestRender(4)};
 const raycaster=new THREE.Raycaster(),mouse=new THREE.Vector2();
@@ -1706,7 +1716,7 @@ function updLabels(){
  const cp=camera.position,H=innerHeight,camDist=cp.distanceTo(controls.target);
  const wantNear=Math.min(16,Math.max(3,camDist*.008));
  if(Math.abs(wantNear-camera.near)>.6){camera.near=wantNear;camera.updateProjectionMatrix()}
- const showMicro=camDist<(ecoMode?480:780),showMid=camDist<(ecoMode?1050:1550);
+ const showMicro=!isFlat2d&&camDist<(ecoMode?480:780),showMid=!isFlat2d&&camDist<(ecoMode?1050:1550);
  if(showMicro!==lastLodMicro){lodMicro.forEach(o=>o.visible=showMicro);lastLodMicro=showMicro}
  if(showMid!==lastLodMid){lodMid.forEach(o=>o.visible=showMid);lastLodMid=showMid}
  LABELS.forEach(s=>{if(!s.visible)return;const d=cp.distanceTo(s.position),sc=s.userData.sc;const hh=Math.max(sc*.7,d*14*sc/(1.4*H));s.scale.set(s.userData.w*hh,hh,1);s.material.opacity=(!s.userData.floorTag&&sc<1.35&&d>1400)?0:1})
