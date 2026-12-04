@@ -38,9 +38,9 @@ const UI_TEXT={
  }
  };
 const PLACE_NAMES={
- ar:{entree:"مدخل باب الزوار الرئيسي",rect:"مبنى الرئاسة",annex:"ملحقة الرئاسة",library:"مكتبة الجامعة",bAa:"قاعات 100 — الطابق الأرضي",bAb:"قاعات 200 — الطابق الأول",bBa:"قاعات 300 — الطابق الأرضي",bBb:"قاعات 400 — الطابق الأول",maths:"كلية الرياضيات",civil:"كلية الهندسة المدنية",phys:"كلية الفيزياء",chem:"كلية الكيمياء",bio:"كلية علوم الطبيعة والحياة",info:"كلية الإعلام الآلي",halltech:"القاعة التكنولوجية","entree-nw":"المدخل الرئيسي — الجرف","entree-n":"مدخل الجامعة الشمالي — طريق باب الزوار","entree-ne":"مدخل الكليات الشمالي — شارع كادا رزيق","entree-se":"مدخل الجنوب الشرقي — محطة القطار وCEIL","entree-bd":"مدخل الجهة الشرقية — شارع كادا رزيق","entree-bd2":"مدخل الكليات الشرقي — شارع كادا رزيق"},
- fr:{entree:"Entrée principale — Bab Ezzouar",rect:"Rectorat",annex:"Annexe du rectorat","entree-nw":"Entrée principale — El Djorf","entree-n":"Entrée nord — Route de Bab Ezzouar","entree-ne":"Entrée nord des facultés — Boulevard Kada Rezig","entree-se":"Entrée sud-est — Gare SNTF / CEIL",library:"Bibliothèque de l’USTHB",bAa:"Salles 100 — rez-de-chaussée",bAb:"Salles 200 — premier étage",bBa:"Salles 300 — rez-de-chaussée",bBb:"Salles 400 — premier étage",maths:"Faculté de mathématiques",civil:"Faculté de génie civil",phys:"Faculté de physique",chem:"Faculté de chimie",bio:"Faculté des sciences biologiques",info:"Faculté d’informatique",halltech:"Hall Technologique","entree-bd":"Entrée — Boulevard Kada Rezig","entree-bd2":"Entrée est des facultés — Boulevard Kada Rezig"},
- en:{entree:"Main entrance — Bab Ezzouar",rect:"Rectorate",annex:"Rectorate Annex","entree-nw":"Main entrance — El Djorf","entree-n":"North entrance — Bab Ezzouar Road","entree-ne":"North faculties entrance — Kada Rezig Boulevard","entree-se":"South-east entrance — Train station / CEIL",library:"USTHB Library",bAa:"Rooms 100 — Ground Floor",bAb:"Rooms 200 — First Floor",bBa:"Rooms 300 — Ground Floor",bBb:"Rooms 400 — First Floor",maths:"Faculty of Mathematics",civil:"Faculty of Civil Engineering",phys:"Faculty of Physics",chem:"Faculty of Chemistry",bio:"Faculty of Biological Sciences",info:"Faculty of Computer Science",halltech:"Technology Hall","entree-bd":"Entrance — Kada Rezig Boulevard","entree-bd2":"East Faculties Entrance — Kada Rezig Boulevard"}
+ ar:{entree:"مدخل 19 ماي",rect:"مبنى الرئاسة",annex:"ملحقة الرئاسة",library:"مكتبة الجامعة",bAa:"قاعات 100 — الطابق الأرضي",bAb:"قاعات 200 — الطابق الأول",bBa:"قاعات 300 — الطابق الأرضي",bBb:"قاعات 400 — الطابق الأول",maths:"كلية الرياضيات",civil:"كلية الهندسة المدنية",phys:"كلية الفيزياء",chem:"كلية الكيمياء",bio:"كلية علوم الطبيعة والحياة",info:"كلية الإعلام الآلي",halltech:"القاعة التكنولوجية","entree-nw":"المدخل الرئيسي — الجرف","entree-n":"مدخل الجامعة الشمالي — طريق باب الزوار","entree-ne":"مدخل الكليات الشمالي — شارع كادا رزيق","entree-se":"مدخل الجنوب الشرقي — محطة القطار وCEIL","entree-bd":"مدخل الجهة الشرقية — شارع كادا رزيق","entree-bd2":"مدخل الكليات الشرقي — شارع كادا رزيق"},
+ fr:{entree:"Entrée du 19 Mai",rect:"Rectorat",annex:"Annexe du rectorat","entree-nw":"Entrée principale — El Djorf","entree-n":"Entrée nord — Route de Bab Ezzouar","entree-ne":"Entrée nord des facultés — Boulevard Kada Rezig","entree-se":"Entrée sud-est — Gare SNTF / CEIL",library:"Bibliothèque de l’USTHB",bAa:"Salles 100 — rez-de-chaussée",bAb:"Salles 200 — premier étage",bBa:"Salles 300 — rez-de-chaussée",bBb:"Salles 400 — premier étage",maths:"Faculté de mathématiques",civil:"Faculté de génie civil",phys:"Faculté de physique",chem:"Faculté de chimie",bio:"Faculté des sciences biologiques",info:"Faculté d’informatique",halltech:"Hall Technologique","entree-bd":"Entrée — Boulevard Kada Rezig","entree-bd2":"Entrée est des facultés — Boulevard Kada Rezig"},
+ en:{entree:"May 19 Entrance",rect:"Rectorate",annex:"Rectorate Annex","entree-nw":"Main entrance — El Djorf","entree-n":"North entrance — Bab Ezzouar Road","entree-ne":"North faculties entrance — Kada Rezig Boulevard","entree-se":"South-east entrance — Train station / CEIL",library:"USTHB Library",bAa:"Rooms 100 — Ground Floor",bAb:"Rooms 200 — First Floor",bBa:"Rooms 300 — Ground Floor",bBb:"Rooms 400 — First Floor",maths:"Faculty of Mathematics",civil:"Faculty of Civil Engineering",phys:"Faculty of Physics",chem:"Faculty of Chemistry",bio:"Faculty of Biological Sciences",info:"Faculty of Computer Science",halltech:"Technology Hall","entree-bd":"Entrance — Kada Rezig Boulevard","entree-bd2":"East Faculties Entrance — Kada Rezig Boulevard"}
 };
 const MAP_LABELS={
  ar:{"route de bab ezzouar":"طريق باب الزوار","bd kada rezig":"شارع كادا رزيق","bd de l'universite":"شارع الجامعة","chemin des classes":"ممر القاعات","petit lac":"البحيرة الصغيرة","grand lac":"البحيرة الكبيرة"},
@@ -138,7 +138,7 @@ function building(id,name,cat,x,z,w,d,h,rot=0,desc=''){return add({id,name,categ
 function lot(id,name,x,z,w,d,rot=0,desc){return add({id,name,category:'service',x,z,desc,group:null})}
 function gate(id,name,x,z,rot,desc){return add({id,name,category:'service',isEntrance:true,x,z,desc,group:null})}
 function arcadeNS(id,name,x,z,len,dep,h,desc){return add({id,name,category:'service',x,z,desc,group:null})}
-gate('entree','مدخل باب الزوار الرئيسي',-12,-598,0,'مدخل باب الزوار الرئيسي لجامعة USTHB.');
+gate('entree','مدخل 19 ماي',-12,-598,0,'مدخل 19 ماي لجامعة USTHB.');
 lot('pk-n1','Parking',-151,-537,44,16,-.12,'موقف السيارات عند مدخل باب الزوار.');lot('pk-n2','Parking',-42,-526,32,18,-.12,'موقف السيارات عند مدخل باب الزوار.');
 arcadeNS('rect','Rectorat',-90,-387,124,28,12,'مبنى رئاسة الجامعة — على يمينك عند الدخول من مدخل باب الزوار.');
 building('annex','Annexe Rectorat','service',-132,-403,28,190,10,0,'ملحقة رئاسة الجامعة.');
@@ -202,6 +202,7 @@ function distSeg(px,pz,a,b){const dx=b[0]-a[0],dz=b[1]-a[1],L=dx*dx+dz*dz||1;con
 
 if(!window.USTHB_MAP_DATA)throw new Error('تعذر تحميل بيانات خريطة OpenStreetMap المحلية.');
 const mapData=window.USTHB_MAP_DATA;
+mapData.buildings=mapData.buildings.filter(feature=>feature.id!=='1239540689');
 const actualMeshes=[];
 function cleanRing(points){const ring=[];points.forEach(p=>{const prev=ring[ring.length-1];if(!prev||Math.hypot(p[0]-prev[0],p[1]-prev[1])>1e-3)ring.push(p)});if(ring.length>1&&Math.hypot(ring[0][0]-ring[ring.length-1][0],ring[0][1]-ring[ring.length-1][1])<=1e-3)ring.pop();if(ring.length<3)throw new Error('Invalid map polygon: fewer than three unique vertices.');return ring}
 function shapeFrom(points,holes=[]){const outer=cleanRing(points),s=new THREE.Shape();outer.forEach((p,i)=>i?s.lineTo(p[0],-p[1]):s.moveTo(p[0],-p[1]));s.closePath();holes.forEach(r=>{const ring=cleanRing(r),h=new THREE.Path();ring.forEach((p,i)=>i?h.lineTo(p[0],-p[1]):h.moveTo(p[0],-p[1]));h.closePath();s.holes.push(h)});return s}
@@ -269,7 +270,7 @@ mapData.water.forEach(w=>{
  flatArea(w.p,waterMat,.11);
 });
 const gateNames={
- entree:{name:'مدخل باب الزوار الرئيسي',desc:'المدخل الرئيسي لجامعة USTHB من جهة باب الزوار.'},
+ entree:{name:'مدخل 19 ماي',desc:'مدخل جامعة USTHB من جهة 19 ماي.'},
  'entree-nw':{name:'المدخل الرئيسي — الجرف',desc:'المدخل الرئيسي لجهة الرئاسة في منطقة الجرف.'},
  'entree-n':{name:'مدخل الجامعة الشمالي — طريق باب الزوار',desc:'مدخل الحرم الشمالي من جهة طريق باب الزوار.'},
  'entree-ne':{name:'مدخل الكليات الشمالي — شارع كادا رزيق',desc:'مدخل الكليات الشمالية من جهة شارع كادا رزيق.'},
@@ -1443,7 +1444,7 @@ addEventListener('pageshow',()=>setTimeout(()=>{
 },0));
 
 const fromSel=document.createElement('select');fromSel.id='fromSel';fromSel.style.cssText='width:100%;margin:8px 0;padding:9px;border-radius:12px;border:1px solid #cfd8d3;font:inherit;background:#fff';
-fromSel.innerHTML='<option value="entree">من: مدخل باب الزوار الرئيسي</option><option value="entree-nw">من: المدخل الرئيسي — الجرف</option><option value="entree-bd">من: مدخل شارع كادا رزيق</option><option value="entree-bd2">من: مدخل الكليات الشرقي</option><option value="village">من: القرية الجامعية</option><option value="cur">من: المكان المحدد سابقاً</option>';
+fromSel.innerHTML='<option value="entree">من: مدخل 19 ماي</option><option value="entree-nw">من: المدخل الرئيسي — الجرف</option><option value="entree-bd">من: مدخل شارع كادا رزيق</option><option value="entree-bd2">من: مدخل الكليات الشرقي</option><option value="village">من: القرية الجامعية</option><option value="cur">من: المكان المحدد سابقاً</option>';
 document.getElementById('routeBtn').parentNode.before(fromSel);let prevSel=null;
 const _s2=select;select=function(it){if(destination&&destination!==it)prevSel=destination;_s2(it);if(typeof gpsWatch!=='undefined'&&gpsWatch!==null)setTimeout(gpsUpdate,950)};
 function clearRoute(){routeBtn.textContent='ابدأ المسار';if(routeLine)scene.remove(routeLine);if(routeMarker)scene.remove(routeMarker);routeLine=routeMarker=routeAnim=null}
