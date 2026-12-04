@@ -1656,6 +1656,7 @@ const lightPresets=[
  {icon:'🌙',night:true,pos:[350,480,-420],sunCol:0x8fb2ff,sunInt:.55,hemiTop:0x273954,hemiBot:0x101824,hemiInt:.42,sky:['#0a1220','#122036','#1d2f4a'],fog:0x142033,water:0x1f3a4d,label:{ar:'الوضع الليلي',fr:'Mode nuit',en:'Night mode'}}
 ];
 let lightIdx=0;
+let nightLightsGroup=null;
 document.getElementById('sunBtn').onclick=()=>{
  lightIdx=(lightIdx+1)%lightPresets.length;
  const p=lightPresets[lightIdx];
@@ -1664,11 +1665,28 @@ document.getElementById('sunBtn').onclick=()=>{
  const oldBg=scene.background;scene.background=makeSkyTexture(...p.sky);if(oldBg)oldBg.dispose();
  scene.fog.color.setHex(p.fog);waterMat.color.setHex(p.water);
  scene.traverse(o=>{
-  if(o.material&&o.material.emissive&&o.material.roughness<=.42&&o.material.metalness>=.15){
+  if(!o.material||!o.material.emissive)return;
+  if(o.material.roughness<=.42&&o.material.metalness>=.15){
    o.material.emissive.setHex(p.night?0xffd98a:0x000000);
-   o.material.emissiveIntensity=p.night?.38:0;
+   o.material.emissiveIntensity=p.night?.45:0;
+  }else if(o.material.color&&o.material.color.getHex()===0xf3f1e8){
+   o.material.emissive.setHex(0xffe4a8);
+   o.material.emissiveIntensity=p.night?1.4:.25;
   }
  });
+ if(p.night&&!nightLightsGroup){
+  nightLightsGroup=new THREE.Group();
+  const glowMat=new THREE.MeshBasicMaterial({color:0xffd88a,transparent:true,opacity:.26,depthWrite:false});
+  const glowGeo=new THREE.CircleGeometry(14,16);
+  [[-12,-580],[63,-401],[-90,-387],[0,1],[0,72],[-52,418],[49,352],[180,-180],[365,-444],[381,-33],[617,-418],[635,-240],[-260,-215]].forEach(([lx,lz])=>{
+   const disc=new THREE.Mesh(glowGeo,glowMat);disc.rotation.x=-Math.PI/2;disc.position.set(lx,.26,lz);nightLightsGroup.add(disc);
+  });
+  [[-12,-540],[63,-401],[0,35],[0,385],[365,-234]].forEach(([lx,lz])=>{
+   const pt=new THREE.PointLight(0xffd280,.9,240,1.6);pt.position.set(lx,18,lz);nightLightsGroup.add(pt);
+  });
+  scene.add(nightLightsGroup);
+ }
+ if(nightLightsGroup)nightLightsGroup.visible=!!p.night;
  renderer.shadowMap.needsUpdate=true;
  document.getElementById('sunBtn').textContent=p.icon;
  toast(p.label[currentLanguage]||p.label.ar);requestRender(4);
@@ -1685,7 +1703,7 @@ satBtn.onclick=()=>{
   const loader=new THREE.TextureLoader();loader.setCrossOrigin('anonymous');
   const tileToLng=(tx)=>tx/n*360-180,tileToLat=(ty)=>{const k=Math.PI-2*Math.PI*ty/n;return 180/Math.PI*Math.atan(.5*(Math.exp(k)-Math.exp(-k)))};
   const kx=111320*Math.cos(latRad),kz=110574;
-  for(let dx=-3;dx<=3;dx++)for(let dy=-2;dy<=2;dy++){
+  for(let dx=-6;dx<=6;dx++)for(let dy=-5;dy<=5;dy++){
    const tx=cxTile+dx,ty=cyTile+dy;
    const x0=(tileToLng(tx)-LON0)*kx,x1=(tileToLng(tx+1)-LON0)*kx;
    const z0=-(tileToLat(ty)-LAT0)*kz,z1=-(tileToLat(ty+1)-LAT0)*kz;
