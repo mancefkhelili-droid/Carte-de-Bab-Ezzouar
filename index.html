@@ -109,7 +109,7 @@ const PLACE_NAMES={
   'maison-sc':'دار العلوم',omni:'القاعة الرياضية متعددة الرياضات',serpent:'الممر المغطى — طريق الأفعى',
   library:'مكتبة الجامعة',bAa:'قاعات 100 — الطابق الأرضي',bAb:'قاعات 200 — الطابق الأول',
   bBa:'قاعات 300 — الطابق الأرضي',bBb:'قاعات 400 — الطابق الأول',
-  musalla:'المصلى',parking:'موقف السيارات الكبير',bus:'محطة الحافلات (USTHB)',
+  musalla:'المصلى',parking:'موقف حافلات الطلبة (COUS)',bus:'محطة الحافلات (USTHB)',
   'wc-n':'دورات المياه — المدرجات A–L','wc-s':'دورات المياه — المدرجات M–Z',
   'pk-nw':'موقف سيارات رئاسة الجامعة','pk-ne':'موقف سيارات الكليات (الرياضيات والإعلام الآلي)','pk-se':'موقف سيارات الأرشيف وCEIL',
   h1b:'قاعة الأعمال التطبيقية 1 — الكتلة B (R1–R8 / E1–E8)',h2b:'قاعة الأعمال التطبيقية 2 — الكتلة B (C1–C8 / D1–D8)',
@@ -1029,7 +1029,7 @@ function addOsmParking(id,x,z,w,d,rot,desc){
  Object.assign(item,{x,z,desc:desc||item.desc,mapFeatures:[p.userData.osmFeature],group:{traverse:fn=>fn(p)},label:label(item.name,x,z,4,1.15)});
  p.userData.mapItem=item;actualMeshes.push(p);
 }
-addOsmParking('parking',338,30,94,72,-.56,'موقف السيارات الكبير قرب محطة الحافلات والمدرجات.');
+addOsmParking('parking',338,30,94,72,-.56,'موقف حافلات الطلبة (COUS) قرب محطة الحافلات والمدرجات.');
 addOsmParking('pk-nw',-190,-335,44,24,-.6,'موقف سيارات رئاسة الجامعة عند المدخل الشمالي الغربي.');
 addOsmParking('pk-ne',625,-425,52,26,.65,'موقف سيارات الكليات الشمالي (الرياضيات والإعلام الآلي).');
 addOsmParking('pk-se',335,160,42,24,-.55,'موقف سيارات الأرشيف وCEIL والعيادة.');
@@ -1275,7 +1275,7 @@ for(let z=-780;z<=680;z+=46)for(let x=-700;x<=850;x+=46){
 {
  // Lightweight instanced parked cars in campus parking lots + 2 buses at bus station.
  const carSpots=[];
- [[338,30,94,72,-.56,18],[ -190,-335,44,24,-.6,6],[625,-425,52,26,.65,7],[335,160,42,24,-.55,6]].forEach(([cx,cz,w,d,rot,n])=>{
+ [[-190,-335,44,24,-.6,6],[625,-425,52,26,.65,7],[335,160,42,24,-.55,6]].forEach(([cx,cz,w,d,rot,n])=>{
   const cos=Math.cos(rot),sin=Math.sin(rot);
   for(let i=0;i<n;i++){
    const lx=-w/2+6+((i*9.5)%(w-12)),lz=(i%2?1:-1)*(d*.28);
@@ -1291,9 +1291,13 @@ for(let z=-780;z<=680;z+=46)for(let x=-700;x<=850;x+=46){
  });
  carBodies.instanceMatrix.needsUpdate=true;if(carBodies.instanceColor)carBodies.instanceColor.needsUpdate=true;carRoofs.instanceMatrix.needsUpdate=true;
  scene.add(carBodies,carRoofs);lodMicro.push(carBodies,carRoofs);
- const busMat=sharedMat(0x2d6aa3,.45);
- [[280,82,-.55],[294,95,-.55]].forEach(([bx,bz,ry])=>{
-  const bus=new THREE.Mesh(new THREE.BoxGeometry(2.6,3.0,10.5),busMat);bus.position.set(bx,1.6,bz);bus.rotation.y=ry;bus.castShadow=true;scene.add(bus);
+ const busMat=sharedMat(0x1f5f9e,.45),busTopMat=sharedMat(0xf0eee8,.5);
+ const cousBuses=[[280,82,-.55],[294,95,-.55]];
+ {const cx=338,cz=30,w=94,d=72,rot=-.56,cos=Math.cos(rot),sin=Math.sin(rot);
+  for(let i=0;i<10;i++){const lx=-w/2+10+(i%5)*17,lz=(i<5?-1:1)*(d*.24);cousBuses.push([cx+lx*cos+lz*sin,cz-lx*sin+lz*cos,rot+(i<5?0:Math.PI)])}}
+ cousBuses.forEach(([bx,bz,ry])=>{
+  const bus=new THREE.Mesh(new THREE.BoxGeometry(2.6,2.8,10.5),busMat);bus.position.set(bx,1.5,bz);bus.rotation.y=ry;bus.castShadow=true;scene.add(bus);
+  const top=new THREE.Mesh(new THREE.BoxGeometry(2.4,.35,10.2),busTopMat);top.position.set(bx,3.05,bz);top.rotation.y=ry;scene.add(top);
  });
 }
 renderer.shadowMap.needsUpdate=true;
@@ -1678,10 +1682,10 @@ document.getElementById('sunBtn').onclick=()=>{
   nightLightsGroup=new THREE.Group();
   const glowMat=new THREE.MeshBasicMaterial({color:0xffd88a,transparent:true,opacity:.26,depthWrite:false});
   const glowGeo=new THREE.CircleGeometry(14,16);
-  [[-12,-580],[63,-401],[-90,-387],[0,1],[0,72],[-52,418],[49,352],[180,-180],[365,-444],[381,-33],[617,-418],[635,-240],[-260,-215]].forEach(([lx,lz])=>{
+  [[-12,-580],[63,-401],[-90,-387],[0,1],[0,72],[-52,418],[49,352],[180,-180],[365,-444],[381,-33],[617,-418],[635,-240],[-260,-215],[-170,-234],[-90,-234],[-10,-234],[70,-234],[150,-234],[230,-234],[295,-234]].forEach(([lx,lz])=>{
    const disc=new THREE.Mesh(glowGeo,glowMat);disc.rotation.x=-Math.PI/2;disc.position.set(lx,.26,lz);nightLightsGroup.add(disc);
   });
-  [[-12,-540],[63,-401],[0,35],[0,385],[365,-234]].forEach(([lx,lz])=>{
+  [[-12,-540],[63,-401],[0,35],[0,385],[365,-234],[-120,-234],[30,-234],[180,-234],[290,-234]].forEach(([lx,lz])=>{
    const pt=new THREE.PointLight(0xffd280,.9,240,1.6);pt.position.set(lx,18,lz);nightLightsGroup.add(pt);
   });
   scene.add(nightLightsGroup);
