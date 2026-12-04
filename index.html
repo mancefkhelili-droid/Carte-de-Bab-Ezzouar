@@ -44,6 +44,7 @@
  <div class="brand"><div class="logo">U</div><div><b id="brandTitle">USTHB — مجسم معماري</b><small id="brandSubtitle">نموذج ثلاثي الأبعاد للحرم الجامعي</small></div></div>
  <select class="languageSelect" id="languageSelector" aria-label="اللغة"><option value="ar">العربية</option><option value="fr">Français</option><option value="en">English</option></select>
  <div class="search">⌕ <input id="search" autocomplete="off" placeholder="ابحث عن قاعة مثل 102 أو R1 أو مبنى..."><div class="results" id="results" role="listbox"></div></div>
+ <button class="pill" id="viewBtn" style="pointer-events:auto" title="تبديل بين 3D و 2D مسطح">2D</button>
 </div>
 <div hidden aria-hidden="true">
  <div id="routeText"></div>
@@ -1681,7 +1682,19 @@ perfBtn.onclick=()=>{
  applyQualityMode(true);
 };
 applyQualityMode(false);
-document.getElementById('reset').onclick=()=>{fly={t0:performance.now(),fromT:controls.target.clone(),toT:new THREE.Vector3(80,0,-60),fromP:camera.position.clone(),toP:new THREE.Vector3(1300,1850,1550)};requestRender(4)};
+let isFlat2d=false;
+const viewBtn=document.getElementById('viewBtn');
+viewBtn.onclick=()=>{
+ isFlat2d=!isFlat2d;
+ viewBtn.textContent=isFlat2d?'3D':'2D';
+ viewBtn.classList.toggle('active',isFlat2d);
+ const tgt=controls.target.clone();
+ const dist=Math.max(120,camera.position.distanceTo(tgt));
+ const toP=isFlat2d?new THREE.Vector3(tgt.x,dist,tgt.z+.01):new THREE.Vector3(tgt.x+dist*.48,dist*.68,tgt.z+dist*.56);
+ fly={t0:performance.now(),fromT:tgt,toT:tgt,fromP:camera.position.clone(),toP};
+ requestRender(4);
+};
+document.getElementById('reset').onclick=()=>{isFlat2d=false;viewBtn.textContent='2D';viewBtn.classList.remove('active');fly={t0:performance.now(),fromT:controls.target.clone(),toT:new THREE.Vector3(80,0,-60),fromP:camera.position.clone(),toP:new THREE.Vector3(1300,1850,1550)};requestRender(4)};
 document.getElementById('zoomIn').onclick=()=>{zoomBy(.75);requestRender(4)};
 document.getElementById('zoomOut').onclick=()=>{zoomBy(1.33);requestRender(4)};
 const raycaster=new THREE.Raycaster(),mouse=new THREE.Vector2();
