@@ -7,7 +7,7 @@
 <style>
 :root{--ink:#28312f;--muted:#72766e;--glass:rgba(250,247,239,.97);--line:rgba(66,57,45,.16);--green:#3d6755;--mint:#e2eadc;--gold:#c68b56}
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;font-family:Inter,"Segoe UI",Tahoma,Arial,sans-serif;color:var(--ink);background:#e9e3d7}
-#scene{position:absolute;inset:0}canvas{display:block}
+#scene{position:absolute;inset:0}canvas{display:block;touch-action:none;will-change:transform}
 .topbar{position:absolute;top:16px;left:16px;right:16px;display:flex;gap:10px;align-items:center;z-index:5;pointer-events:none}
 .brand,.search,.pill,.panel,.tool{background:var(--glass);border:1px solid rgba(255,255,255,.85);box-shadow:0 8px 24px #39372c18}
 .brand{pointer-events:auto;border-radius:12px;padding:10px 14px;display:flex;align-items:center;gap:10px;min-width:190px}
@@ -100,8 +100,8 @@ const UI_TEXT={
 };
 const PLACE_NAMES={
  ar:{
-  entree:'المدخل الرئيسي — باب الزوار (الجرف)',rect:'مبنى الرئاسة',annex:'ملحقة الرئاسة',
-  'entree-nw':'مدخل الترامواي — رئاسة الجامعة','entree-n':'المدخل الشمالي — طريق باب الزوار',
+  entree:'مدخل 19 ماي',rect:'مبنى الرئاسة',annex:'ملحقة الرئاسة',
+  'entree-nw':'المدخل الرئيسي — الجرف','entree-n':'المدخل الشمالي — طريق باب الزوار',
   'entree-ne':'مدخل الكليات الشمالي — شارع كادا رزيق','entree-se':'المدخل الجنوبي الشرقي — المحطة وCEIL',
   auditorium:'قاعة المؤتمرات الكبرى',village:'القرية الجامعية','resto-ens':'مطعم الأساتذة',
   poste:'مكتب بريد الجزائر (USTHB)',chaufferie:'المحطة الحرارية المركزية',cryo:'ورشات ومختبر التبريد الشديد (Cryogénie)',
@@ -132,8 +132,8 @@ const PLACE_NAMES={
   halltech:'القاعة التكنولوجية','entree-bd':'مدخل شارع كادا رزيق'
  },
  fr:{
-  entree:'Entrée principale — Bab Ezzouar (El Djorf)',rect:'Rectorat',annex:'Annexe du rectorat',
-  'entree-nw':'Entrée Tramway — Rectorat','entree-n':'Entrée Nord — Route de Bab Ezzouar',
+  entree:'Entrée du 19 Mai',rect:'Rectorat',annex:'Annexe du rectorat',
+  'entree-nw':'Entrée principale — El Djorf','entree-n':'Entrée Nord — Route de Bab Ezzouar',
   'entree-ne':'Entrée Facultés Nord — Bd Kada Rezig','entree-se':'Entrée Sud-Est — Gare SNTF / CEIL',
   auditorium:'Auditorium',village:'Village universitaire','resto-ens':'Restaurant des enseignants',
   poste:"Bureau d'Algérie Poste — USTHB",chaufferie:'Chaufferie centrale',cryo:'Ateliers & Cryogénie',
@@ -164,8 +164,8 @@ const PLACE_NAMES={
   halltech:'Hall Technologique','entree-bd':'Entrée — Boulevard Kada Rezig'
  },
  en:{
-  entree:'Main entrance — Bab Ezzouar (El Djorf)',rect:'Rectorate',annex:'Rectorate Annex',
-  'entree-nw':'Tramway Entrance — Rectorate','entree-n':'North Entrance — Bab Ezzouar Road',
+  entree:'19 May Entrance',rect:'Rectorate',annex:'Rectorate Annex',
+  'entree-nw':'Main El Djorf Entrance','entree-n':'North Entrance — Bab Ezzouar Road',
   'entree-ne':'North Faculties Entrance — Kada Rezig Blvd','entree-se':'South-East Entrance — Train Station / CEIL',
   auditorium:'Main Auditorium',village:'University Village','resto-ens':'Faculty Restaurant',
   poste:'Algérie Poste Office — USTHB',chaufferie:'Central Boiler Plant',cryo:'Workshops & Cryogenics',
@@ -261,7 +261,7 @@ let ecoMode=lowSpecDevice,manualQuality=false;try{const savedQuality=localStorag
 const renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});
 renderer.setPixelRatio(Math.min(devicePixelRatio,ecoMode?1.15:2));renderer.setSize(innerWidth,innerHeight);
 renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFShadowMap;renderer.shadowMap.autoUpdate=false;renderer.outputEncoding=THREE.sRGBEncoding;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=.98;root.appendChild(renderer.domElement);
-const controls=new THREE.OrbitControls(camera,renderer.domElement);controls.enableDamping=true;controls.dampingFactor=.18;controls.rotateSpeed=.45;controls.zoomSpeed=.7;controls.panSpeed=.6;controls.screenSpacePanning=false;controls.minPolarAngle=.1;controls.maxPolarAngle=Math.PI*.42;controls.minDistance=25;controls.maxDistance=3400;controls.target.set(80,0,-60);
+const controls=new THREE.OrbitControls(camera,renderer.domElement);controls.enableDamping=true;controls.dampingFactor=MOB?.12:.16;controls.rotateSpeed=MOB?.55:.45;controls.zoomSpeed=MOB?.65:.78;controls.panSpeed=.6;controls.screenSpacePanning=false;controls.minPolarAngle=.1;controls.maxPolarAngle=Math.PI*.42;controls.minDistance=25;controls.maxDistance=3400;controls.target.set(80,0,-60);
 let renderFrames=4,labelsDirty=true;
 function requestRender(frames=3){renderFrames=Math.max(renderFrames,frames);labelsDirty=true}
 controls.addEventListener('change',()=>{const t=controls.target;const cx=THREE.MathUtils.clamp(t.x,-900,1050),cz=THREE.MathUtils.clamp(t.z,-920,800);if(cx!==t.x||cz!==t.z){camera.position.x+=cx-t.x;camera.position.z+=cz-t.z;t.x=cx;t.z=cz}t.y=0;requestRender(3)});
@@ -305,11 +305,11 @@ function add(item){buildings.push(item);return item}
 const R=()=>{},Wk=()=>{},ring=()=>{},water=()=>{},plaza=()=>{};
 function building(id,name,cat,x,z,w,d,h,rot=0,desc=''){return add({id,name,category:cat,x,z,desc:desc||name,group:null})}
 function lot(id,name,x,z,w,d,rot=0,desc){return add({id,name,category:'service',x,z,desc,group:null})}
-function gate(id,name,x,z,rot,desc){return add({id,name,category:'service',x,z,desc,group:null})}
+function gate(id,name,x,z,rot,desc){return add({id,name,category:'service',isEntrance:true,x,z,desc,group:null})}
 function arcadeNS(id,name,x,z,len,dep,h,desc){return add({id,name,category:'service',x,z,desc,group:null})}
-gate('entree','Entrée principale',-12,-598,0,'المدخل الرئيسي من Route de Bab Ezzouar — رئاسة الجامعة على يمين الطريق، والمسمع مقابلها.');
-lot('pk-n1','Parking',-151,-537,44,16,-.12,'موقف السيارات عند المدخل الرئيسي.');lot('pk-n2','Parking',-42,-526,32,18,-.12,'موقف السيارات عند المدخل الرئيسي.');
-arcadeNS('rect','Rectorat',-90,-387,124,28,12,'رئاسة الجامعة (Rectorat) — على يمينك عند الدخول من المدخل الرئيسي.');
+gate('entree','مدخل 19 ماي',-12,-598,0,'مدخل 19 ماي — المدخل الرئيسي للجامعة.');
+lot('pk-n1','Parking',-151,-537,44,16,-.12,'موقف السيارات عند مدخل 19 ماي.');lot('pk-n2','Parking',-42,-526,32,18,-.12,'موقف السيارات عند مدخل 19 ماي.');
+arcadeNS('rect','Rectorat',-90,-387,124,28,12,'رئاسة الجامعة (Rectorat) — على يمينك عند دخول جامعة USTHB عبر مدخل 19 ماي.');
 building('annex','Annexe Rectorat','service',-132,-403,28,190,10,0,'ملحقة رئاسة الجامعة (Annexe Rectorat).');
 add({id:'auditorium',name:'Auditorium — المسمع (qat mhadrat)',category:'service',x:63,z:-401,desc:'المسمع (Salle des conférences) — شبه منحرف مساحته 3276 م² وقاعة بـ 1800 مقعد، سقف مائل وواجهة بدعامات خرسانية مثلثة تطل على البحيرة.',group:null});
 add({id:'village',name:'Village universitaire',category:'service',x:-260,z:-215,desc:'القرية الجامعية (qryt aljamt) — منها يبدأ Passage couvert (le serpent). فيها مطعم الأساتذة ومكتب البريد.',group:null});
@@ -365,7 +365,7 @@ building('cryo','Annexes + Cryogénie (les ateliers)','service',613,92,24,30,8,0
 building('magbio','Magasin de biologie','service',620,134,16,14,5,0,'Magasin de biologie.');
 building('chalets','Chalets Génie Civil + salles de dessin','service',580,161,30,24,5,0,'Chalets génie civil + salles de dessin.');
 gate('entree-bd2','Entrée Bd Kada Rezig (Facultés)',752,-192,-1.1,'مدخل من Bd Kada Rezig نحو الكليات الشرقية.');
-gate('entree-bd','Entrée Bd Kada Rezig',925,216,Math.PI/2,'مدخل من Bd Kada Rezig — الطريق الشرقي يؤدي إلى Hall Technologique والكليات.');
+gate('entree-bd','Entrée Bd Kada Rezig',850,216,Math.PI/2,'مدخل من Bd Kada Rezig — الطريق الشرقي يؤدي إلى Hall Technologique والكليات.');
 lot('pk-e1','Parking',730,-190,12,120,.3,'موقف سيارات على Bd Kada Rezig.');lot('pk-e2','Parking',730,60,12,60,.3,'موقف سيارات على Bd Kada Rezig.');
 function distSeg(px,pz,a,b){const dx=b[0]-a[0],dz=b[1]-a[1],L=dx*dx+dz*dz||1;const t=Math.max(0,Math.min(1,((px-a[0])*dx+(pz-a[1])*dz)/L));return Math.hypot(a[0]+t*dx-px,a[1]+t*dz-pz)}
 
@@ -438,15 +438,15 @@ mapData.water.forEach(w=>{
  flatArea(w.p,waterMat,.11);
 });
 const gateNames={
- entree:{name:'المدخل الرئيسي — باب الزوار (الجرف)',desc:'المدخل الرئيسي للجامعة من جهة Route de Bab Ezzouar وحي الجرف والقرية الجامعية.'},
- 'entree-nw':{name:'مدخل الترامواي — رئاسة الجامعة',desc:'مدخل جهة محطة الترامواي (USTHB) والطريق الوطني المؤدي إلى رئاسة الجامعة والمسمع.'},
+ entree:{name:'مدخل 19 ماي',desc:'مدخل 19 ماي — المدخل الرئيسي للجامعة.'},
+ 'entree-nw':{name:'المدخل الرئيسي — الجرف',desc:'المدخل الرئيسي لجهة الرئاسة في منطقة الجرف.'},
  'entree-n':{name:'المدخل الشمالي — طريق باب الزوار',desc:'المدخل الشمالي للجامعة باتجاه المنصة التقنية وكلية علوم الأرض والهندسة الميكانيكية.'},
  'entree-ne':{name:'مدخل الكليات الشمالي — شارع كادا رزيق',desc:'مدخل الكليات الشرقية من شارع كادا رزيق باتجاه كليتي الرياضيات والإعلام الآلي.'},
  'entree-bd':{name:'مدخل شارع كادا رزيق — القاعة التكنولوجية',desc:'مدخل الجامعة من جهة Bd Kada Rezig باتجاه القاعة التكنولوجية والكليات.'},
  'entree-se':{name:'المدخل الجنوبي الشرقي — المحطة وCEIL',desc:'المدخل الجنوبي الشرقي باتجاه محطة القطار ومركز التعليم المكثف للغات (CEIL) والأرشيف.'}
 };
 [
- {id:'entree-nw',n:'Entrée Tramway — Rectorat',p:[-230.0,-376.0]},
+ {id:'entree-nw',n:'Entrée principale — El Djorf',p:[-230.0,-376.0]},
  {id:'entree-n',n:'Entrée Nord — Route de Bab Ezzouar',p:[216.3,-749.8]},
  {id:'entree-ne',n:'Entrée Facultés Nord — Bd Kada Rezig',p:[581.5,-477.4]},
  {id:'entree-se',n:'Entrée Sud-Est — Gare SNTF / CEIL',p:[467.6,251.4]}
@@ -1518,8 +1518,8 @@ const SEARCH_SYNONYMS={
  'pk-nw':['باركينغ','ركن','موقف','parking'],
  'pk-ne':['باركينغ','ركن','موقف','parking'],
  'pk-se':['باركينغ','ركن','موقف','parking'],
- entree:['بوابة','مدخل','باب الزوار','الجرف','gate','entree'],
- 'entree-nw':['بوابة','مدخل','ترام','ترامواي','gate','tramway'],
+ entree:['بوابة','مدخل','19 ماي','19 mai','gate','entree','main','principal'],
+ 'entree-nw':['بوابة','مدخل','الجرف','جرف','el djorf','gate','entree','principal','رئاسة'],
  'entree-n':['بوابة','مدخل','شمالي','gate'],
  'entree-ne':['بوابة','مدخل','كادا رزيق','كليات','gate'],
  'entree-bd':['بوابة','مدخل','كادا رزيق','gate'],
@@ -1594,7 +1594,7 @@ addEventListener('pageshow',()=>setTimeout(()=>{
 },0));
 
 const fromSel=document.createElement('select');fromSel.id='fromSel';fromSel.style.cssText='width:100%;margin:8px 0;padding:9px;border-radius:12px;border:1px solid #cfd8d3;font:inherit;background:#fff';
-fromSel.innerHTML='<option value="entree">من: المدخل الرئيسي — باب الزوار</option><option value="entree-bd">من: مدخل شارع كادا رزيق</option><option value="village">من: القرية الجامعية</option><option value="cur">من: المكان المحدد سابقاً</option>';
+fromSel.innerHTML='<option value="entree">من: مدخل 19 ماي</option><option value="entree-bd">من: مدخل شارع كادا رزيق</option><option value="village">من: القرية الجامعية</option><option value="cur">من: المكان المحدد سابقاً</option>';
 document.getElementById('routeBtn').parentNode.before(fromSel);let prevSel=null;
 const _s2=select;select=function(it){if(destination&&destination!==it)prevSel=destination;_s2(it);if(typeof gpsWatch!=='undefined'&&gpsWatch!==null)setTimeout(gpsUpdate,950)};
 function clearRoute(){routeBtn.textContent='ابدأ المسار';if(routeLine)scene.remove(routeLine);if(routeMarker)scene.remove(routeMarker);routeLine=routeMarker=routeAnim=null}
@@ -1750,7 +1750,7 @@ applyQualityMode(false);
 let isFlat2d=false;
 const viewBtn=document.getElementById('viewBtn');
 function setFlatBuildings(flat){
- mapData.buildings.forEach(f=>featureMeshes(f).forEach(m=>{
+ mapData.buildings.forEach(f=>featureMeshes(f).filter(m=>m&&m.isObject3D).forEach(m=>{
   if(m.userData.origScaleY===undefined){m.userData.origScaleY=m.scale.y;m.userData.origPosY=m.position.y}
   m.scale.y=flat?.015:m.userData.origScaleY;
   m.position.y=flat?.25:m.userData.origPosY;
@@ -1789,8 +1789,9 @@ function updLabels(){
 let lastFrameT=0,slowFrames=0,lastAmbientT=0;
 function animate(){
  requestAnimationFrame(animate);
+ if(document.hidden)return;
  const now=performance.now();
- if(!ecoMode&&!isFlat2d&&now-lastAmbientT>90){
+ if(!document.hidden&&!ecoMode&&!isFlat2d&&now-lastAmbientT>150){
   lastAmbientT=now;
   waterRippleTex.offset.x=(waterRippleTex.offset.x+.0008)%1;
   waterRippleTex.offset.y=(waterRippleTex.offset.y+.0004)%1;
@@ -1803,7 +1804,7 @@ function animate(){
   else slowFrames=Math.max(0,slowFrames-1);
  }
  lastFrameT=renderFrames>0?now:0;
- if(fly){let k=Math.min(1,(now-fly.t0)/900);k=1-Math.pow(1-k,3);controls.target.lerpVectors(fly.fromT,fly.toT,k);camera.position.lerpVectors(fly.fromP,fly.toP,k);if(k>=1)fly=null;requestRender(3)}if(routeAnim){stepRoute();requestRender(2)}if(controls.update())requestRender(2);if(labelsDirty){updLabels();labelsDirty=false}if(renderFrames>0){renderer.render(scene,camera);renderFrames--}
+ if(fly){let k=Math.min(1,(now-fly.t0)/(MOB?680:560));k=k*k*(3-2*k);controls.target.lerpVectors(fly.fromT,fly.toT,k);camera.position.lerpVectors(fly.fromP,fly.toP,k);if(k>=1)fly=null;requestRender(3)}if(routeAnim){stepRoute();requestRender(2)}if(controls.update())requestRender(2);if(labelsDirty){updLabels();labelsDirty=false}if(renderFrames>0){renderer.render(scene,camera);renderFrames--}
 }animate();
 addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);requestRender(3)});
 </script>
