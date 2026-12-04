@@ -256,16 +256,17 @@ scene.background=makeSkyTexture('#9fb8c7','#d8e1de','#efe9dc');
 scene.fog=new THREE.FogExp2(0xe2e4dc,.00016);
 const camera=new THREE.PerspectiveCamera(42,innerWidth/innerHeight,4,4800);camera.position.set(1300,1850,1550);
 const MOB=matchMedia('(pointer:coarse)').matches||innerWidth<900;
-let ecoMode=MOB;try{const savedQuality=localStorage.getItem('usthbQuality');if(savedQuality==='eco')ecoMode=true;else if(savedQuality==='high')ecoMode=false}catch(e){}
+const lowSpecDevice=MOB||(navigator.deviceMemory&&navigator.deviceMemory<=4)||(navigator.hardwareConcurrency&&navigator.hardwareConcurrency<=4);
+let ecoMode=lowSpecDevice,manualQuality=false;try{const savedQuality=localStorage.getItem('usthbQuality');if(savedQuality==='eco'){ecoMode=true;manualQuality=true}else if(savedQuality==='high'){ecoMode=false;manualQuality=true}}catch(e){}
 const renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});
-renderer.setPixelRatio(Math.min(devicePixelRatio,ecoMode?1.15:1.5));renderer.setSize(innerWidth,innerHeight);
-renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFShadowMap;renderer.shadowMap.autoUpdate=false;renderer.outputEncoding=THREE.sRGBEncoding;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=.95;root.appendChild(renderer.domElement);
+renderer.setPixelRatio(Math.min(devicePixelRatio,ecoMode?1.15:2));renderer.setSize(innerWidth,innerHeight);
+renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFShadowMap;renderer.shadowMap.autoUpdate=false;renderer.outputEncoding=THREE.sRGBEncoding;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=.98;root.appendChild(renderer.domElement);
 const controls=new THREE.OrbitControls(camera,renderer.domElement);controls.enableDamping=true;controls.dampingFactor=.18;controls.rotateSpeed=.45;controls.zoomSpeed=.7;controls.panSpeed=.6;controls.screenSpacePanning=false;controls.minPolarAngle=.1;controls.maxPolarAngle=Math.PI*.42;controls.minDistance=25;controls.maxDistance=3400;controls.target.set(80,0,-60);
 let renderFrames=4,labelsDirty=true;
 function requestRender(frames=3){renderFrames=Math.max(renderFrames,frames);labelsDirty=true}
 controls.addEventListener('change',()=>{const t=controls.target;const cx=THREE.MathUtils.clamp(t.x,-900,1050),cz=THREE.MathUtils.clamp(t.z,-920,800);if(cx!==t.x||cz!==t.z){camera.position.x+=cx-t.x;camera.position.z+=cz-t.z;t.x=cx;t.z=cz}t.y=0;requestRender(3)});
 const hemiLight=new THREE.HemisphereLight(0xf1eadb,0x77776b,.9);scene.add(hemiLight);
-const sun=new THREE.DirectionalLight(0xffe6c6,1.25);sun.position.set(-300,700,300);sun.target.position.set(100,0,-80);scene.add(sun.target);sun.castShadow=!ecoMode;sun.shadow.mapSize.set(ecoMode?1024:1536,ecoMode?1024:1536);sun.shadow.bias=-.0005;Object.assign(sun.shadow.camera,{left:-1200,right:1200,top:950,bottom:-950,far:3000});scene.add(sun);
+const sun=new THREE.DirectionalLight(0xffe6c6,1.25);sun.position.set(-300,700,300);sun.target.position.set(100,0,-80);scene.add(sun.target);sun.castShadow=!ecoMode;sun.shadow.mapSize.set(ecoMode?1024:2048,ecoMode?1024:2048);sun.shadow.bias=-.0004;Object.assign(sun.shadow.camera,{left:-1200,right:1200,top:950,bottom:-950,far:3000});scene.add(sun);
 const lodMid=[],lodMicro=[];
 const slabTex=(()=>{const c=document.createElement('canvas');c.width=c.height=512;const x=c.getContext('2d');x.fillStyle='#8c8f90';x.fillRect(0,0,512,512);
  for(let i=0;i<2;i++)for(let j=0;j<2;j++){const v=148+Math.floor(Math.random()*20);x.fillStyle='rgb('+v+','+(v+1)+','+(v+2)+')';x.fillRect(i*256+2,j*256+2,252,252);
@@ -1667,7 +1668,7 @@ document.getElementById('sunBtn').onclick=()=>{
 };
 const perfBtn=document.getElementById('perfBtn');
 function applyQualityMode(announce=false){
- renderer.setPixelRatio(Math.min(devicePixelRatio,ecoMode?1.15:1.5));
+ renderer.setPixelRatio(Math.min(devicePixelRatio,ecoMode?1.15:2));
  renderer.setSize(innerWidth,innerHeight);
  sun.castShadow=!ecoMode;
  renderer.shadowMap.needsUpdate=true;
@@ -1677,7 +1678,7 @@ function applyQualityMode(announce=false){
  labelsDirty=true;requestRender(4);
 }
 perfBtn.onclick=()=>{
- ecoMode=!ecoMode;
+ ecoMode=!ecoMode;manualQuality=true;
  try{localStorage.setItem('usthbQuality',ecoMode?'eco':'high')}catch(e){}
  applyQualityMode(true);
 };
@@ -1716,12 +1717,22 @@ function updLabels(){
  const cp=camera.position,H=innerHeight,camDist=cp.distanceTo(controls.target);
  const wantNear=Math.min(16,Math.max(3,camDist*.008));
  if(Math.abs(wantNear-camera.near)>.6){camera.near=wantNear;camera.updateProjectionMatrix()}
- const showMicro=!isFlat2d&&camDist<(ecoMode?480:780),showMid=!isFlat2d&&camDist<(ecoMode?1050:1550);
+ const showMicro=!isFlat2d&&camDist<(ecoMode?480:1150),showMid=!isFlat2d&&camDist<(ecoMode?1050:2200);
  if(showMicro!==lastLodMicro){lodMicro.forEach(o=>o.visible=showMicro);lastLodMicro=showMicro}
  if(showMid!==lastLodMid){lodMid.forEach(o=>o.visible=showMid);lastLodMid=showMid}
  LABELS.forEach(s=>{if(!s.visible)return;const d=cp.distanceTo(s.position),sc=s.userData.sc;const hh=Math.max(sc*.7,d*14*sc/(1.4*H));s.scale.set(s.userData.w*hh,hh,1);s.material.opacity=(!s.userData.floorTag&&sc<1.35&&d>1400)?0:1})
 }
-function animate(){requestAnimationFrame(animate);if(fly){let k=Math.min(1,(performance.now()-fly.t0)/900);k=1-Math.pow(1-k,3);controls.target.lerpVectors(fly.fromT,fly.toT,k);camera.position.lerpVectors(fly.fromP,fly.toP,k);if(k>=1)fly=null;requestRender(3)}if(routeAnim){stepRoute();requestRender(2)}if(controls.update())requestRender(2);if(labelsDirty){updLabels();labelsDirty=false}if(renderFrames>0){renderer.render(scene,camera);renderFrames--}}animate();
+let lastFrameT=0,slowFrames=0;
+function animate(){
+ requestAnimationFrame(animate);
+ const now=performance.now();
+ if(renderFrames>0&&lastFrameT&&!manualQuality&&!ecoMode){
+  if(now-lastFrameT>48){if(++slowFrames>=12){ecoMode=true;slowFrames=0;applyQualityMode(false);toast('تم خفض الجودة تلقائياً لتناسب جهازك')}}
+  else slowFrames=Math.max(0,slowFrames-1);
+ }
+ lastFrameT=renderFrames>0?now:0;
+ if(fly){let k=Math.min(1,(now-fly.t0)/900);k=1-Math.pow(1-k,3);controls.target.lerpVectors(fly.fromT,fly.toT,k);camera.position.lerpVectors(fly.fromP,fly.toP,k);if(k>=1)fly=null;requestRender(3)}if(routeAnim){stepRoute();requestRender(2)}if(controls.update())requestRender(2);if(labelsDirty){updLabels();labelsDirty=false}if(renderFrames>0){renderer.render(scene,camera);renderFrames--}
+}animate();
 addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);requestRender(3)});
 </script>
 </body></html>
