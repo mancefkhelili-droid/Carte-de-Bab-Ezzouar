@@ -487,7 +487,9 @@ mapData.gates.forEach((g,gi)=>{
 }
 mapData.buildings.forEach(f=>{
  if(/^14420080(5[5-9]|6\d|7[1-4])$/.test(f.id))return;
- const masterIdNum=Number(f.id),isMaster=masterIdNum>=1442634336&&masterIdNum<=1442634377,isMasterPlinth=f.id==='1442634351'||f.id==='1442634372',isMasterSkybox=isMaster&&f.b>=14,isMasterTower=f.id==='1442634345'||f.id==='1442634366';
+ const masterIdNum=Number(f.id);
+ if(masterIdNum>=1442634336&&masterIdNum<=1442634356)return;
+ const isMaster=masterIdNum>=1442634357&&masterIdNum<=1442634377,isMasterPlinth=f.id==='1442634372',isMasterSkybox=isMaster&&f.b>=14,isMasterTower=f.id==='1442634366';
  const n=String(f.n||'').toLowerCase(),normalizedName=n.normalize('NFD').replace(/[\u0300-\u036f]/g,''),isAmphi=normalizedName.startsWith('amphitheatre')||/^amphi(?:\s|$)/.test(normalizedName),isLinkage=n==='bloc de liaison',isSerpent=/passage couvert.*serpent/.test(normalizedName),isFaculty=/facult/.test(normalizedName),isAuditorium=n==='auditorium',isRectorat=normalizedName==='rectorat',isLibrary=f.id==='42789757',isCri=f.id==='r17019279',isVillage=f.id==='r19723342',isMusalla=f.id==='226879786'||/priere/.test(normalizedName),isClassroom=/bloc de classes|salles (impaires|paires)/.test(n);
  const height=isSerpent?Math.max(.3,f.h-f.b):isMasterPlinth?.14:isAuditorium?18:isClassroom?8.2:Math.max(2,f.h-f.b),classroomGap=isClassroom?1.1:0;
  const wallHex=isMasterPlinth?0xd2cabd:(isMasterSkybox||isMasterTower)?0x2f5b7a:isMaster?0xebe6dc:isAuditorium?0xd3cbb9:isRectorat?0xd8d2c5:isLibrary?0xcfc9bc:isCri?0xd4ccc0:isAmphi?0xc8c0b1:isVillage?0xf0ebe0:0xffffff;
