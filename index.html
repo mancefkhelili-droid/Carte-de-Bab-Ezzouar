@@ -53,7 +53,7 @@
 <div id="toast"></div>
 <div class="bottom">
  <div class="info"><strong id="selectedName">USTHB — الحرم الجامعي</strong><p id="selectedDesc">ابحث عن قاعة أو مبنى للانتقال إليه.</p></div>
- <div class="controls"><button class="tool" id="perfBtn" title="وضع الأداء / الجودة">✦</button><button class="tool" id="sunBtn" title="تغيير الإضاءة">☀</button><button class="tool" id="reset" title="إعادة العرض">⌂</button><button class="tool" id="zoomIn" title="تكبير">＋</button><button class="tool" id="zoomOut" title="تصغير">－</button></div>
+ <div class="controls"><button class="tool" id="satBtn" title="صور الأقمار الاصطناعية">🛰</button><button class="tool" id="perfBtn" title="وضع الأداء / الجودة">✦</button><button class="tool" id="sunBtn" title="تغيير الإضاءة">☀</button><button class="tool" id="reset" title="إعادة العرض">⌂</button><button class="tool" id="zoomIn" title="تكبير">＋</button><button class="tool" id="zoomOut" title="تصغير">－</button></div>
 </div>
 <div class="attribution"><span id="attributionLabel">بيانات الخرائط:</span> <a id="osmCopyright" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© مساهمو OpenStreetMap</a> · ODbL</div>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
@@ -1652,7 +1652,8 @@ document.getElementById('clearBtn').onclick=()=>{clearRoute();destination=null;d
 const lightPresets=[
  {icon:'☀',pos:[-300,700,300],sunCol:0xffe6c6,sunInt:1.25,hemiTop:0xf1eadb,hemiBot:0x77776b,hemiInt:.9,sky:['#9fb8c7','#d8e1de','#efe9dc'],fog:0xe2e4dc,water:0x4b7d8a,label:{ar:'إضاءة الظهيرة',fr:'Lumière du midi',en:'Midday light'}},
  {icon:'🌅',pos:[550,340,420],sunCol:0xffd8aa,sunInt:1.15,hemiTop:0xf6e6d4,hemiBot:0x6e7368,hemiInt:.82,sky:['#9cb9cf','#eadfd1','#f5e6d0'],fog:0xe8ded1,water:0x548391,label:{ar:'إضاءة الصباح',fr:'Lumière du matin',en:'Morning light'}},
- {icon:'🌇',pos:[-620,240,-380],sunCol:0xffa96b,sunInt:1.18,hemiTop:0xf2c8a8,hemiBot:0x525558,hemiInt:.72,sky:['#6f87a6','#d8a98d','#f0ccb0'],fog:0xdec2aa,water:0x4b6a7a,label:{ar:'إضاءة الغروب',fr:'Lumière du soir',en:'Sunset light'}}
+ {icon:'🌇',pos:[-620,240,-380],sunCol:0xffa96b,sunInt:1.18,hemiTop:0xf2c8a8,hemiBot:0x525558,hemiInt:.72,sky:['#6f87a6','#d8a98d','#f0ccb0'],fog:0xdec2aa,water:0x4b6a7a,label:{ar:'إضاءة الغروب',fr:'Lumière du soir',en:'Sunset light'}},
+ {icon:'🌙',night:true,pos:[350,480,-420],sunCol:0x8fb2ff,sunInt:.55,hemiTop:0x273954,hemiBot:0x101824,hemiInt:.42,sky:['#0a1220','#122036','#1d2f4a'],fog:0x142033,water:0x1f3a4d,label:{ar:'الوضع الليلي',fr:'Mode nuit',en:'Night mode'}}
 ];
 let lightIdx=0;
 document.getElementById('sunBtn').onclick=()=>{
@@ -1662,10 +1663,49 @@ document.getElementById('sunBtn').onclick=()=>{
  hemiLight.color.setHex(p.hemiTop);hemiLight.groundColor.setHex(p.hemiBot);hemiLight.intensity=p.hemiInt;
  const oldBg=scene.background;scene.background=makeSkyTexture(...p.sky);if(oldBg)oldBg.dispose();
  scene.fog.color.setHex(p.fog);waterMat.color.setHex(p.water);
+ scene.traverse(o=>{
+  if(o.material&&o.material.emissive&&o.material.roughness<=.42&&o.material.metalness>=.15){
+   o.material.emissive.setHex(p.night?0xffd98a:0x000000);
+   o.material.emissiveIntensity=p.night?.38:0;
+  }
+ });
  renderer.shadowMap.needsUpdate=true;
  document.getElementById('sunBtn').textContent=p.icon;
  toast(p.label[currentLanguage]||p.label.ar);requestRender(4);
 };
+let satGroup=null,satOn=false;
+const satBtn=document.getElementById('satBtn');
+satBtn.onclick=()=>{
+ satOn=!satOn;
+ satBtn.style.background=satOn?'#3d6755':'';satBtn.style.color=satOn?'#fff':'';
+ if(satOn&&!satGroup){
+  satGroup=new THREE.Group();
+  const z=17,n=Math.pow(2,z),latRad=LAT0*Math.PI/180;
+  const cxTile=Math.floor((LON0+180)/360*n),cyTile=Math.floor((1-Math.log(Math.tan(latRad)+1/Math.cos(latRad))/Math.PI)/2*n);
+  const loader=new THREE.TextureLoader();loader.setCrossOrigin('anonymous');
+  const tileToLng=(tx)=>tx/n*360-180,tileToLat=(ty)=>{const k=Math.PI-2*Math.PI*ty/n;return 180/Math.PI*Math.atan(.5*(Math.exp(k)-Math.exp(-k)))};
+  const kx=111320*Math.cos(latRad),kz=110574;
+  for(let dx=-3;dx<=3;dx++)for(let dy=-2;dy<=2;dy++){
+   const tx=cxTile+dx,ty=cyTile+dy;
+   const x0=(tileToLng(tx)-LON0)*kx,x1=(tileToLng(tx+1)-LON0)*kx;
+   const z0=-(tileToLat(ty)-LAT0)*kz,z1=-(tileToLat(ty+1)-LAT0)*kz;
+   const tex=loader.load('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/'+z+'/'+ty+'/'+tx,()=>requestRender(2));
+   tex.encoding=THREE.sRGBEncoding;
+   const m=new THREE.Mesh(new THREE.PlaneGeometry(Math.abs(x1-x0),Math.abs(z1-z0)),new THREE.MeshBasicMaterial({map:tex,polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-1}));
+   m.rotation.x=-Math.PI/2;m.position.set((x0+x1)/2,.06,(z0+z1)/2);satGroup.add(m);
+  }
+  scene.add(satGroup);toast('تم تفعيل صور الأقمار الاصطناعية');
+ }
+ if(satGroup)satGroup.visible=satOn;
+ requestRender(4);
+};
+const cloudGroup=(()=>{
+ const g=new THREE.Group(),cMat=new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.22,depthWrite:false,side:THREE.DoubleSide});
+ [[-420,340,-380,260,110],[-120,360,140,300,130],[260,330,-220,240,100],[480,350,240,280,120],[-580,370,290,220,95]].forEach(([x,y,z,w,d])=>{
+  const m=new THREE.Mesh(new THREE.PlaneGeometry(w,d),cMat);m.rotation.x=-Math.PI/2;m.position.set(x,y,z);g.add(m);
+ });
+ scene.add(g);return g;
+})();
 const perfBtn=document.getElementById('perfBtn');
 function applyQualityMode(announce=false){
  renderer.setPixelRatio(Math.min(devicePixelRatio,ecoMode?1.15:2));
@@ -1722,10 +1762,18 @@ function updLabels(){
  if(showMid!==lastLodMid){lodMid.forEach(o=>o.visible=showMid);lastLodMid=showMid}
  LABELS.forEach(s=>{if(!s.visible)return;const d=cp.distanceTo(s.position),sc=s.userData.sc;const hh=Math.max(sc*.7,d*14*sc/(1.4*H));s.scale.set(s.userData.w*hh,hh,1);s.material.opacity=(!s.userData.floorTag&&sc<1.35&&d>1400)?0:1})
 }
-let lastFrameT=0,slowFrames=0;
+let lastFrameT=0,slowFrames=0,lastAmbientT=0;
 function animate(){
  requestAnimationFrame(animate);
  const now=performance.now();
+ if(!ecoMode&&!isFlat2d&&now-lastAmbientT>90){
+  lastAmbientT=now;
+  waterRippleTex.offset.x=(waterRippleTex.offset.x+.0008)%1;
+  waterRippleTex.offset.y=(waterRippleTex.offset.y+.0004)%1;
+  cloudGroup.children.forEach(c=>{c.position.x+=.35;if(c.position.x>950)c.position.x=-950});
+  cloudGroup.visible=true;
+  renderFrames=Math.max(renderFrames,1);
+ }else if(ecoMode||isFlat2d){cloudGroup.visible=false}
  if(renderFrames>0&&lastFrameT&&!manualQuality&&!ecoMode){
   if(now-lastFrameT>48){if(++slowFrames>=12){ecoMode=true;slowFrames=0;applyQualityMode(false);toast('تم خفض الجودة تلقائياً لتناسب جهازك')}}
   else slowFrames=Math.max(0,slowFrames-1);
