@@ -38,9 +38,9 @@ const UI_TEXT={
  }
  };
 const PLACE_NAMES={
- ar:{entree:"مدخل باب الزوار الرئيسي",rect:"مبنى الرئاسة",annex:"ملحقة الرئاسة",library:"مكتبة الجامعة",maths:"كلية الرياضيات",civil:"كلية الهندسة المدنية",phys:"كلية الفيزياء",chem:"كلية الكيمياء",bio:"كلية علوم الطبيعة والحياة",info:"كلية الإعلام الآلي",halltech:"القاعة التكنولوجية","entree-nw":"مدخل الجهة الغربية — قرب الرئاسة","entree-n":"مدخل الجامعة الشمالي — طريق باب الزوار","entree-ne":"مدحل الكليات الشمالي — شارع كادا رزيق","entree-se":"مدحل الجنوب الشرقي — محطة القطار وCEIL","entree-bd":"مدخل الجاهة الشرقية — شارع كادا رزيق","entree-bd2":"مدخل الكليات الشرقي — شارع كادا رزيق"},
- fr:{entree:"Entrée principale — Bab Ezzouar",rect:"Rectorat",annex:"Annexe du rectorat","entree-nw":"Entrée ouest — près du Rectorat","entree-n":"Entrée nord — Route de Bab Ezzouar","entree-ne":"Entrée nord des facultés — Boulevard Kada Rezig","entree-se":"Entrée sud-est — Gare SNTF / CEIL",library:"Bibliothèque de l’USTHB",maths:"Faculté de mathématiques",civil:"Faculté de génie civil",phys:"Faculté de physique",chem:"Faculté de chimie",bio:"Faculté des sciences biologiques",info:"Faculté d’informatique",halltech:"Hall Technologique","entree-bd":"Entrée — Boulevard Kada Rezig","entree-bd2":"Entrée est des facultés — Boulevard Kada Rezig"},
- en:{entree:"Main entrance — Bab Ezzouar",rect:"Rectorate",annex:"Rectorate Annex","entree-nw":"West entrance — near the Rectorate","entree-n":"North entrance — Bab Ezzouar Road","entree-ne":"North faculties entrance — Kada Rezig Boulevard","entree-se":"South-east entrance — Train station / CEIL",library:"USTHB Library",maths:"Faculty of Mathematics",civil:"Faculty of Civil Engineering",phys:"Faculty of Physics",chem:"Faculty of Chemistry",bio:"Faculty of Biological Sciences",info:"Faculty of Computer Science",halltech:"Technology Hall","entree-bd":"Entrance — Kada Rezig Boulevard","entree-bd2":"East Faculties Entrance — Kada Rezig Boulevard"}
+ ar:{entree:"مدخل باب الزوار الرئيسي",rect:"مبنى الرئاسة",annex:"ملحقة الرئاسة",library:"مكتبة الجامعة",bAa:"قاعات 100 — الطابق الأرضي",bAb:"قاعات 200 — الطابق الأول",bBa:"قاعات 300 — الطابق الأرضي",bBb:"قاعات 400 — الطابق الأول",maths:"كلية الرياضيات",civil:"كلية الهندسة المدنية",phys:"كلية الفيزياء",chem:"كلية الكيمياء",bio:"كلية علوم الطبيعة والحياة",info:"كلية الإعلام الآلي",halltech:"القاعة التكنولوجية","entree-nw":"المدخل الرئيسي — الجرف","entree-n":"مدخل الجامعة الشمالي — طريق باب الزوار","entree-ne":"مدخل الكليات الشمالي — شارع كادا رزيق","entree-se":"مدخل الجنوب الشرقي — محطة القطار وCEIL","entree-bd":"مدخل الجهة الشرقية — شارع كادا رزيق","entree-bd2":"مدخل الكليات الشرقي — شارع كادا رزيق"},
+ fr:{entree:"Entrée principale — Bab Ezzouar",rect:"Rectorat",annex:"Annexe du rectorat","entree-nw":"Entrée principale — El Djorf","entree-n":"Entrée nord — Route de Bab Ezzouar","entree-ne":"Entrée nord des facultés — Boulevard Kada Rezig","entree-se":"Entrée sud-est — Gare SNTF / CEIL",library:"Bibliothèque de l’USTHB",bAa:"Salles 100 — rez-de-chaussée",bAb:"Salles 200 — premier étage",bBa:"Salles 300 — rez-de-chaussée",bBb:"Salles 400 — premier étage",maths:"Faculté de mathématiques",civil:"Faculté de génie civil",phys:"Faculté de physique",chem:"Faculté de chimie",bio:"Faculté des sciences biologiques",info:"Faculté d’informatique",halltech:"Hall Technologique","entree-bd":"Entrée — Boulevard Kada Rezig","entree-bd2":"Entrée est des facultés — Boulevard Kada Rezig"},
+ en:{entree:"Main entrance — Bab Ezzouar",rect:"Rectorate",annex:"Rectorate Annex","entree-nw":"Main entrance — El Djorf","entree-n":"North entrance — Bab Ezzouar Road","entree-ne":"North faculties entrance — Kada Rezig Boulevard","entree-se":"South-east entrance — Train station / CEIL",library:"USTHB Library",bAa:"Rooms 100 — Ground Floor",bAb:"Rooms 200 — First Floor",bBa:"Rooms 300 — Ground Floor",bBb:"Rooms 400 — First Floor",maths:"Faculty of Mathematics",civil:"Faculty of Civil Engineering",phys:"Faculty of Physics",chem:"Faculty of Chemistry",bio:"Faculty of Biological Sciences",info:"Faculty of Computer Science",halltech:"Technology Hall","entree-bd":"Entrance — Kada Rezig Boulevard","entree-bd2":"East Faculties Entrance — Kada Rezig Boulevard"}
 };
 const MAP_LABELS={
  ar:{"route de bab ezzouar":"طريق باب الزوار","bd kada rezig":"شارع كادا رزيق","bd de l'universite":"شارع الجامعة","chemin des classes":"ممر القاعات","petit lac":"البحيرة الصغيرة","grand lac":"البحيرة الكبيرة"},
@@ -65,7 +65,7 @@ function categoryDisplayName(item,language=currentLanguage){
  return UI_TEXT[language][key]||UI_TEXT[language].service;
 }
 function selectedDescription(item,language=currentLanguage){
- if(item.roomPreview&&item.interiorRoomCode){const building=item.baseBuilding||buildings.find(b=>b.id===item.interiorFloorId),floor=UI_TEXT[language][item.floorKey||'floorGround'];return UI_TEXT[language].roomDescription.replace('{building}',building?placeDisplayName(building,language):'USTHB').replace('{floor}',floor)}
+ if(item.roomPreview&&item.interiorRoomCode){const floor=UI_TEXT[language][item.floorKey||'floorGround'];return floor}
  return UI_TEXT[language].selected+' · '+categoryDisplayName(item,language);
 }
 function translatedMapLabel(source,language=currentLanguage){
@@ -141,60 +141,60 @@ function arcadeNS(id,name,x,z,len,dep,h,desc){return add({id,name,category:'serv
 gate('entree','مدخل باب الزوار الرئيسي',-12,-598,0,'مدخل باب الزوار الرئيسي لجامعة USTHB.');
 lot('pk-n1','Parking',-151,-537,44,16,-.12,'موقف السيارات عند مدخل باب الزوار.');lot('pk-n2','Parking',-42,-526,32,18,-.12,'موقف السيارات عند مدخل باب الزوار.');
 arcadeNS('rect','Rectorat',-90,-387,124,28,12,'مبنى رئاسة الجامعة — على يمينك عند الدخول من مدخل باب الزوار.');
-building('annex','Annexe Rectorat','service',-132,-403,28,190,10,0,'Ù…Ù„Ø?Ù‚Ø© Ø±Ø¦Ø§Ø³Ø© Ø§Ù„Ø¬Ø§Ù…Ø¹Ø© (Annexe Rectorat).');
-add({id:'auditorium',name:'Auditorium â€” Ø§Ù„Ù…Ø³Ù…Ø¹ (qat mhadrat)',category:'service',x:63,z:-401,desc:'Ø§Ù„Ù…Ø³Ù…Ø¹ (Salle des confÃ©rences) â€” Ø´Ø¨Ù‡ Ù…Ù†Ø?Ø±Ù? Ù…Ø³Ø§Ø?ØªÙ‡ 3276 Ù…Â² ÙˆÙ‚Ø§Ø¹Ø© Ø¨Ù€ 1800 Ù…Ù‚Ø¹Ø¯ØŒ Ø³Ù‚Ù? Ù…Ø§Ø¦Ù„ ÙˆÙˆØ§Ø¬Ù‡Ø© Ø¨Ø¯Ø¹Ø§Ù…Ø§Øª Ø®Ø±Ø³Ø§Ù†ÙŠØ© Ù…Ø«Ù„Ø«Ø© ØªØ·Ù„ Ø¹Ù„Ù‰ Ø§Ù„Ø¨Ø?ÙŠØ±Ø©.',group:null});
-add({id:'village',name:'Village universitaire',category:'service',x:-260,z:-215,desc:'Ø§Ù„Ù‚Ø±ÙŠØ© Ø§Ù„Ø¬Ø§Ù…Ø¹ÙŠØ© (qryt aljamt) â€” Ù…Ù†Ù‡Ø§ ÙŠØ¨Ø¯Ø£ Passage couvert (le serpent). Ù?ÙŠÙ‡Ø§ Ù…Ø·Ø¹Ù… Ø§Ù„Ø£Ø³Ø§ØªØ°Ø© ÙˆÙ…ÙƒØªØ¨ Ø§Ù„Ø¨Ø±ÙŠØ¯.',group:null});
-building('resto-ens','Restaurant des enseignants','service',-324,-224,14,12,6,0,'Ù…Ø·Ø¹Ù… Ø§Ù„Ø£Ø³Ø§ØªØ°Ø© Ø¯Ø§Ø®Ù„ Ø§Ù„Ù‚Ø±ÙŠØ© Ø§Ù„Ø¬Ø§Ù…Ø¹ÙŠØ©.');
-building('poste','Bureau d\'AlgÃ©rie Poste USTHB','service',-301,-157,12,9,6,0,'Ù…ÙƒØªØ¨ Ø§Ù„Ø¨Ø±ÙŠØ¯ (AlgÃ©rie Poste) Ø¯Ø§Ø®Ù„ Ø§Ù„Ù‚Ø±ÙŠØ© Ø§Ù„Ø¬Ø§Ù…Ø¹ÙŠØ©.');
+building('annex','Annexe Rectorat','service',-132,-403,28,190,10,0,'ملحقة رئاسة الجامعة.');
+add({id:'auditorium',name:'Auditorium — المسمع',category:'service',x:63,z:-401,desc:'قاعة المؤتمرات الرئيسية بسعة تقارب 1800 مقعد، وتطل على البحيرة.',group:null});
+add({id:'village',name:'Village universitaire',category:'service',x:-260,z:-215,desc:'القرية الجامعية، ومنها يبدأ الممر المغطى. ويضم مطعم الأساتذة ومكتب البريد.',group:null});
+building('resto-ens','Restaurant des enseignants','service',-324,-224,14,12,6,0,'مطعم الأساتذة داخل القرية الجامعية.');
+building('poste','Bureau d\'Algérie Poste USTHB','service',-301,-157,12,9,6,0,'مكتب البريد داخل القرية الجامعية.');
 building('maison-sc','Maison de la science','service',-210,-432,52,60,10,0,'Maison de la science (byt allm).');
-building('omni','Salle omnisport','service',-300,-415,38,54,12,0,'Ø§Ù„Ù‚Ø§Ø¹Ø© Ù…ØªØ¹Ø¯Ø¯Ø© Ø§Ù„Ø±ÙŠØ§Ø¶Ø§Øª.');
+building('omni','Salle omnisport','service',-300,-415,38,54,12,0,'القاعة الرياضية متعددة الرياضات.');
 building('buv-nw','Buvette','service',-286,-358,8,6,3,0,'Buvette.');
-add({id:'terrain-foot',name:"Terrain football de l'USTHB",category:'service',x:-448,z:-196,desc:'Ù…Ù„Ø¹Ø¨ ÙƒØ±Ø© Ø§Ù„Ù‚Ø¯Ù… Ø¨Ù…Ø¶Ù…Ø§Ø± Ø£Ù„Ø¹Ø§Ø¨ Ø§Ù„Ù‚ÙˆÙ‰ Ø?ÙˆÙ„Ù‡ (Ù†Ø?Ùˆ 86Ã—128 Ù…).',group:null});
-add({id:'serpent',name:'Passage couvert â€” Ø·Ø±ÙŠÙ‚ Ø§Ù„Ø£Ù?Ø¹Ù‰',category:'service',x:60,z:-234,desc:'Passage couvert (le serpent) â€” Ù…Ù…Ø± Ù…Ø³Ù‚ÙˆÙ? Ø·ÙˆÙŠÙ„ Ù…Ù† Ø§Ù„Ù‚Ø±ÙŠØ© Ø§Ù„Ø¬Ø§Ù…Ø¹ÙŠØ© Ø¥Ù„Ù‰ Bloc de liaison ÙˆÙƒÙ„ÙŠØ© Ø§Ù„Ù‡Ù†Ø¯Ø³Ø© Ø§Ù„Ù…Ø¯Ù†ÙŠØ©. Ø§Ù„Ù…ÙƒØªØ¨Ø© Ø¹Ù„Ù‰ Ø¬Ø§Ù†Ø¨Ù‡.',group:null});
-building('library','BibliothÃ¨que de l\'USTHB','service',180,-180,78,68,10,0,'Ø§Ù„Ù…ÙƒØªØ¨Ø© Ø§Ù„Ù…Ø±ÙƒØ²ÙŠØ© â€” Ø¹Ù„Ù‰ Ø¬Ø§Ù†Ø¨ Ø·Ø±ÙŠÙ‚ Ø§Ù„Ø£Ù?Ø¹Ù‰.');
+add({id:'terrain-foot',name:"Terrain football de l'USTHB",category:'service',x:-448,z:-196,desc:'ملعب كرة القدم بمضمار ألعاب القوى حوله.',group:null});
+add({id:'serpent',name:'Passage couvert — الممر المغطى',category:'service',x:60,z:-234,desc:'ممر مسقوف طويل يربط القرية الجامعية بكتلة الكليات والهندسة المدنية.',group:null});
+building('library','Bibliothèque de l\'USTHB','service',180,-180,78,68,10,0,'المكتبة المركزية — على جانب الممر المغطى.');
 function floorsEW(id,x,z,len,d,low,up){
- add({id:id+'a',name:low+' (RDC)',category:'block',x,z,desc:low+' Ù?ÙŠ Ø§Ù„Ø·Ø§Ø¨Ù‚ Ø§Ù„Ø£Ø±Ø¶ÙŠ â€” Ø§Ù„Ù?Ø±Ø¯ÙŠØ© (impaires) Ù?ÙŠ Ø§Ù„Ù†ØµÙ? Ø§Ù„ØºØ±Ø¨ÙŠ ÙˆØ§Ù„Ø²ÙˆØ¬ÙŠØ© (paires) Ù?ÙŠ Ø§Ù„Ù†ØµÙ? Ø§Ù„Ø´Ø±Ù‚ÙŠ.',group:null});
- add({id:id+'b',name:up+' (1er Ã©tage)',category:'block',x,z,desc:up+' Ù?ÙŠ Ø§Ù„Ø·Ø§Ø¨Ù‚ Ø§Ù„Ø£ÙˆÙ„ â€” Ø§Ù„Ù?Ø±Ø¯ÙŠØ© (impaires) Ù?ÙŠ Ø§Ù„Ù†ØµÙ? Ø§Ù„ØºØ±Ø¨ÙŠ ÙˆØ§Ù„Ø²ÙˆØ¬ÙŠØ© (paires) Ù?ÙŠ Ø§Ù„Ù†ØµÙ? Ø§Ù„Ø´Ø±Ù‚ÙŠ.',group:null});
+ add({id:id+'a',name:low+' (RDC)',category:'block',x,z,desc:low+' في الطابق الأرضي — القاعات الفردية غرب الممر والزوجية شرق الممر.',group:null});
+ add({id:id+'b',name:up+' (1er étage)',category:'block',x,z,desc:up+' في الطابق الأول — القاعات الفردية غرب الممر والزوجية شرق الممر.',group:null});
 }
 floorsEW('bA',0,1,276,34,'Salles 100','Salles 200');
 floorsEW('bB',0,72,276,32,'Salles 300','Salles 400');
-function amphi(n,x,z){add({id:'amphi-'+n,name:'Amphi '+n,category:'amphi',x,z,desc:'Ù…Ø¯Ø±Ø¬ '+n+' â€” Ù…Ø¬Ù…Ø¹ Ø§Ù„Ù…Ø¯Ø±Ø¬Ø§Øª (Bloc de classes A/B).',group:null})}
+function amphi(n,x,z){add({id:'amphi-'+n,name:'Amphi '+n,category:'amphi',x,z,desc:'مدرج '+n+' — ضمن مجمع المدرجات A وB.',group:null})}
 [['L',-115,-96],['K',-109,-66],['H',-90,-96],['G',-77,-66],['I',-67,-96],['F',-55,-66],['J',-45,-96],['A',22,-96],['E',35,-66],['B',46,-96],['D',61,-66],['C',70,-96]].forEach(([n,x,z])=>amphi(n,x,z));
 [['X',-122,143],['W',-92,158],['V',-88,128],['U',-66,158],['T',-60,128],['S',-42,158],['R',-34,128],['Z',30,158],['P',57,158],['O',76,128],['N',82,158],['M',110,143]].forEach(([n,x,z])=>amphi(n,x,z));
-building('musalla','Salle de priÃ¨re â€” Ø§Ù„Ù…ØµÙ„Ù‰','service',-184,82,20,18,6,0,'Ù…ØµÙ„Ù‰ Ø§Ù„Ø¬Ø§Ù…Ø¹Ø© (Salle de priÃ¨re USTHB) â€” ØºØ±Ø¨ Bloc de classes B.',0x2f8f6a);
-building('chaufferie','Chaufferie centrale des blocs','service',-178,25,10,10,5,0,'Ø§Ù„Ù…Ø?Ø·Ø© Ø§Ù„Ø?Ø±Ø§Ø±ÙŠØ© Ù„Ù„Ù…Ø¯Ø±Ø¬Ø§Øª ÙˆØ§Ù„Ù‚Ø§Ø¹Ø§Øª.',0x666b70);
+building('musalla','Salle de prière — المصلى','service',-184,82,20,18,6,0,'مصلى الجامعة غرب كتلة القاعات B.',0x2f8f6a);
+building('chaufferie','Chaufferie centrale des blocs','service',-178,25,10,10,5,0,'محطة التدفئة المركزية للمدرجات والقاعات.',0x666b70);
 building('buv-c','Buvette','service',-165,129,8,6,3,0,'Buvette.',0xe0a534);
 building('buv-c2','Buvette 1','service',-173,-88,8,6,3,0,'Buvette 1.',0xe0a534);
-lot('parking','Parking USTHB',215,125,100,110,.45,'Ù…ÙˆÙ‚Ù? Ø§Ù„Ø³ÙŠØ§Ø±Ø§Øª Ø§Ù„ÙƒØ¨ÙŠØ± Ø´Ø±Ù‚ Ù…Ø¬Ù…Ø¹ Ø§Ù„Ù…Ø¯Ø±Ø¬Ø§ØªØŒ Ù…Ø¹ Ù…Ø?Ø·Ø© Ø§Ù„Ø?Ø§Ù?Ù„Ø§Øª.');
-building('bus','Station de bus','service',151,169,12,6,4,0,'Ù…Ø?Ø·Ø© Ø§Ù„Ø?Ø§Ù?Ù„Ø§Øª.',0x2a6fb0);
-building('wc-n','WC','service',13,-81,8,6,3,0,'WC Ø¨ÙŠÙ† Ù…Ø¬Ù…ÙˆØ¹ØªÙŠ Ø§Ù„Ù…Ø¯Ø±Ø¬Ø§Øª Ø§Ù„Ø´Ù…Ø§Ù„ÙŠØ©.',0x9aa5ad);building('wc-s','WC','service',42,143,8,6,3,0,'WC Ø¨ÙŠÙ† Ù…Ø¬Ù…ÙˆØ¹ØªÙŠ Ø§Ù„Ù…Ø¯Ø±Ø¬Ø§Øª Ø§Ù„Ø¬Ù†ÙˆØ¨ÙŠØ©.',0x9aa5ad);
-building('h1b','Hall TP NÂ°1 Â· Bloc B â€” R1â€“R8 / E1â€“E8','tp',-76,305,100,18,8,0,'Ø§Ù„Ù‚Ø§Ø¹Ø§Øª R1â€“R8 (Ø§Ù„Ø£Ø±Ø¶ÙŠ) ÙˆE1â€“E8 (Ø§Ù„Ø·Ø§Ø¨Ù‚) â€” Ù…Ø¹ WC.',0x9c8f7a);
-building('h2b','Hall TP NÂ°2 Â· Bloc Bâ€™ â€” C1â€“C8 / D1â€“D8','tp',50,305,100,18,8,0,'Ø§Ù„Ù‚Ø§Ø¹Ø§Øª C1â€“C8 (Ø§Ù„Ø£Ø±Ø¶ÙŠ) ÙˆD1â€“D8 (Ø§Ù„Ø·Ø§Ø¨Ù‚) â€” Ù…Ø¹ WC.',0x9c8f7a);
-building('ceil','Centre d\'enseignement intensif des langues (CEIL)','service',200,255,30,16,8,0,'Ù…Ø±ÙƒØ² Ø§Ù„ØªØ¹Ù„ÙŠÙ… Ø§Ù„Ù…ÙƒØ«Ù? Ù„Ù„ØºØ§Øª (CEIL) â€” Ù‚Ø±Ø¨ Ù…Ø±ÙƒØ² Ø§Ù„Ø£Ø±Ø´ÙŠÙ?.');
-building('infirmerie','Infirmerie','service',200,285,16,12,5,0,'Ø§Ù„Ù…Ø³ØªÙˆØµÙ? (Infirmerie) â€” Ù‚Ø±Ø¨ Ù…Ø±ÙƒØ² Ø§Ù„Ø£Ø±Ø´ÙŠÙ?.',0xc0503a);
-building('archives','Centre des archives de l\'USTHB','service',158,213,20,16,6,0,'Ù…Ø±ÙƒØ² Ø§Ù„Ø£Ø±Ø´ÙŠÙ?.');
-lot('pk-s1','Parking',126,245,18,14,0,'Ù…ÙˆÙ‚Ù? Ø³ÙŠØ§Ø±Ø§Øª.');lot('pk-s2','Parking',166,237,18,14,0,'Ù…ÙˆÙ‚Ù? Ø³ÙŠØ§Ø±Ø§Øª.');lot('pk-s3','Parking',150,290,18,14,0,'Ù…ÙˆÙ‚Ù? Ø³ÙŠØ§Ø±Ø§Øª.');
+lot('parking','Parking USTHB',215,125,100,110,.45,'موقف السيارات الكبير شرق مجمع المدرجات، بجانب محطة الحافلات.');
+building('bus','Station de bus','service',151,169,12,6,4,0,'محطة الحافلات.',0x2a6fb0);
+building('wc-n','WC','service',13,-81,8,6,3,0,'دورات المياه بين مجموعتي المدرجات الشمالية.',0x9aa5ad);building('wc-s','WC','service',42,143,8,6,3,0,'دورات المياه بين مجموعتي المدرجات الجنوبية.',0x9aa5ad);
+building('h1b','Hall TP N°1 — Bloc B — R1–R8 / E1–E8','tp',-76,305,100,18,8,0,'قاعات R1–R8 في الأرضي وE1–E8 في الطابق الأول، مع دورات مياه.',0x9c8f7a);
+building('h2b','Hall TP N°2 — Bloc B — C1–C8 / D1–D8','tp',50,305,100,18,8,0,'قاعات C1–C8 في الأرضي وD1–D8 في الطابق الأول، مع دورات مياه.',0x9c8f7a);
+building('ceil','Centre d\'enseignement intensif des langues (CEIL)','service',200,255,30,16,8,0,'مركز التعليم المكثف للغات — قرب مركز الأرشيف.');
+building('infirmerie','Infirmerie','service',200,285,16,12,5,0,'عيادة الجامعة قرب مركز الأرشيف.',0xc0503a);
+building('archives','Centre des archives de l\'USTHB','service',158,213,20,16,6,0,'مركز أرشيف جامعة USTHB.');
+lot('pk-s1','Parking',126,245,18,14,0,'موقف سيارات.');lot('pk-s2','Parking',166,237,18,14,0,'موقف سيارات.');lot('pk-s3','Parking',150,290,18,14,0,'موقف سيارات.');
 // residences south of the amphis
-[['h1c','Hall TP NÂ°1 Â· Bloc C â€” TP Physique L1',-117,'TP de Physique L1 â€” Ø§Ù„Ø·Ø§Ø¨Ù‚: STU ÙˆSNV = TP INFO L1 Â· Ø§Ù„Ø£Ø±Ø¶ÙŠ: SM ÙˆST.'],['h1a','Hall TP NÂ°1 Â· Bloc A â€” TP Chim/Biol L1',-34,'TP Chimie/Biologie L1 â€” Ø§Ù„Ø£Ø±Ø¶ÙŠ: SNV Â· Ø§Ù„Ø·Ø§Ø¨Ù‚: SM ÙˆST.'],['h2c','Hall TP NÂ°2 Â· Bloc Câ€™ â€” TP L2 et L3',8,'TP de L2 ÙˆL3 â€” ÙƒÙ„ Ø§Ù„ØªØ®ØµØµØ§Øª (Biologie, Ã‰lectronique, Chimie, STU).'],['h2a','Hall TP NÂ°2 Â· Bloc Aâ€™ â€” TP L2, L3, Master',92,'TP de L2 (VOM: GP, GC ÙˆINFO) ÙˆL3 ÙˆMaster â€” ÙƒÙ„ Ø§Ù„ØªØ®ØµØµØ§Øª.']].forEach(([id,n,x,d])=>building(id,n,'tp',x,250,28,90,15,0,d,0x9c8f7a));
+[['h1c','Hall TP N°1 — Bloc C — TP Physique L1',-117,'أعمال تطبيقية الفيزياء للسنة الأولى.'],['h1a','Hall TP N°1 — Bloc A — TP Chimie/Biologie L1',-34,'أعمال تطبيقية الكيمياء والبيولوجيا للسنة الأولى.'],['h2c','Hall TP N°2 — Bloc C — TP L2 et L3',8,'أعمال تطبيقية للمستويين الثاني والثالث.'],['h2a','Hall TP N°2 — Bloc A — TP L2, L3, Master',92,'أعمال تطبيقية للمستويات L2 وL3 والماستر.']].forEach(([id,n,x,d])=>building(id,n,'tp',x,250,28,90,15,0,d,0x9c8f7a));
 
-function masterU(id,name,x,z,info=''){return add({id,name,category:'service',x,z,desc:name+' â€” '+info,group:null})}
-masterU('master1','Bloc de master 1',-321,270,'Ø¨Ù„ÙˆÙƒ Ø§Ù„Ù…Ø§Ø³ØªØ± 1.');
-building('civil','FacultÃ© de GÃ©nie Civil','faculty',425,-234,217,26,14,0,'ÙƒÙ„ÙŠØ© Ø§Ù„Ù‡Ù†Ø¯Ø³Ø© Ø§Ù„Ù…Ø¯Ù†ÙŠØ© â€” Ù?ÙŠ Ù†Ù‡Ø§ÙŠØ© Ø·Ø±ÙŠÙ‚ Ø§Ù„Ø£Ù?Ø¹Ù‰ Ø¨Ø¹Ø¯ Bloc de liaison.');
-[['fgmgp','FacultÃ© de GÃ©nie MÃ©canique et GÃ©nie des ProcÃ©dÃ©s',324,-503],['earth','FacultÃ© des Sciences de la Terre (FSTGAT)',365,-444],['elec','FacultÃ© de GÃ©nie Ã‰lectrique',404,-385]].forEach(([id,n,x,z])=>building(id,n,'faculty',x,z,228,28,14,.55,n));
-[['phys','FacultÃ© de Physique',419,-97],['chem','FacultÃ© de Chimie',381,-33],['bio','FacultÃ© des Sciences Biologiques',341,37]].forEach(([id,n,x,z])=>building(id,n,'faculty',x,z,226,28,14,-.56,n));
-add({id:'cri',name:'Centre de calcul (CRI)',category:'service',x:471,z:-331,desc:'Ù…Ø±ÙƒØ² Ø§Ù„Ø?Ø³Ø§Ø¨ â€” Ù…Ø¨Ù†Ù‰ Ø¯Ø§Ø¦Ø±ÙŠ Ø´Ø±Ù‚ ÙƒÙ„ÙŠØ© Ø§Ù„Ù‡Ù†Ø¯Ø³Ø© Ø§Ù„ÙƒÙ‡Ø±Ø¨Ø§Ø¦ÙŠØ©.',group:null});
+function masterU(id,name,x,z,info=''){return add({id,name,category:'service',x,z,desc:name+' — '+info,group:null})}
+masterU('master1','Bloc de master 1',-321,270,'مبنى قاعات الماستر.');
+building('civil','Faculté de Génie Civil','faculty',425,-234,217,26,14,0,'كلية الهندسة المدنية في نهاية الممر المغطى بعد كتلة الربط.');
+[['fgmgp','Faculté de Génie Mécanique et Génie des Procédés',324,-503],['earth','Faculté des Sciences de la Terre (FSTGAT)',365,-444],['elec','Faculté de Génie Électrique',404,-385]].forEach(([id,n,x,z])=>building(id,n,'faculty',x,z,228,28,14,.55,n));
+[['phys','Faculté de Physique',419,-97],['chem','Faculté de Chimie',381,-33],['bio','Faculté des Sciences Biologiques',341,37]].forEach(([id,n,x,z])=>building(id,n,'faculty',x,z,226,28,14,-.56,n));
+add({id:'cri',name:'Centre de calcul (CRI)',category:'service',x:471,z:-331,desc:'مركز الحسابات — مبنى شرق كلية الهندسة الكهربائية.',group:null});
 building('plateau','Plateau technique des analyses physico-chimiques','service',382,-598,40,30,8,0,'Plateau technique des analyses physico-chimiques.');
-building('docmeca','Service de gestion du fond documentaire (gÃ©nie mÃ©canique)','service',200,-440,16,14,6,0,'Ù…ØµÙ„Ø?Ø© Ø§Ù„ØªÙˆØ«ÙŠÙ‚ â€” Ø§Ù„Ù‡Ù†Ø¯Ø³Ø© Ø§Ù„Ù…ÙŠÙƒØ§Ù†ÙŠÙƒÙŠØ©.');
-add({id:'passage-fac',name:'Passage couvert des facultÃ©s (Bloc de liaison) â€” Ù…Ù…Ø± Ù…ØºØ·Ù‰',category:'service',x:307,z:-200,desc:'Ù…Ù…Ø± Ù…ØºØ·Ù‰ Ù…Ø«Ù„ Ø·Ø±ÙŠÙ‚ Ø§Ù„Ø£Ù?Ø¹Ù‰ Ø£Ù…Ø§Ù… Ø§Ù„ÙƒÙ„ÙŠØ§Øª: Ù…Ù† ÙƒÙ„ÙŠØ© Ø§Ù„Ù‡Ù†Ø¯Ø³Ø© Ø§Ù„Ù…ÙŠÙƒØ§Ù†ÙŠÙƒÙŠØ© ÙˆÙ‡Ù†Ø¯Ø³Ø© Ø§Ù„Ø·Ø±Ø§Ø¦Ù‚ Ø¥Ù„Ù‰ ÙƒÙ„ÙŠØ© Ø§Ù„Ø¹Ù„ÙˆÙ… Ø§Ù„Ø¨ÙŠÙˆÙ„ÙˆØ¬ÙŠØ©.',group:null});
-building('maths','FacultÃ© de MathÃ©matiques','faculty',617,-418,60,36,14,0,'ÙƒÙ„ÙŠØ© Ø§Ù„Ø±ÙŠØ§Ø¶ÙŠØ§Øª (Ù…Ø¹ Ø¥Ø¯Ø§Ø±Ø© Ø§Ù„ÙƒÙ„ÙŠØ©) â€” Ù‚Ø±Ø¨ Bd Kada Rezig.');
-building('blocB','Bloc pÃ©dagogique B','faculty',574,-441,30,20,10,0,'Bloc pÃ©dagogique B.');
-building('info','FacultÃ© d\'Informatique','faculty',635,-240,40,100,14,0,'ÙƒÙ„ÙŠØ© Ø§Ù„Ø¥Ø¹Ù„Ø§Ù… Ø§Ù„Ø¢Ù„ÙŠ â€” Ø¬Ù†ÙˆØ¨ ÙƒÙ„ÙŠØ© Ø§Ù„Ø±ÙŠØ§Ø¶ÙŠØ§Øª.');
-building('conf','Salle de confÃ©rence','service',617,-159,22,16,8,0,'Ù‚Ø§Ø¹Ø© Ø§Ù„Ù…Ø?Ø§Ø¶Ø±Ø§Øª Ø¨Ø¬Ø§Ù†Ø¨ ÙƒÙ„ÙŠØ© Ø§Ù„Ø¥Ø¹Ù„Ø§Ù… Ø§Ù„Ø¢Ù„ÙŠ.');
+building('docmeca','Service de gestion du fond documentaire (génie mécanique)','service',200,-440,16,14,6,0,'مصلحة التوثيق — الهندسة الميكانيكية.');
+add({id:'passage-fac',name:'Passage couvert des facultés — الممر المغطى',category:'service',x:307,z:-200,desc:'ممر مغطي يربط الكليات من الهندسة الميكانيكية إلى علوم الطبيعة والحياة.',group:null});
+building('maths','Faculté de Mathématiques','faculty',617,-418,60,36,14,0,'كلية الرياضيات والإدارة — قرب شارع كادا رزيق.');
+building('blocB','Bloc pédagogique B','faculty',574,-441,30,20,10,0,'Bloc pédagogique B.');
+building('info','Faculté d\'Informatique','faculty',635,-240,40,100,14,0,'كلية الإعلام الآلي — جنوب كلية الرياضيات.');
+building('conf','Salle de conférence','service',617,-159,22,16,8,0,'قاعة المحاضرات بجانب كلية الإعلام الآلي.');
 building('buv-e','Buvette','service',587,-106,8,6,3,0,'Buvette.');
-building('halltech','Hall Technologique','tp',700,20,45,90,12,0,'Hall technologie â€” Ù‚Ø±Ø¨ Bd Kada Rezig.');
-building('cryo','Annexes + CryogÃ©nie (les ateliers)','service',613,92,24,30,8,0,'Annexes + CryogÃ©nie (les ateliers).');
-building('magbio','Magasin de biologie','service',620,134,16,14,5,0,'Magasin de biologie.');
-building('chalets','Chalets GÃ©nie Civil + salles de dessin','service',580,161,30,24,5,0,'Chalets gÃ©nie civil + salles de dessin.');
+building('halltech','Hall Technologique','tp',700,20,45,90,12,0,'القاعة التكنولوجية — قرب شارع كادا رزيق.');
+building('cryo','Annexes + Cryogénie','service',613,92,24,30,8,0,'ورشات ومرافق التبريد والتقنيات الباردة.');
+building('magbio','Magasin de biologie','service',620,134,16,14,5,0,'مخزن البيولوجيا.');
+building('chalets','Chalets Génie Civil','service',580,161,30,24,5,0,'مرافق الهندسة المدنية وقاعات الرسم.');
 gate('entree-bd2','مدخل الكليات الشرقي — شارع كادا رزيق',752,-192,-1.1,'مدخل الكليات الشرقية من جهة شارع كادا رزيق.');
 gate('entree-bd','مدخل شارع كادا رزيق — الجهة الشرقية',850,216,Math.PI/2,'مدخل الحرم الشرقي من شارع كادا رزيق باتجاه القاعة التكنولوجية والكليات.');
 lot('pk-e1','Parking',730,-190,12,120,.3,'موقف سيارات على شارع كادا رزيق.');lot('pk-e2','Parking',730,60,12,60,.3,'موقف سيارات على شارع كادا رزيق.');
@@ -270,7 +270,7 @@ mapData.water.forEach(w=>{
 });
 const gateNames={
  entree:{name:'مدخل باب الزوار الرئيسي',desc:'المدخل الرئيسي لجامعة USTHB من جهة باب الزوار.'},
- 'entree-nw':{name:'مدخل الجهة الغربية — قرب الرئاسة',desc:'مدخل جهة الرئاسة والغرب داخل الحرم الجامعي.'},
+ 'entree-nw':{name:'المدخل الرئيسي — الجرف',desc:'المدخل الرئيسي لجهة الرئاسة في منطقة الجرف.'},
  'entree-n':{name:'مدخل الجامعة الشمالي — طريق باب الزوار',desc:'مدخل الحرم الشمالي من جهة طريق باب الزوار.'},
  'entree-ne':{name:'مدخل الكليات الشمالي — شارع كادا رزيق',desc:'مدخل الكليات الشمالية من جهة شارع كادا رزيق.'},
  'entree-bd':{name:'مدخل شارع كادا رزيق — الجهة الشرقية',desc:'مدخل الجامعة من جهة شارع كادا رزيق، باتجاه القاعة التكنولوجية والكليات.'},
@@ -278,13 +278,13 @@ const gateNames={
  'entree-se':{name:'مدخل الجنوب الشرقي — محطة القطار وCEIL',desc:'مدخل الجنوب الشرقي باتجاه محطة القطار ومركز CEIL والأرشيف.'}
 };
 [
- {id:'entree-nw',n:'مدخل الجهة الغربية — قرب الرئاسة',p:[-230.0,-376.0]},
+ {id:'entree-nw',n:'المدخل الرئيسي — الجرف',p:[-230.0,-376.0]},
  {id:'entree-n',n:'مدخل الجامعة الشمالي — طريق باب الزوار',p:[216.3,-749.8]},
  {id:'entree-ne',n:'مدخل الكليات الشمالي — شارع كادا رزيق',p:[581.5,-477.4]},
  {id:'entree-se',n:'مدخل الجنوب الشرقي — محطة القطار وCEIL',p:[467.6,251.4]}
 ].forEach(extra=>{if(!mapData.gates.some(g=>g.id===extra.id))mapData.gates.push(extra)});
 mapData.gates.forEach((g,gi)=>{
- g.x=g.p[0];g.z=g.p[1];const info=gateNames[g.id]||{name:'Ù…Ø¯Ø®Ù„ â€” '+g.n,desc:'Ù…Ø¯Ø®Ù„ Ù…Ø³Ø¬Ù„ Ø¹Ù„Ù‰ Ø®Ø±ÙŠØ·Ø© OpenStreetMap.'};g.name=info.name;g.desc=info.desc+' ('+g.n+')';
+ g.x=g.p[0];g.z=g.p[1];const info=gateNames[g.id]||{name:'مدخل الحرم الجامعي',desc:'مدخل مسجل في خريطة الحرم الجامعي.'};g.name=info.name;g.desc=info.desc+' ('+g.n+')';
  const marker=new THREE.Group(),pinMat=new THREE.MeshBasicMaterial({color:0x28664d}),ring=new THREE.Mesh(new THREE.RingGeometry(4.5,6.5,28),new THREE.MeshBasicMaterial({color:0xe6b85c,side:THREE.DoubleSide}));
  ring.rotation.x=-Math.PI/2;ring.position.y=.2;marker.add(ring);
  const stem=new THREE.Mesh(new THREE.CylinderGeometry(.8,1,8.5,10),pinMat);stem.position.y=4.2;marker.add(stem);
@@ -612,7 +612,7 @@ mapData.buildings.forEach(f=>{
   const storey=f.storey||((height-classroomGap)/2),band=f.b+.06+storey+classroomGap;
   const floorTag=(text,x,y)=>{const sprite=label(text,x,f.z,y,1.25);sprite.userData.alwaysVisible=true;sprite.userData.floorTag=true;sprite.visible=true;return sprite};
   const notch=Math.max(26,Math.min(52,(f.p.reduce((m,p)=>Math.max(m,Math.abs(p[0]-f.x)),0)||40)*.55));
-  f.floorLabels=[floorTag(codes[0]+' Â· RDC',f.x-notch,f.b+.06+storey*.5),floorTag(codes[1]+' Â· 1er Ã©tage',f.x+notch,band+storey*.5)]
+  f.floorLabels=[floorTag(codes[0]+' · '+tr('floorGround'),f.x-notch,f.b+.06+storey*.5),floorTag(codes[1]+' · '+tr('floorFirst'),f.x+notch,band+storey*.5)]
  }
  if(f.n)label(f.n,f.x,f.z,isClassroom?height+3.4:height+1,.75);
 });
@@ -707,32 +707,32 @@ if(masterCreamBands.length){
  }
  if(islands.length){scene.add(plazaGroup);lodMicro.push(plazaGroup)}
 }
-const normName=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[â€™â€˜â€²]/g,"'").toLowerCase().replace(/[^a-z0-9']+/g,'').replace(/'{2,}/g,"'");
+const normName=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[’‘′]/g,"'").toLowerCase().replace(/[^a-z0-9']+/g,'').replace(/'{2,}/g,"'");
 const words=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().match(/[a-z0-9]+/g)||[];
 const placeAliases={
  'rect':'Rectorat','annex':'Annexe Rectorat','auditorium':'Auditorium',
- 'library':"BibliothÃ¨que de l'USTHB",'civil':'Faculty of Civil Engineering',
+ 'library':"Bibliothèque de l'USTHB",'civil':'Faculty of Civil Engineering',
  'fgmgp':'Faculty of Process and Mechanical Engineering',
  'earth':'Faculty of Earth Sciences, Geography and Territorial Planning',
  'elec':'Faculty of Electrical Engineering','phys':'Faculty of Physics',
  'chem':'Faculty of Chemistry','bio':'Faculty of Biological Sciences',
  'maths':'Faculty of Mathematics','info':'Faculty of Computer Science',
  'ceil':"CEIL - Centre d'Enseignement Intensif des Langues",
- 'infirmerie':"UnitÃ© de MÃ©decine PrÃ©ventive (UMP) - infirmerie de l'USTHB",
+ 'infirmerie':"Unité de Médecine Préventive (UMP) - infirmerie de l'USTHB",
  'archives':"Centre des archives de l'USTHB",
  'plateau':'Plateau technique des analyses physico-chimiques',
- 'docmeca':'Service de gestion du fond documentaire (gÃ©nie mÃ©canique)',
+ 'docmeca':'Service de gestion du fond documentaire (génie mécanique)',
  'village':'Village Universitaire','cri':'Centre de cacul CRI',
  'maison-sc':'Maison de la science','omni':'Salle omnisport',
- 'musalla':"Salle de priÃ¨re de l'USTHB",'serpent':'Passage couvert (le serpent)',
+ 'musalla':"Salle de prière de l'USTHB",'serpent':'Passage couvert (le serpent)',
  'halltech':'Hall technologie','passage-fac':'Bloc de liaison',
- 'blocB':'Bloc pÃ©dagogique B','blocE':'Bloc pÃ©dagogique E',
- 'conf':'Salle de ConfÃ©rence','chalets':'Chalets gÃ©nis civil + salles de dessin',
- 'magbio':'Magasin de biologie','bib-fstgat':'BibliothÃ¨que FSTGAT',
- 'site-prel':'Site de prÃ©lÃ¨vement','passage-al':'Passage des amphithÃ©Ã¢tres de A Ã  L',
- 'passage-mz':'Passage des amphithÃ©Ã¢tres de M Ã  Z',
- 'admin-maths':'Administration de la facultÃ© de mathÃ©matique',
- 'bib-maths':'BibliothÃ¨que de la facultÃ© de mathÃ©matique',
+ 'blocB':'Bloc pédagogique B','blocE':'Bloc pédagogique E',
+ 'conf':'Salle de Conférence','chalets':'Chalets génie civil + salles de dessin',
+ 'magbio':'Magasin de biologie','bib-fstgat':'Bibliothèque FSTGAT',
+ 'site-prel':'Site de prélèvement', 'passage-al':'Passage des amphithéâtres de A à L',
+ 'passage-mz':'Passage des amphithéâtres de M à Z',
+ 'admin-maths':'Administration de la faculté de mathématiques',
+ 'bib-maths':'Bibliothèque de la faculté de mathématiques',
  'espace-net':'Espace Internet','animalerie':"Animalerie de l'USTHB",
  'bAa':'Bloc de classes A (salles 100-200)','bAb':'Bloc de classes A (salles 100-200)',
  'bBa':'Bloc de classes B (salles 300-400)','bBb':'Bloc de classes B (salles 300-400)',
@@ -740,13 +740,13 @@ const placeAliases={
  'h1c':'Bloc C : TP de Physique L1',"h2c":"Bloc C'"
 };
 [
- ['blocE','Bloc pÃ©dagogique E','faculty',424,-584],
- ['bib-fstgat','BibliothÃ¨que FSTGAT','service',225,-641],
- ['site-prel','Site de prÃ©lÃ¨vement','service',603,-231],
- ['passage-al','Passage des amphithÃ©Ã¢tres de A Ã  L','service',42,0],
- ['passage-mz','Passage des amphithÃ©Ã¢tres de M Ã  Z','service',141,123],
- ['admin-maths','Administration de la facultÃ© de mathÃ©matique','service',382,-570],
- ['bib-maths','BibliothÃ¨que de la facultÃ© de mathÃ©matique','service',342,-597],
+ ['blocE','Bloc pédagogique E','faculty',424,-584],
+ ['bib-fstgat','Bibliothèque FSTGAT','service',225,-641],
+ ['site-prel','Site de prélèvement','service',603,-231],
+ ['passage-al','Passage des amphithéâtres de A à L','service',42,0],
+ ['passage-mz','Passage des amphithéâtres de M à Z','service',141,123],
+ ['admin-maths','Administration de la faculté de mathématiques','service',382,-570],
+ ['bib-maths','Bibliothèque de la faculté de mathématiques','service',342,-597],
  ['espace-net','Espace Internet','service',580,-392],
  ['animalerie',"Animalerie de l'USTHB",'service',632,-191]
 ].forEach(([id,name,category,x,z])=>{if(!buildings.some(b=>b.id===id))add({id,name,category,x,z})});
@@ -770,9 +770,9 @@ const multiFeatureConfigs={
  cryo:f=>f.id==='226879790'
 };
 [
- ['wc-n','Toilettes â€” Amphis Aâ€“L','service',75,-1],
+ ['wc-n','Toilettes — Amphis A–L','service',75,-1],
  ['pk-nw','Parking Rectorat','service',-190,-335],
- ['pk-ne','Parking FacultÃ©s (Maths / Info)','service',625,-425],
+ ['pk-ne','Parking Facultés (Maths / Info)','service',625,-425],
  ['pk-se','Parking Archives & CEIL','service',335,160]
 ].forEach(([id,name,category,x,z])=>{if(!buildings.some(b=>b.id===id))add({id,name,category,x,z})});
 buildings.forEach(b=>{b.group=null});
@@ -806,7 +806,7 @@ buildings.forEach(b=>{
    return;
   }
  }
- const target=placeAliases[b.id]||(b.id.startsWith('amphi-')?'AmphithÃ©Ã¢tre '+b.id.slice(6):b.name);
+ const target=placeAliases[b.id]||(b.id.startsWith('amphi-')?'Amphithéâtre '+b.id.slice(6):b.name);
  const tn=normName(target),tw=words(target);
  let best=null,bestScore=-Infinity;
  mapData.buildings.forEach(f=>{
@@ -863,10 +863,10 @@ function addOsmParking(id,x,z,w,d,rot,desc){
  Object.assign(item,{x,z,desc:desc||item.desc,mapFeatures:[p.userData.osmFeature],group:{traverse:fn=>fn(p)},label:label(item.name,x,z,4,1.15)});
  p.userData.mapItem=item;actualMeshes.push(p);
 }
-addOsmParking('parking',338,30,94,72,-.56,'Ù…ÙˆÙ‚Ù? Ø?Ø§Ù?Ù„Ø§Øª Ø§Ù„Ø·Ù„Ø¨Ø© (COUS) Ù‚Ø±Ø¨ Ù…Ø?Ø·Ø© Ø§Ù„Ø?Ø§Ù?Ù„Ø§Øª ÙˆØ§Ù„Ù…Ø¯Ø±Ø¬Ø§Øª.');
-addOsmParking('pk-nw',-190,-335,44,24,-.6,'Ù…ÙˆÙ‚Ù? Ø³ÙŠØ§Ø±Ø§Øª Ø±Ø¦Ø§Ø³Ø© Ø§Ù„Ø¬Ø§Ù…Ø¹Ø© Ø¹Ù†Ø¯ Ø§Ù„Ù…Ø¯Ø®Ù„ Ø§Ù„Ø´Ù…Ø§Ù„ÙŠ Ø§Ù„ØºØ±Ø¨ÙŠ.');
-addOsmParking('pk-ne',625,-425,52,26,.65,'Ù…ÙˆÙ‚Ù? Ø³ÙŠØ§Ø±Ø§Øª Ø§Ù„ÙƒÙ„ÙŠØ§Øª Ø§Ù„Ø´Ù…Ø§Ù„ÙŠ (Ø§Ù„Ø±ÙŠØ§Ø¶ÙŠØ§Øª ÙˆØ§Ù„Ø¥Ø¹Ù„Ø§Ù… Ø§Ù„Ø¢Ù„ÙŠ).');
-addOsmParking('pk-se',335,160,42,24,-.55,'Ù…ÙˆÙ‚Ù? Ø³ÙŠØ§Ø±Ø§Øª Ø§Ù„Ø£Ø±Ø´ÙŠÙ? ÙˆCEIL ÙˆØ§Ù„Ø¹ÙŠØ§Ø¯Ø©.');
+addOsmParking('parking',338,30,94,72,-.56,'موقف حافلات الطلبة قرب محطة الحافلات والمدرجات.');
+addOsmParking('pk-nw',-190,-335,44,24,-.6,'موقف سيارات رئاسة الجامعة عند المدخل الشمالي الغربي.');
+addOsmParking('pk-ne',625,-425,52,26,.65,'موقف سيارات الكليات الشمالية — الرياضيات والإعلام الآلي.');
+addOsmParking('pk-se',335,160,42,24,-.55,'موقف سيارات الأرشيف وCEIL والعيادة.');
 {
  const sx=-315,sz=235,sw=82,sd=116,g=new THREE.Group();
  const rr=(s,w,d,r)=>{const a=w/2,b=d/2;s.moveTo(-a+r,-b);s.lineTo(a-r,-b);s.quadraticCurveTo(a,-b,a,-b+r);s.lineTo(a,b-r);s.quadraticCurveTo(a,b,a-r,b);s.lineTo(-a+r,b);s.quadraticCurveTo(-a,b,-a,b-r);s.lineTo(-a,-b+r);s.quadraticCurveTo(-a,-b,-a+r,-b)};
@@ -880,7 +880,7 @@ addOsmParking('pk-se',335,160,42,24,-.55,'Ù…ÙˆÙ‚Ù? Ø³ÙŠØ§Ø±Ø§
  addedGroundBoxes.push({x:sx,z:sz,r:65});
  const footItem=buildings.find(b=>b.id==='terrain-foot');
  if(footItem){
-  Object.assign(footItem,{x:sx,z:sz,desc:'Ù…Ù„Ø¹Ø¨ ÙƒØ±Ø© Ø§Ù„Ù‚Ø¯Ù… (Ù…Ù„Ø¹Ø¨ ØµÙ„Ø§Ø? Ø¬Ø¨Ø§Ø¦ÙŠÙ„ÙŠ) Ø¨Ù…Ø¶Ù…Ø§Ø± Ø£Ù„Ø¹Ø§Ø¨ Ø§Ù„Ù‚ÙˆÙ‰.',mapFeatures:[{mesh:pitch,meshes:[pitch],p:[[sx-40,sz-55],[sx+40,sz-55],[sx+40,sz+55],[sx-40,sz+55]]}],group:{traverse:fn=>fn(pitch)},label:label(footItem.name,sx,sz,4,1.25)});
+  Object.assign(footItem,{x:sx,z:sz,desc:'ملعب كرة القدم بملعب صلاح جبائيلي ومضمار ألعاب القوى.',mapFeatures:[{mesh:pitch,meshes:[pitch],p:[[sx-40,sz-55],[sx+40,sz-55],[sx+40,sz+55],[sx-40,sz+55]]}],group:{traverse:fn=>fn(pitch)},label:label(footItem.name,sx,sz,4,1.25)});
   pitch.userData.mapItem=footItem;base.userData.mapItem=footItem;actualMeshes.push(pitch,base);
  }
 }
@@ -895,8 +895,8 @@ const duplicatePlaceNames=new Map();
 duplicateBuckets.forEach((places,key)=>{
  if(places.length<2)return;
  const bases={
-  buvette:{ar:'Ù…Ù‚Ù‡Ù‰',fr:'Buvette',en:'Cafeteria'},
-  parking:{ar:'Ù…ÙˆÙ‚Ù? Ø³ÙŠØ§Ø±Ø§Øª',fr:'Parking',en:'Parking'}
+  buvette:{ar:'مقهى',fr:'Buvette',en:'Cafeteria'},
+  parking:{ar:'موقف سيارات',fr:'Parking',en:'Parking'}
  };
  const base=bases[key];
  if(!base)return;
@@ -962,19 +962,19 @@ function applyCategoryBuildingColors(mode){
   coloredBuildings++;
  });
  const names={
-  all:'ØªÙ… ØªÙ„ÙˆÙŠÙ† ÙƒÙ„ Ø§Ù„Ù…Ø¨Ø§Ù†ÙŠ Ø¨Ø§Ù„Ø£ØµÙ?Ø± Ø§Ù„Ø°Ù‡Ø¨ÙŠ Ø§Ù„Ù…Ø§Ø¦Ù„ Ù„Ù„Ø¨Ø±ØªÙ‚Ø§Ù„ÙŠ',
-  faculty:'ØªÙ… ØªÙ„ÙˆÙŠÙ† '+coloredBuildings+' Ø¬Ø²Ø¡Ø§Ù‹ Ù…Ù† Ù…Ø¨Ø§Ù†ÙŠ Ø§Ù„ÙƒÙ„ÙŠØ§Øª',
-  rooms100:'ØªÙ… ØªÙ„ÙˆÙŠÙ† '+coloredBuildings+' Ø¬Ø²Ø¡Ø§Ù‹ Ù…Ù† Ù…Ø¨Ø§Ù†ÙŠ Ù‚Ø§Ø¹Ø§Øª 100 / 200',
-  rooms300:'ØªÙ… ØªÙ„ÙˆÙŠÙ† '+coloredBuildings+' Ø¬Ø²Ø¡Ø§Ù‹ Ù…Ù† Ù…Ø¨Ø§Ù†ÙŠ Ù‚Ø§Ø¹Ø§Øª 300 / 400',
-  tp:'ØªÙ… ØªÙ„ÙˆÙŠÙ† '+coloredBuildings+' Ø¬Ø²Ø¡Ø§Ù‹ Ù…Ù† Ù…Ø¨Ø§Ù†ÙŠ TP',
-  rectorat:'ØªÙ… ØªÙ„ÙˆÙŠÙ† '+coloredBuildings+' Ø¬Ø²Ø¡Ø§Ù‹ Ù…Ù† Ù…Ø¨Ù†Ù‰ Ø§Ù„Ø±ÙŠÙƒØªÙˆØ±Ø§Ù‡',
-  auditorium:'ØªÙ… ØªÙ„ÙˆÙŠÙ† '+coloredBuildings+' Ø¬Ø²Ø¡Ø§Ù‹ Ù…Ù† Ù…Ø¨Ù†Ù‰ Ø§Ù„Ù…Ø³Ù…Ø¹'
+  all:'تم تلوين مباني الحرم باللون البرتقالي',
+  faculty:'تم تلوين '+coloredBuildings+' مبنى من مباني الكليات',
+  rooms100:'تم تلوين مباني القاعات 100 و200',
+  rooms300:'تم تلوين مباني القاعات 300 و400',
+  tp:'تم تلوين مباني الأعمال التطبيقية',
+  rectorat:'تم تلوين مبنى الرئاسة',
+  auditorium:'تم تلوين مبنى المسمع'
  };
- toast(names[mode]||'ØªÙ…Øª Ø¥Ø¹Ø§Ø¯Ø© Ø§Ù„Ø£Ù„ÙˆØ§Ù† Ø§Ù„Ø£ØµÙ„ÙŠØ©');
+ toast(names[mode]||'تمت إعادة الألوان الأصلية');
 }
 function focusCategoryBuildings(mode){
  const features=mapData.buildings.filter(feature=>feature.mesh&&categoryOfFeature(feature)===mode);
- if(!features.length){toast('Ù„Ù… Ø£Ø¬Ø¯ Ù…Ø¨Ø§Ù†ÙŠ Ù…Ø·Ø§Ø¨Ù‚Ø© Ù?ÙŠ Ø¨ÙŠØ§Ù†Ø§Øª OpenStreetMap');return}
+ if(!features.length){toast('لم أجد مباني مطابقة في بيانات الخريطة');return}
  const bounds=new THREE.Box3();
  features.forEach(feature=>feature.p.forEach(point=>bounds.expandByPoint(new THREE.Vector3(point[0],0,point[1]))));
  const center=bounds.getCenter(new THREE.Vector3()),size=bounds.getSize(new THREE.Vector3());
@@ -1165,14 +1165,14 @@ function drawRoute(path){const g=new THREE.Group();const e=path[path.length-1];
  ar.scale.setScalar(2.4);scene.add(ar);routeMarker=ar;
  const cum=[0];for(let i=1;i<path.length;i++)cum.push(cum[i-1]+Math.hypot(path[i][0]-path[i-1][0],path[i][1]-path[i-1][1]));
  const turns=[];for(let i=1;i<path.length-1;i++){const d1=[path[i][0]-path[i-1][0],path[i][1]-path[i-1][1]],d2=[path[i+1][0]-path[i][0],path[i+1][1]-path[i][1]];const l1=Math.hypot(...d1),l2=Math.hypot(...d2);if(l1<1||l2<1)continue;
-  const cr=(d1[0]*d2[1]-d1[1]*d2[0])/(l1*l2),dt=(d1[0]*d2[0]+d1[1]*d2[1])/(l1*l2);if(dt<.85)turns.push({at:cum[i],dir:cr>0?'ÙŠÙ…ÙŠÙ†Ø§Ù‹':'ÙŠØ³Ø§Ø±Ø§Ù‹'})}
+  const cr=(d1[0]*d2[1]-d1[1]*d2[0])/(l1*l2),dt=(d1[0]*d2[0]+d1[1]*d2[1])/(l1*l2);if(dt<.85)turns.push({at:cum[i],dir:cr>0?'يميناً':'يساراً'})}
  routeAnim={path,cum,turns,d:0,last:performance.now(),paused:false,heading:0,done:false};followCam=true;g.userData.len=cum[cum.length-1];return g}
 function stepRoute(){if(!routeAnim||!routeMarker)return;const now=performance.now(),A=routeAnim,{path,cum}=A,T=cum[cum.length-1];const dt=Math.min(.1,(now-A.last)/1000);A.last=now;
- if(!A.paused&&!A.done){A.d+=dt*45;if(A.d>=T){A.d=T;A.done=true;document.getElementById('routeText').textContent='âœ… ÙˆØµÙ„Øª Ø¥Ù„Ù‰ '+destination.name;toast('ÙˆØµÙ„Øª Ø¥Ù„Ù‰ ÙˆØ¬Ù‡ØªÙƒ')}}
+ if(!A.paused&&!A.done){A.d+=dt*45;if(A.d>=T){A.d=T;A.done=true;document.getElementById('routeText').textContent='وصلت إلى '+destination.name;toast('وصلت إلى وجهتك')}}
  let i=1;while(i<cum.length-1&&cum[i]<A.d)i++;const k=(A.d-cum[i-1])/((cum[i]-cum[i-1])||1);const x=path[i-1][0]+(path[i][0]-path[i-1][0])*k,z=path[i-1][1]+(path[i][1]-path[i-1][1])*k;
  const h=Math.atan2(path[i][0]-path[i-1][0],path[i][1]-path[i-1][1]);let dh=h-A.heading;dh=Math.atan2(Math.sin(dh),Math.cos(dh));A.heading+=dh*Math.min(1,dt*6);
  routeMarker.position.set(x,0,z);routeMarker.rotation.y=A.heading+Math.PI;
- if(!A.done){const nt=A.turns.find(t=>t.at>A.d);const left=Math.round((T-A.d));document.getElementById('routeText').textContent=(nt?('Ø¨Ø¹Ø¯ '+Math.max(0,Math.round((nt.at-A.d)))+' Ù… Ø§Ù†Ø¹Ø·Ù? '+nt.dir):'ØªØ§Ø¨Ø¹ Ù…Ø¨Ø§Ø´Ø±Ø© Ø?ØªÙ‰ '+destination.name)+' â€” Ø¨Ø§Ù‚ÙŠ '+left+' Ù…'+(A.paused?' (Ù…ØªÙˆÙ‚Ù?)':'')}
+ if(!A.done){const nt=A.turns.find(t=>t.at>A.d);const left=Math.round((T-A.d));document.getElementById('routeText').textContent=(nt?('بعد '+Math.max(0,Math.round((nt.at-A.d)))+' م انعطف '+nt.dir):'تابع مباشرة حتى '+destination.name)+' — باقي '+left+' م'+(A.paused?' (متوقف)':'')}
  if(followCam&&now-userTouch>2500){fly=null;const tgt=new THREE.Vector3(x,0,z);controls.target.lerp(tgt,Math.min(1,dt*4));const back=new THREE.Vector3(-Math.sin(A.heading)*110,90,-Math.cos(A.heading)*110);camera.position.lerp(tgt.clone().add(back),Math.min(1,dt*2.5))}}
 renderer.domElement.addEventListener('pointerdown',()=>{userTouch=performance.now()});
 function createPathLine(a,b){let pts=[new THREE.Vector3(a.x,1.2,a.z),new THREE.Vector3((a.x+b.x)/2,1.2,(a.z+b.z)/2),new THREE.Vector3(b.x,1.2,b.z)];const geo=new THREE.BufferGeometry().setFromPoints(pts);const line=new THREE.Line(geo,new THREE.LineDashedMaterial({color:0x087eaa,dashSize:1.8,gapSize:.8,linewidth:3}));line.computeLineDistances();scene.add(line);return line}
@@ -1243,7 +1243,7 @@ function focusRoomBuilding(item){
   bB:new Set(['sallesimpaires300400','sallespaires300400','blocdeclassesbsalles300400'])
  }[blockPrefix];
  const features=featureNames?mapData.buildings.filter(f=>f.mesh&&featureNames.has(normName(f.n))):[];
- if(!features.length){toast('ØªØ¹Ø°Ø± ØªØ?Ø¯ÙŠØ¯ Ù…Ø¨Ù†Ù‰ Ù‡Ø°Ù‡ Ø§Ù„Ù‚Ø§Ø¹Ø© Ø¹Ù„Ù‰ Ø§Ù„Ø®Ø±ÙŠØ·Ø©');flyTo(item.x,item.z,190);return}
+ if(!features.length){toast('تعذر تحديد مبنى هذه القاعة على الخريطة');flyTo(item.x,item.z,190);return}
  features.forEach(feature=>highlightFeatureMeshes(feature,highlightedRoomMeshes,BUILDING_HIGHLIGHT_COLOR,floorLevel));
  focusClassroomFeatures(features)
 }
@@ -1255,7 +1255,7 @@ function openInteriorView(floorId,roomCode='',confirmed=false){
 }
 function addInteriorEntryButton(floorId,roomCode='',confirmed=false){
  const button=document.createElement('a');button.className='pill active';
- button.textContent=roomCode?(currentLanguage==='ar'?'Ø¯Ø®ÙˆÙ„ Ø¥Ù„Ù‰ Ù…Ù…Ø± Ø§Ù„Ù‚Ø§Ø¹Ø© ':currentLanguage==='fr'?'AccÃ©der au couloir de la salle ':'Open room corridor ')+roomCode:(currentLanguage==='ar'?'Ø¯Ø®ÙˆÙ„ Ø¥Ù„Ù‰ Ø§Ù„Ù…Ù…Ø±':currentLanguage==='fr'?'AccÃ©der au couloir':'Open corridor');
+ button.textContent=roomCode?(currentLanguage==='ar'?'دخول إلى ممر القاعة ':currentLanguage==='fr'?'Accéder au couloir de la salle ':'Open room corridor ')+roomCode:(currentLanguage==='ar'?'دخول إلى الممر':currentLanguage==='fr'?'Accéder au couloir':'Open corridor');
  const params=new URLSearchParams({floor:floorId,lang:currentLanguage});
  if(roomCode){params.set('room',roomCode);params.set('confirmed',confirmed?'1':'0')}
  button.href='usthb-interior-corridor.html?'+params.toString();
@@ -1269,30 +1269,30 @@ var select=function(item){
  if(floorId)addInteriorEntryButton(floorId,item.interiorRoomCode||'',!!item.interiorConfirmed);requestRender(4)
 }
 function roomTargetFromQuery(value){
- const query=String(value||'').trim().replace(/[Ù -Ù©]/g,d=>String(d.charCodeAt(0)-1632)).replace(/[Û°-Û¹]/g,d=>String(d.charCodeAt(0)-1776));
- const tpMatch=query.match(/^(?:(?:salle|room|classroom|Ù‚Ø§Ø¹Ø©)(?:\s*(?:n(?:Â°|o)?|number|Ø±Ù‚Ù…))?\s*)?(?:tp\s*)?([RECD])\s*([1-8])$/i);
+ const query=String(value||'').trim().replace(/[٠-٩]/g,d=>String(d.charCodeAt(0)-1632)).replace(/[۰-۹]/g,d=>String(d.charCodeAt(0)-1776));
+ const tpMatch=query.match(/^(?:(?:salle|room|classroom|قاعة)(?:\s*(?:n(?:°|o)?|number|رقم))?\s*)?(?:tp\s*)?([RECD])\s*([1-8])$/i);
  if(tpMatch){
   const letter=tpMatch[1].toUpperCase(),roomNumber=Number(tpMatch[2]),secondHall=letter==='C'||letter==='D',upperFloor=letter==='E'||letter==='D';
   const id=secondHall?'h2b':'h1b',block=buildings.find(b=>b.id===id);
   if(!block||!block.group)return null;
-  const zone={id,block:secondHall?'Hall TP NÂ°2 Â· Bloc Bâ€™':'Hall TP NÂ°1 Â· Bloc B',section:`Salles ${letter}1â€“${letter}8`,floor:upperFloor?'Ø§Ù„Ø·Ø§Ø¨Ù‚ Ø§Ù„Ø£ÙˆÙ„ (Ã©tage)':'Ø§Ù„Ø·Ø§Ø¨Ù‚ Ø§Ù„Ø£Ø±Ø¶ÙŠ (RDC)',levelY:upperFloor?4.1:.25};
-  return{code:letter+roomNumber,zone,x:block.x,z:block.z,y:zone.levelY,guide:`ÙˆÙ?Ù‚ Ù…Ø®Ø·Ø· USTHBØŒ Ø§Ù„Ù‚Ø§Ø¹Ø© ${letter}${roomNumber} Ø¶Ù…Ù† ${zone.section} Ù?ÙŠ ${zone.block}. Ø§Ù„Ù…Ø®Ø·Ø· ÙŠØ?Ø¯Ø¯ Ø§Ù„Ù…Ø¨Ù†Ù‰ ÙˆØ§Ù„Ø·Ø§Ø¨Ù‚ ÙˆÙ„Ø§ ÙŠØ?Ø¯Ø¯ Ø¥Ø?Ø¯Ø§Ø«ÙŠØ§Øª Ø§Ù„ØºØ±Ù?Ø© Ø¯Ø§Ø®Ù„ Ø§Ù„Ø·Ø§Ø¨Ù‚.`,order:roomNumber,total:8};
+  const zone={id,block:secondHall?'Hall TP 2 — Bloc B':'Hall TP 1 — Bloc B',section:`Salles ${letter}1–${letter}8`,floor:upperFloor?'floorFirst':'floorGround',levelY:upperFloor?4.1:.25};
+  return{code:letter+roomNumber,zone,x:block.x,z:block.z,y:zone.levelY,guide:`القاعة ${letter}${roomNumber} ضمن كتلة الأعمال التطبيقية ${zone.block}.`,order:roomNumber,total:8};
  }
- const match=query.match(/^(?:(?:salle|room|classroom|Ù‚Ø§Ø¹Ø©)(?:\s*(?:n(?:Â°|o)?|number|Ø±Ù‚Ù…))?\s*)?([1-4]\d{2})$/i);
+ const match=query.match(/^(?:(?:salle|room|classroom|قاعة)(?:\s*(?:n(?:°|o)?|number|رقم))?\s*)?([1-4]\d{2})$/i);
  if(!match)return null;
  const code=match[1],prefix=code[0];
  if(code.slice(1)==='00')return null;
  const number=Number(code);
  if(prefix==='1'&&!((number>=102&&number<=128&&number%2===0)||(number>=132&&number<=170&&number%2===0)))return null;
  const zones={
-  '1':{id:'bAa',block:'Bloc de classes A',section:'Salles 100',floor:'Ø§Ù„Ø·Ø§Ø¨Ù‚ Ø§Ù„Ø£Ø±Ø¶ÙŠ (RDC)',levelY:.25},
-  '2':{id:'bAb',block:'Bloc de classes A',section:'Salles 200',floor:'Ø§Ù„Ø·Ø§Ø¨Ù‚ Ø§Ù„Ø£ÙˆÙ„ (1er Ã©tage)',levelY:4.1},
-  '3':{id:'bBa',block:'Bloc de classes B',section:'Salles 300',floor:'Ø§Ù„Ø·Ø§Ø¨Ù‚ Ø§Ù„Ø£Ø±Ø¶ÙŠ (RDC)',levelY:.25},
-  '4':{id:'bBb',block:'Bloc de classes B',section:'Salles 400',floor:'Ø§Ù„Ø·Ø§Ø¨Ù‚ Ø§Ù„Ø£ÙˆÙ„ (1er Ã©tage)',levelY:4.1}
+  '1':{id:'bAa',block:'Bloc de classes A',section:'Salles 100',floorKey:'floorGround',levelY:.25},
+  '2':{id:'bAb',block:'Bloc de classes A',section:'Salles 200',floorKey:'floorFirst',levelY:4.1},
+  '3':{id:'bBa',block:'Bloc de classes B',section:'Salles 300',floorKey:'floorGround',levelY:.25},
+  '4':{id:'bBb',block:'Bloc de classes B',section:'Salles 400',floorKey:'floorFirst',levelY:4.1}
  };
  const zone=zones[prefix],base=buildings.find(b=>b.id===zone.id);
  if(!base)return null;
- if(prefix!=='1')return{code,zone,confirmed:false,guide:'Ø£Ø±Ù‚Ø§Ù… Ù‡Ø°Ø§ Ø§Ù„Ø·Ø§Ø¨Ù‚ Ù„Ù… ØªÙ?Ø?Ø¯Ù‘ÙŽØ¯ Ø¨Ø¹Ø¯Ø› Ø³ÙŠØ¸Ù‡Ø± Ø§Ù„Ù…Ù…Ø± Ø¯ÙˆÙ† ØªØ±Ù‚ÙŠÙ… Ø¥Ù„Ù‰ Ø£Ù† ØªØ²ÙˆØ¯Ù†ÙŠ Ø¨Ø§Ù„Ù‚Ø§Ø¦Ù…Ø©.'};
+ if(prefix!=='1')return{code,zone,confirmed:false,guide:'أرقام هذا الطابق لم تحدد بعد؛ سيظهر الممر بلا ترقيم إلى حين التأكيد.'};
  const feature=mapData.buildings.find(f=>normName(f.n).includes(normName(zone.section))),rectorat=buildings.find(b=>b.id==='rect');
  if(!base||!feature||!rectorat)return null;
  const dx=rectorat.x-feature.x,dz=rectorat.z-feature.z,len=Math.hypot(dx,dz)||1,ux=dx/len,uz=dz/len;
@@ -1305,12 +1305,12 @@ function roomTargetFromQuery(value){
  }
  if(!Number.isFinite(edgeDistance))return null;
  const entry={x:feature.x+ux*(edgeDistance+2),z:feature.z+uz*(edgeDistance+2)};
- const rightSide=number>=102&&number<=128,side=rightSide?'ÙŠÙ…ÙŠÙ† Ø§Ù„Ù…Ù…Ø±':'ÙŠØ³Ø§Ø± Ø§Ù„Ù…Ù…Ø±',order=rightSide?(number-102)/2+1:(170-number)/2+1,total=rightSide?14:20;
+ const rightSide=number>=102&&number<=128,side=rightSide?'يمين الممر':'يسار الممر',order=rightSide?(number-102)/2+1:(170-number)/2+1,total=rightSide?14:20;
  const guide=number===102
-  ?'Ù…Ù† Ø¬Ù‡Ø© Ø§Ù„Ø±ÙŠÙƒØªÙˆØ±Ø§Ù‡: Ø§Ø¯Ø®Ù„ Ù…Ø¨Ù†Ù‰ 100ØŒ ÙˆØ¨Ø¹Ø¯ Ù…Ø³Ø§Ø?Ø© Ø§Ù„Ø¯Ø®ÙˆÙ„ Ø§ØªØ¬Ù‡ Ø¥Ù„Ù‰ Ø§Ù„Ù…Ù…Ø± Ø§Ù„Ø£ÙŠØ³Ø±Ø› Ø§Ù„Ù‚Ø§Ø¹Ø© 102 Ø£ÙˆÙ„ Ù‚Ø§Ø¹Ø© Ø¹Ù„Ù‰ ÙŠÙ…ÙŠÙ†Ùƒ.'
+  ?'من جهة الرئاسة: ادخل مبنى 100، ثم اتجه إلى الممر الأيسر؛ القاعة 102 هي أول قاعة على يمينك.'
   :rightSide
-   ?'Ù…Ù† Ø¬Ù‡Ø© Ø§Ù„Ø±ÙŠÙƒØªÙˆØ±Ø§Ù‡: Ø§Ø¯Ø®Ù„ Ø¥Ù„Ù‰ Ù…Ø³Ø§Ø?Ø© Ø§Ù„Ù…Ø¨Ù†Ù‰ Ø«Ù… Ø§ØªØ¬Ù‡ Ø¥Ù„Ù‰ Ø§Ù„Ù…Ù…Ø± Ø§Ù„Ø£ÙŠØ³Ø±Ø› Ø§Ù„Ù‚Ø§Ø¹Ø§Øª 102â€“128 Ø¹Ù„Ù‰ ÙŠÙ…ÙŠÙ† Ø§Ù„Ù…Ù…Ø± Ø?Ø³Ø¨ ÙˆØµÙ?Ùƒ.'
-   :'Ù…Ù† Ø¬Ù‡Ø© Ø§Ù„Ø±ÙŠÙƒØªÙˆØ±Ø§Ù‡: Ø§Ø¯Ø®Ù„ Ø¥Ù„Ù‰ Ù…Ø³Ø§Ø?Ø© Ø§Ù„Ù…Ø¨Ù†Ù‰ Ø«Ù… Ø§ØªØ¬Ù‡ Ø¥Ù„Ù‰ Ø§Ù„Ù…Ù…Ø± Ø§Ù„Ø£ÙŠØ³Ø±Ø› Ø§Ù„Ù‚Ø§Ø¹Ø§Øª 170â€“132 Ø¹Ù„Ù‰ ÙŠØ³Ø§Ø± Ø§Ù„Ù…Ù…Ø± Ø?Ø³Ø¨ ÙˆØµÙ?Ùƒ.';
+    ?'من جهة الرئاسة: ادخل مبنى 100، ثم اتجه إلى الممر الأيسر؛ القاعات 102–128 على يمين الممر.'
+    :'من جهة الرئاسة: ادخل مبنى 100، ثم اتجه إلى الممر الأيسر؛ القاعات 170–132 على يسار الممر.';
  return{code,zone,x:entry.x,z:entry.z,y:zone.levelY,guide,side,order,total,confirmed:true};
 }
 let roomPin=null,roomTag=null;
@@ -1325,35 +1325,37 @@ function showRoomMarker(room){
  }
  roomPin.position.set(room.x,room.y,room.z);roomPin.visible=true;
  if(roomTag){scene.remove(roomTag);const i=LABELS.indexOf(roomTag);if(i>=0)LABELS.splice(i,1);if(roomTag.material.map)roomTag.material.map.dispose();roomTag.material.dispose()}
- roomTag=makeLabel('Salle '+room.code,1.15);roomTag.position.set(room.x,room.y+9,room.z);roomTag.visible=true;scene.add(roomTag)
+ roomTag=makeLabel(tr('room')+' '+room.code,1.15);roomTag.position.set(room.x,room.y+9,room.z);roomTag.visible=true;scene.add(roomTag)
 }
 function selectRoom(room){
  const building=buildings.find(b=>b.id===room.zone.id);
  if(!building){toast(tr('wrongBuilding'));return}
  select({
-  id:'room-preview-'+room.code,name:building.name+' â€” Ù‚Ø§Ø¹Ø© '+room.code,category:building.category,
+  id:'room-preview-'+room.code,
+  name:tr('roomTitle').replace('{code}',room.code).replace('{building}',placeDisplayName(building)),
+  category:building.category,
   x:building.x,z:building.z,
-  desc:'Ø§Ù„Ù…Ø¨Ù†Ù‰ Ø§Ù„Ø®Ø§Ø±Ø¬ÙŠ: '+building.name+' Â· '+room.zone.floor+' Â· '+room.guide,
+  desc:tr('roomDescription').replace('{building}',placeDisplayName(building)).replace('{floor}',tr(room.floorKey||room.zone.floorKey||'floorGround'))+' · '+room.guide,
    roomPreview:true,baseBuilding:building,floorKey:room.zone.levelY>1?'floorFirst':'floorGround',interiorFloorId:room.zone.id,interiorRoomCode:room.code,interiorConfirmed:room.confirmed
  })
 }
 const SEARCH_SYNONYMS={
- 'wc-n':['Ø?Ù…Ø§Ù…','Ø§Ù„Ø?Ù…Ø§Ù…','Ø?Ù…Ø§Ù…Ø§Øª','Ù…Ø±Ø?Ø§Ø¶','Ù…Ø±Ø§Ø?ÙŠØ¶','wc','toilettes','restroom'],
- 'wc-s':['Ø?Ù…Ø§Ù…','Ø§Ù„Ø?Ù…Ø§Ù…','Ø?Ù…Ø§Ù…Ø§Øª','Ù…Ø±Ø?Ø§Ø¶','Ù…Ø±Ø§Ø?ÙŠØ¶','wc','toilettes','restroom'],
- musalla:['Ù…Ø³Ø¬Ø¯','ØµÙ„Ø§Ø©','Ø¬Ø§Ù…Ø¹','mosquee','mosque'],
- 'terrain-foot':['Ø³ØªØ§Ø¯','Ù…Ù„Ø¹Ø¨','ÙƒØ±Ø© Ø§Ù„Ù‚Ø¯Ù…','ØµÙ„Ø§Ø? Ø¬Ø¨Ø§Ø¦ÙŠÙ„ÙŠ','stade','football'],
- poste:['Ø¨Ø±ÙŠØ¯','Ø§Ù„Ø¨Ø±ÙŠØ¯','Ø§Ù„Ø¬Ø²Ø§Ø¦Ø±','Ù„Ø§ Ø¨ÙˆØ³Øª','la poste','poste'],
- infirmerie:['Ù…Ø³ØªÙˆØµÙ?','Ø¹ÙŠØ§Ø¯Ø©','Ø·Ø¨ÙŠØ¨','ump','infirmerie'],
- bus:['Ø?Ø§Ù?Ù„Ø§Øª','Ø¨Ø§Øµ','bus'],
- parking:['Ø¨Ø§Ø±ÙƒÙŠÙ†Øº','Ø±ÙƒÙ†','Ù…ÙˆÙ‚Ù?','parking'],
- 'pk-nw':['Ø¨Ø§Ø±ÙƒÙŠÙ†Øº','Ø±ÙƒÙ†','Ù…ÙˆÙ‚Ù?','parking'],
- 'pk-ne':['Ø¨Ø§Ø±ÙƒÙŠÙ†Øº','Ø±ÙƒÙ†','Ù…ÙˆÙ‚Ù?','parking'],
- 'pk-se':['Ø¨Ø§Ø±ÙƒÙŠÙ†Øº','Ø±ÙƒÙ†','Ù…ÙˆÙ‚Ù?','parking'],
+ 'wc-n':['حمام','الحمام','حمامات','مرحاض','مراحيض','wc','toilettes','restroom'],
+ 'wc-s':['حمام','الحمام','حمامات','مرحاض','مراحيض','wc','toilettes','restroom'],
+ musalla:['مسجد','صلاة','جامع','mosquee','mosque'],
+ 'terrain-foot':['ستاد','ملعب','كرة القدم','صلاح جبائيلي','stade','football'],
+ poste:['بريد','البريد','الجزائر','la poste','poste'],
+ infirmerie:['مستوصف','عيادة','طبيب','ump','infirmerie'],
+ bus:['حافلات','باص','bus'],
+ parking:['باركينغ','ركن','موقف','parking'],
+ 'pk-nw':['باركينغ','ركن','موقف','parking'],
+ 'pk-ne':['باركينغ','ركن','موقف','parking'],
+ 'pk-se':['باركينغ','ركن','موقف','parking'],
  entree:['بوابة','مدخل','باب الزوار','باب زوار','gate','entree','main','principal'],
- 'entree-nw':['بوابة','مدخل','غرب','رئاسة','الجدار الغربي','gate','entree','principal','rectorat'],
- 'entree-n':['Ø¨ÙˆØ§Ø¨Ø©','Ù…Ø¯Ø®Ù„','Ø´Ù…Ø§Ù„ÙŠ','gate'],
- 'entree-ne':['Ø¨ÙˆØ§Ø¨Ø©','Ù…Ø¯Ø®Ù„','ÙƒØ§Ø¯Ø§ Ø±Ø²ÙŠÙ‚','ÙƒÙ„ÙŠØ§Øª','gate'],
- 'entree-bd':['Ø¨ÙˆØ§Ø¨Ø©','Ù…Ø¯Ø®Ù„','ÙƒØ§Ø¯Ø§ Ø±Ø²ÙŠÙ‚','gate'],
+ 'entree-nw':['بوابة','مدخل','الجرف','جرف','الرئاسة','رئاسة','el djorf','gate','entree','principal','rectorat'],
+ 'entree-n':['بوابة','مدخل','شمالي','gate'],
+ 'entree-ne':['بوابة','مدخل','كادا رزيق','كليات','gate'],
+ 'entree-bd':['بوابة','مدخل','كادا رزيق','gate'],
  'entree-se':['بوابة','مدخل','قطار','محطة القطار','CEIL','أرشيف','sntf','gare','gate']
 };
 function renderList(query=''){
@@ -1363,7 +1365,7 @@ function renderList(query=''){
  if(!q)return;
  if(room){
   const btn=document.createElement('button');btn.className='place room-result';btn.dataset.searchResult='true';
-  const title=document.createElement('span');title.textContent=tr('room')+' '+room.code+' â€” '+tr(room.zone.levelY>1?'floorFirst':'floorGround');
+  const title=document.createElement('span');title.textContent=tr('room')+' '+room.code+' — '+tr(room.zone.floorKey==='floorFirst'?'floorFirst':'floorGround');
   const detail=document.createElement('small');detail.textContent=room.order?room.order+'/'+room.total:tr(room.confirmed?'selected':'notConfirmed');
   btn.append(title,detail);btn.onclick=()=>selectRoom(room);list.appendChild(btn)
  }
@@ -1414,7 +1416,7 @@ function applyLanguage(language){
  document.getElementById('zoomOut').setAttribute('aria-label',tr('zoomOut'));
  LABELS.forEach(sprite=>{
   const raw=sprite.userData.sourceText;
-  const floorMatch=sprite.userData.floorTag&&String(raw).match(/^(\d+)\s*(?:·|Â·)\s*(.+)$/);
+  const floorMatch=sprite.userData.floorTag&&String(raw).match(/^(\d+)\s*·\s*(.+)$/);
   const source=floorMatch?floorMatch[1]+' · '+UI_TEXT[language][/RDC|rez|ground/i.test(floorMatch[2])?'floorGround':'floorFirst']:translatedMapLabel(raw,language);
   const{texture,width}=labelTexture(source);
   const oldTexture=sprite.material.map;sprite.material.map=texture;sprite.material.needsUpdate=true;
@@ -1441,19 +1443,19 @@ addEventListener('pageshow',()=>setTimeout(()=>{
 },0));
 
 const fromSel=document.createElement('select');fromSel.id='fromSel';fromSel.style.cssText='width:100%;margin:8px 0;padding:9px;border-radius:12px;border:1px solid #cfd8d3;font:inherit;background:#fff';
-fromSel.innerHTML='<option value="entree">من: مدخل باب الزوار الرئيسي</option><option value="entree-nw">من: مدخل الجهة الغربية — قرب الرئاسة</option><option value="entree-bd">من: مدخل شارع كادا رزيق</option><option value="entree-bd2">من: مدخل الكليات الشرقي</option><option value="village">من: القرية الجامعية</option><option value="cur">من: المكان المحدد سابقاً</option>';
+fromSel.innerHTML='<option value="entree">من: مدخل باب الزوار الرئيسي</option><option value="entree-nw">من: المدخل الرئيسي — الجرف</option><option value="entree-bd">من: مدخل شارع كادا رزيق</option><option value="entree-bd2">من: مدخل الكليات الشرقي</option><option value="village">من: القرية الجامعية</option><option value="cur">من: المكان المحدد سابقاً</option>';
 document.getElementById('routeBtn').parentNode.before(fromSel);let prevSel=null;
 const _s2=select;select=function(it){if(destination&&destination!==it)prevSel=destination;_s2(it);if(typeof gpsWatch!=='undefined'&&gpsWatch!==null)setTimeout(gpsUpdate,950)};
-function clearRoute(){routeBtn.textContent='Ø§Ø¨Ø¯Ø£ Ø§Ù„Ù…Ø³Ø§Ø±';if(routeLine)scene.remove(routeLine);if(routeMarker)scene.remove(routeMarker);routeLine=routeMarker=routeAnim=null}
-const routeBtn=document.getElementById('routeBtn');routeBtn.onclick=()=>{if(routeAnim&&!routeAnim.done){routeAnim.paused=!routeAnim.paused;routeBtn.textContent=routeAnim.paused?'Ù…ØªØ§Ø¨Ø¹Ø©':'Ø¥ÙŠÙ‚Ø§Ù? Ù…Ø¤Ù‚Øª';return}if(!destination){toast('Ø§Ø®ØªØ± Ø§Ù„ÙˆØ¬Ù‡Ø© Ø£ÙˆÙ„Ø§Ù‹');return}
- let from=fromSel.value==='cur'?prevSel:fromSel.value==='village'?buildings.find(b=>b.id==='village'):mapData.gates.find(g=>g.id===fromSel.value);if(!from){toast('Ø?Ø¯Ø¯ Ù…ÙƒØ§Ù† Ø§Ù„Ø¨Ø¯Ø§ÙŠØ© Ø£ÙˆÙ„Ø§Ù‹');return}
- if(from===destination){toast('Ø§Ù„Ø¨Ø¯Ø§ÙŠØ© ÙˆØ§Ù„ÙˆØ¬Ù‡Ø© Ù†Ù?Ø³ Ø§Ù„Ù…ÙƒØ§Ù†');return}
- const path=shortest(nearestNode(from.x,from.z),nearestNode(destination.x,destination.z));if(!path){toast('Ù„Ø§ ÙŠÙˆØ¬Ø¯ Ø·Ø±ÙŠÙ‚ Ù…ØªØµÙ„');return}
+function clearRoute(){routeBtn.textContent='ابدأ المسار';if(routeLine)scene.remove(routeLine);if(routeMarker)scene.remove(routeMarker);routeLine=routeMarker=routeAnim=null}
+const routeBtn=document.getElementById('routeBtn');routeBtn.onclick=()=>{if(routeAnim&&!routeAnim.done){routeAnim.paused=!routeAnim.paused;routeBtn.textContent=routeAnim.paused?'متابعة':'إيقاف مؤقت';return}if(!destination){toast('اختر الوجهة أولاً');return}
+ let from=fromSel.value==='cur'?prevSel:fromSel.value==='village'?buildings.find(b=>b.id==='village'):mapData.gates.find(g=>g.id===fromSel.value);if(!from){toast('حدد مكان البداية أولاً');return}
+ if(from===destination){toast('البداية والوجهة هما نفس المكان');return}
+ const path=shortest(nearestNode(from.x,from.z),nearestNode(destination.x,destination.z));if(!path){toast('لا يوجد طريق متصل');return}
  path.unshift([from.x,from.z]);path.push([destination.x,destination.z]);clearRoute();routeLine=drawRoute(path);
  const m=Math.round(routeLine.userData.len/10)*10,min=Math.max(1,Math.round(m/75));
- document.getElementById('routeText').textContent='Ù…Ù† '+from.name+' Ø¥Ù„Ù‰ '+destination.name+' â€” Ø?ÙˆØ§Ù„ÙŠ '+m+' Ù… ('+min+' Ø¯ Ù…Ø´ÙŠØ§Ù‹). Ø§ØªØ¨Ø¹ Ø§Ù„Ø®Ø· Ø§Ù„Ø¨Ø±ØªÙ‚Ø§Ù„ÙŠ Ø¹Ù„Ù‰ Ø§Ù„Ø·Ø±Ù‚.';
+ document.getElementById('routeText').textContent='من '+from.name+' إلى '+destination.name+' — حوالي '+m+' م ('+min+' د مشياً). اتبع الخط البرتقالي.';
  let x0=1e9,x1=-1e9,z0=1e9,z1=-1e9;path.forEach(p=>{x0=Math.min(x0,p[0]);x1=Math.max(x1,p[0]);z0=Math.min(z0,p[1]);z1=Math.max(z1,p[1])});
- toast('Ø§Ø¨Ø¯Ø£ Ø§Ù„Ù…Ø´ÙŠ â€” Ø§ØªØ¨Ø¹ Ø§Ù„Ø³Ù‡Ù… Ø§Ù„Ø£Ø²Ø±Ù‚');routeBtn.textContent='Ø¥ÙŠÙ‚Ø§Ù? Ù…Ø¤Ù‚Øª'};
+ toast('ابدأ المشي — اتبع السهم الأزرق');routeBtn.textContent='إيقاف مؤقت'};
 
 // ---------- GPS follow ----------
 const gpsWrap=document.createElement('div');gpsWrap.style.cssText='display:flex;gap:6px;flex-wrap:wrap;margin-top:8px';
@@ -1473,35 +1475,34 @@ function makeArrow(){const ar=new THREE.Group();const sh=new THREE.Shape();sh.mo
  const ring=new THREE.Mesh(new THREE.RingGeometry(5,6.2,32),new THREE.MeshBasicMaterial({color:0x0a84ff,transparent:true,opacity:.35}));ring.rotation.x=-Math.PI/2;ring.position.y=.5;ar.add(ring);ar.scale.setScalar(2.4);scene.add(ar);return ar}
 let gpsPin=null;
 function gpsUpdate(){if(!gpsPos)return;const[x,z]=gpsPos;if(!gpsArrow)gpsArrow=makeArrow();gpsArrow.position.set(x,0,z);gpsArrow.rotation.y=gpsHead+Math.PI;
- let txt='Ù…ÙˆÙ‚Ø¹Ùƒ Ø¹Ù„Ù‰ Ø§Ù„Ø®Ø±ÙŠØ·Ø©'+(lastFix?' (Ø¯Ù‚Ø© Â±'+Math.round(lastFix.coords.accuracy)+' Ù…)':'');
+ let txt='موقعك على الخريطة'+(lastFix?' (دقة ±'+Math.round(lastFix.coords.accuracy)+' م)':'');
  if(destination){const path=shortest(nearestNode(x,z),nearestNode(destination.x,destination.z));
   if(path){path.unshift([x,z]);path.push([destination.x,destination.z]);let L=0;for(let i=1;i<path.length;i++)L+=Math.hypot(path[i][0]-path[i-1][0],path[i][1]-path[i-1][1]);
    const toDest=Math.hypot(destination.x-x,destination.z-z);
-   if(toDest<12){txt='âœ… ÙˆØµÙ„Øª Ø¥Ù„Ù‰ '+destination.name}else{let acc=0,turn=null;for(let i=1;i<path.length-1;i++){acc+=Math.hypot(path[i][0]-path[i-1][0],path[i][1]-path[i-1][1]);
+   if(toDest<12){txt='وصلت إلى '+destination.name}else{let acc=0,turn=null;for(let i=1;i<path.length-1;i++){acc+=Math.hypot(path[i][0]-path[i-1][0],path[i][1]-path[i-1][1]);
      const d1=[path[i][0]-path[i-1][0],path[i][1]-path[i-1][1]],d2=[path[i+1][0]-path[i][0],path[i+1][1]-path[i][1]],l1=Math.hypot(...d1),l2=Math.hypot(...d2);if(l1<3||l2<3)continue;
-     if((d1[0]*d2[0]+d1[1]*d2[1])/(l1*l2)<.85){turn={at:acc,dir:(d1[0]*d2[1]-d1[1]*d2[0])>0?'ÙŠÙ…ÙŠÙ†Ø§Ù‹':'ÙŠØ³Ø§Ø±Ø§Ù‹'};break}}
-    const k=1/Math.hypot(T.a[0],T.a[1]);txt=(turn?'Ø¨Ø¹Ø¯ '+Math.round(turn.at*k)+' Ù… Ø§Ù†Ø¹Ø·Ù? '+turn.dir:'ØªØ§Ø¨Ø¹ Ù…Ø¨Ø§Ø´Ø±Ø©')+' â€” Ø¨Ø§Ù‚ÙŠ '+Math.round(L*k)+' Ù… Ø¥Ù„Ù‰ '+destination.name;
+     if((d1[0]*d2[0]+d1[1]*d2[1])/(l1*l2)<.85){turn={at:acc,dir:(d1[0]*d2[1]-d1[1]*d2[0])>0?'يميناً':'يساراً'};break}}
+    const k=1/Math.hypot(T.a[0],T.a[1]);txt=(turn?'بعد '+Math.round(turn.at*k)+' م انعطف '+turn.dir:'تابع مباشرة')+' — باقي '+Math.round(L*k)+' م إلى '+destination.name;
     if(path.length>1){const h=Math.atan2(path[1][0]-x,path[1][1]-z);if(!lastFix||lastFix.coords.heading==null)gpsHead=gpsHead}
    }
    if(gpsPin)scene.remove(gpsPin);gpsPin=new THREE.Mesh(new THREE.ConeGeometry(6,16,20),new THREE.MeshBasicMaterial({color:0xd61f45}));gpsPin.rotation.x=Math.PI;gpsPin.position.set(destination.x,20,destination.z);scene.add(gpsPin)}}
  document.getElementById('routeText').textContent=txt;
  if(performance.now()-userTouch>2500){fly=null;const tgt=new THREE.Vector3(x,0,z);controls.target.copy(tgt);camera.position.copy(tgt.clone().add(new THREE.Vector3(-Math.sin(gpsHead)*110,90,-Math.cos(gpsHead)*110)))}}
 const gpsBtn=document.getElementById('gpsBtn');
-gpsBtn.onclick=()=>{if(gpsWatch!==null){navigator.geolocation.clearWatch(gpsWatch);gpsWatch=null;gpsBtn.textContent='ðŸ“? ØªØªØ¨Ø¹ GPS';gpsBtn.classList.remove('active');if(gpsArrow){scene.remove(gpsArrow);gpsArrow=null}if(gpsPin){scene.remove(gpsPin);gpsPin=null}return}
- if(!navigator.geolocation){toast('Ø§Ù„Ù…ØªØµÙ?Ø? Ù„Ø§ ÙŠØ¯Ø¹Ù… GPS');return}clearRoute();
+gpsBtn.onclick=()=>{if(gpsWatch!==null){navigator.geolocation.clearWatch(gpsWatch);gpsWatch=null;gpsBtn.textContent='📍 تتبع GPS';gpsBtn.classList.remove('active');if(gpsArrow){scene.remove(gpsArrow);gpsArrow=null}if(gpsPin){scene.remove(gpsPin);gpsPin=null}return}
+ if(!navigator.geolocation){toast('المتصفح لا يدعم GPS');return}clearRoute();
  gpsWatch=navigator.geolocation.watchPosition(f=>{const np=geo2scene(f.coords.latitude,f.coords.longitude);
    if(f.coords.heading!=null&&!isNaN(f.coords.heading)&&f.coords.speed>.4)gpsHead=f.coords.heading*Math.PI/180;else if(gpsPos&&Math.hypot(np[0]-gpsPos[0],np[1]-gpsPos[1])>2)gpsHead=Math.atan2(np[0]-gpsPos[0],np[1]-gpsPos[1]);
    gpsHead=gpsHead;lastFix=f;gpsPos=np;
-   const out=np[0]<-1000||np[0]>1150||np[1]<-800||np[1]>700;if(out)toast('Ø£Ù†Øª Ø®Ø§Ø±Ø¬ Ø§Ù„Ø¬Ø§Ù…Ø¹Ø© Ø?Ø³Ø¨ GPS â€” Ø¥Ù† ÙƒÙ†Øª Ø¯Ø§Ø®Ù„Ù‡Ø§ Ø§Ø³ØªØ¹Ù…Ù„ Â«Ø£Ù†Ø§ Ù‡Ù†Ø§Â» Ù„Ù„Ù…Ø¹Ø§ÙŠØ±Ø©');gpsUpdate()},
-  e=>{toast(e.code===1?'Ù„Ù… ÙŠÙ?Ø³Ù…Ø? Ø¨Ø§Ù„ÙˆØµÙˆÙ„ Ø¥Ù„Ù‰ Ø§Ù„Ù…ÙˆÙ‚Ø¹ â€” Ø§Ù?ØªØ? Ø§Ù„ØµÙ?Ø?Ø© Ù?ÙŠ Ø§Ù„Ù…ØªØµÙ?Ø? ÙˆØ§Ø³Ù…Ø? Ø¨Ø§Ù„Ù…ÙˆÙ‚Ø¹':'ØªØ¹Ø°Ø± ØªØ?Ø¯ÙŠØ¯ Ø§Ù„Ù…ÙˆÙ‚Ø¹');if(gpsWatch!==null){navigator.geolocation.clearWatch(gpsWatch);gpsWatch=null;gpsBtn.textContent='ðŸ“? ØªØªØ¨Ø¹ GPS';gpsBtn.classList.remove('active')}},
+   const out=np[0]<-1000||np[0]>1150||np[1]<-800||np[1]>700;if(out)toast('أنت خارج الحرم حسب GPS — إذا كنت داخل الحرم استخدم «أنا هنا» للمعايرة');gpsUpdate()},
+  e=>{toast(e.code===1?'لم يُسمح بالوصول إلى الموقع — افتح الإعدادات واسمح بتحديد الموقع':'تعذر تحديد الموقع');if(gpsWatch!==null){navigator.geolocation.clearWatch(gpsWatch);gpsWatch=null;gpsBtn.textContent='📍 تتبع GPS';gpsBtn.classList.remove('active')}},
   {enableHighAccuracy:true,maximumAge:1000,timeout:20000});
- gpsBtn.textContent='â?¹ Ø¥ÙŠÙ‚Ø§Ù? GPS';gpsBtn.classList.add('active');toast('Ø¬Ø§Ø±ÙŠ ØªØ?Ø¯ÙŠØ¯ Ù…ÙˆÙ‚Ø¹Ùƒ...')};
-document.getElementById('calBtn').onclick=()=>{if(!selected){toast('Ø§Ø¶ØºØ· Ø£ÙˆÙ„Ø§Ù‹ Ø¹Ù„Ù‰ Ø§Ù„Ù…Ø¨Ù†Ù‰ Ø§Ù„Ø°ÙŠ ØªÙ‚Ù? Ø¨Ø¬Ø§Ù†Ø¨Ù‡');return}
+ gpsBtn.textContent='⏹ إيقاف GPS';gpsBtn.classList.add('active');toast('جاري تحديد موقعك...')};
+document.getElementById('calBtn').onclick=()=>{if(!selected){toast('اضغط أولاً على المبنى الذي تقف بجانبه');return}
  navigator.geolocation.getCurrentPosition(f=>{cal.push({lat:f.coords.latitude,lon:f.coords.longitude,x:selected.x,z:selected.z});if(cal.length>6)cal.shift();try{localStorage.setItem('usthbCal_v2',JSON.stringify(cal))}catch(e){}
-  T=fit();if(lastFix)gpsPos=geo2scene(lastFix.coords.latitude,lastFix.coords.longitude);gpsUpdate();toast('ØªÙ…Øª Ø§Ù„Ù…Ø¹Ø§ÙŠØ±Ø© Ø¹Ù†Ø¯ '+selected.name+' ('+cal.length+' Ù†Ù‚Ø§Ø·)'+(cal.length<2?' â€” Ø£Ø¶Ù? Ù†Ù‚Ø·Ø© Ø«Ø§Ù†ÙŠØ© Ø¨Ø¹ÙŠØ¯Ø© Ù„Ø¯Ù‚Ø© Ø£Ù?Ø¶Ù„':''))},
-  ()=>toast('ØªØ¹Ø°Ø± ØªØ?Ø¯ÙŠØ¯ Ø§Ù„Ù…ÙˆÙ‚Ø¹'),{enableHighAccuracy:true,timeout:20000})};
-document.getElementById('calClr').onclick=()=>{cal=[];try{localStorage.removeItem('usthbCal_v2')}catch(e){}T=fit();toast('ØªÙ… Ù…Ø³Ø? Ø§Ù„Ù…Ø¹Ø§ÙŠØ±Ø©')};
-document.getElementById('clearBtn').onclick=()=>{clearRoute();destination=null;document.getElementById('routeText').textContent='Ø§Ø®ØªØ± ÙˆØ¬Ù‡Ø© Ù…Ù† Ø§Ù„Ù‚Ø§Ø¦Ù…Ø©ØŒ Ø«Ù… Ø§Ø¶ØºØ· Â«Ø§Ø¨Ø¯Ø£ Ø§Ù„Ù…Ø³Ø§Ø±Â».'};
+  T=fit();if(lastFix)gpsPos=geo2scene(lastFix.coords.latitude,lastFix.coords.longitude);gpsUpdate();toast('تمت المعايرة عند '+selected.name+' ('+cal.length+' نقاط)');
+ },()=>toast('تعذر تحديد الموقع'),{enableHighAccuracy:true,timeout:20000})};
+document.getElementById('calClr').onclick=()=>{cal=[];try{localStorage.removeItem('usthbCal_v2')}catch(e){}T=fit();toast('تم مسح المعايرة')};
 const lightPresets=[
  {pos:[-300,700,300],sunCol:0xffe6c6,sunInt:1.25,hemiTop:0xf1eadb,hemiBot:0x77776b,hemiInt:.9,sky:['#9fb8c7','#d8e1de','#efe9dc'],fog:0xe2e4dc,water:0x4b7d8a,label:{ar:'الظهيرة',fr:'Midi',en:'Midday'}},
  {pos:[550,340,420],sunCol:0xffd8aa,sunInt:1.15,hemiTop:0xf6e6d4,hemiBot:0x6e7368,hemiInt:.82,sky:['#9cb9cf','#eadfd1','#f5e6d0'],fog:0xe8ded1,water:0x548391,label:{ar:'الصباح',fr:'Matin',en:'Morning'}},
@@ -1565,7 +1566,7 @@ satBtn.onclick=()=>{
    const m=new THREE.Mesh(new THREE.PlaneGeometry(Math.abs(x1-x0),Math.abs(z1-z0)),new THREE.MeshBasicMaterial({map:tex,polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-1}));
    m.rotation.x=-Math.PI/2;m.position.set((x0+x1)/2,.06,(z0+z1)/2);satGroup.add(m);
   }
-  scene.add(satGroup);toast('ØªÙ… ØªÙ?Ø¹ÙŠÙ„ ØµÙˆØ± Ø§Ù„Ø£Ù‚Ù…Ø§Ø± Ø§Ù„Ø§ØµØ·Ù†Ø§Ø¹ÙŠØ©');
+  scene.add(satGroup);toast('تم تفعيل صور الأقمار الاصطناعية');
  }
  if(satGroup)satGroup.visible=satOn;
  requestRender(4);
@@ -1660,7 +1661,7 @@ function animate(){
   renderFrames=Math.max(renderFrames,1);
  }else if(ecoMode||isFlat2d){cloudGroup.visible=false}
  if(renderFrames>0&&lastFrameT&&!manualQuality&&!ecoMode){
-  if(now-lastFrameT>48){if(++slowFrames>=12){ecoMode=true;slowFrames=0;applyQualityMode(false);toast('ØªÙ… Ø®Ù?Ø¶ Ø§Ù„Ø¬ÙˆØ¯Ø© ØªÙ„Ù‚Ø§Ø¦ÙŠØ§Ù‹ Ù„ØªÙ†Ø§Ø³Ø¨ Ø¬Ù‡Ø§Ø²Ùƒ')}}
+  if(now-lastFrameT>48){if(++slowFrames>=12){ecoMode=true;slowFrames=0;applyQualityMode(false);toast('تم خفض الجودة تلقائياً لتناسب جهازك')}}
   else slowFrames=Math.max(0,slowFrames-1);
  }
  lastFrameT=renderFrames>0?now:0;

@@ -3,8 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' https://server.arcgisonline.com data: blob:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
-<title>USTHB â€” Architectural Campus Model</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://www.google-analytics.com; style-src 'self' 'unsafe-inline'; img-src 'self' https://server.arcgisonline.com https://www.googletagmanager.com https://www.google-analytics.com data: blob:; connect-src 'self' https://www.googletagmanager.com https://www.google-analytics.com https://analytics.google.com; frame-src 'self' https://www.googletagmanager.com; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TV9FZ5KJ"></script>
+<script src="analytics.js"></script>
+<title>USTHB — المجسم المعماري للحرم الجامعي</title>
 <style>
 :root{--ink:#28312f;--muted:#72766e;--glass:rgba(250,247,239,.97);--line:rgba(66,57,45,.16);--green:#3d6755;--mint:#e2eadc;--gold:#c68b56}
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;font-family:Inter,"Segoe UI",Tahoma,Arial,sans-serif;color:var(--ink);background:#e9e3d7}
@@ -40,12 +42,13 @@
 </style>
 </head>
 <body>
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TV9FZ5KJ" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <div id="scene"></div>
 <div class="topbar">
  <div class="brand"><div class="logo">U</div><div><b id="brandTitle">USTHB — الحرم الجامعي ثلاثي الأبعاد</b><small id="brandSubtitle">نموذج معماري للحرم الجامعي</small></div></div>
  <select class="languageSelect" id="languageSelector" aria-label="اللغة"><option value="ar">العربية</option><option value="fr">Français</option><option value="en">English</option></select>
  <div class="search">⌕ <input id="search" autocomplete="off" placeholder="ابحث عن قاعة مثل 102 أو R1 أو مبنى..."><div class="results" id="results" role="listbox"></div></div>
- <button class="pill" id="viewBtn" style="pointer-events:auto" title="ØªØ¨Ø¯ÙŠÙ„ Ø¨ÙŠÙ† 3D Ùˆ 2D Ù…Ø³Ø·Ø?">2D</button>
+ <button class="pill" id="viewBtn" style="pointer-events:auto" title="تبديل بين عرض 3D وعرض 2D">2D</button>
 </div>
 <div hidden aria-hidden="true">
  <div id="routeText"></div>
