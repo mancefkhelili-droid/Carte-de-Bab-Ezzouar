@@ -44,12 +44,13 @@ const CORRIDOR_TEXT={
   back:'↩ العودة إلى خريطة الحرم',startWalk:'ابدأ التجول',stopWalk:'إيقاف التجول',resumeWalk:'استئناف التجول',
   ground:'الطابق الأرضي',first:'الطابق الأول',rooms:'قاعات',blockA:'كتلة القاعات A',blockB:'كتلة القاعات B',
   knownHelp:'ممر 100: أبواب بنية مستوية على الجدران، نصف سفلي رمادي وعلوي أبيض. على جهة 102 تأتي دورات المياه أولاً ثم مخرج 300/400 عبر ردهة غائرة مستقيمة وواسعة. في نهاية الممر باب مزدوج كمخرج آخر. الأبعاد تقريبية.',
+  corridorHelp:'نموذج الممر الكامل للطابق {floor}: أبواب خشبية مستوية على الجدران، نصف سفلي رمادي وعلوي أبيض، دورات المياه، ردهة غائرة واسعة نحو المخرج المقابل، وباب مزدوج في نهاية الممر. أرقام القاعات على الأبواب غير مؤكدة بعد.',
   unknownHelp:'هذا ممر تخطيطي؛ أرقام القاعات وعدد الأبواب وتوزيعها في هذا الطابق غير مؤكدة. استخدم WASD أو الأسهم للمشي واسحب الفأرة للنظر؛ اضغط Esc لإيقاف التجول.',
   entranceCorridor:'مدخل الممر',rightCorridor:'يمين الممر',leftCorridor:'يسار الممر',
-  facultyExit:'مخرج 300/400',wc:'دورات المياه',doubleExit:'مخرج مزدوج',exitTo300:'مخرج نحو صالات 300/400',exit:'مخرج',
+  facultyExit:'مخرج 300/400',facultyExitTo100:'مخرج 100/200',wc:'دورات المياه',doubleExit:'مخرج مزدوج',exitTo300:'مخرج نحو صالات 300/400',exitTo100:'مخرج نحو صالات 100/200',exit:'مخرج',
   room:'قاعة',right:'يمين الممر',left:'يسار الممر',followSign:'اتبع اللوحة المضيئة',
   unknownRoom:'غير مؤكد لهذا الممر بعد؛ لم أضعه على باب تخميناً. أرسل ترتيب أرقام هذا الطابق لإضافته.',
-  unknownFloor:'الممر تخطيطي والأبواب بلا أرقام مؤكدة لهذا الطابق. أرسل القوائم لتثبيت الأرقام والجهتين.',
+  unknownFloor:'الممر الكامل جاهز (دورات المياه، الردهة، والمخرج المزدوج)، والأبواب بلا أرقام مؤكدة بعد؛ أرسل قائمة الأرقام لتثبيتها.',
   knownStatus:'يمين الممر: 102 ← 128 · يسار الممر: 170 ← 132',
   turnLeft:'انعطف يساراً',turnRight:'انعطف يميناً',backStep:'ارجع',forwardStep:'تقدم'
  },
@@ -58,13 +59,14 @@ const CORRIDOR_TEXT={
   back:'↩ Retour au plan du campus',startWalk:'Commencer la visite',stopWalk:'Arrêter la visite',resumeWalk:'Reprendre la visite',
   ground:'Rez-de-chaussée',first:'Premier étage',rooms:'Salles',blockA:'Bloc de salles A',blockB:'Bloc de salles B',
   knownHelp:'Couloir 100 : portes en bois intégrées aux murs, partie basse grise et partie haute blanche. Depuis la salle 102, les toilettes précèdent la sortie vers les salles 300/400, par un vaste renfoncement droit. Une double porte ferme le couloir. Dimensions approximatives.',
+  corridorHelp:'Modèle complet du couloir {floor} : portes en bois intégrées aux murs, partie basse grise et haute blanche, toilettes, vaste renfoncement vers la sortie opposée et double porte au bout. Les numéros des salles restent à confirmer.',
   unknownHelp:'Couloir schématique : les numéros, le nombre de portes et leur disposition ne sont pas confirmés pour cet étage. Déplacez-vous avec WASD ou les flèches, faites glisser la souris pour regarder et appuyez sur Échap pour arrêter la visite.',
   entranceCorridor:'Entrée du couloir',rightCorridor:'Côté droit',leftCorridor:'Côté gauche',
-  facultyExit:'Sortie vers les salles 300/400',wc:'Toilettes',doubleExit:'Sortie double',
-  exitTo300:'Sortie vers les salles 300/400',exit:'Sortie',
+  facultyExit:'Sortie vers les salles 300/400',facultyExitTo100:'Sortie vers les salles 100/200',wc:'Toilettes',doubleExit:'Sortie double',
+  exitTo300:'Sortie vers les salles 300/400',exitTo100:'Sortie vers les salles 100/200',exit:'Sortie',
   room:'Salle',right:'à droite',left:'à gauche',followSign:'Suivez le panneau lumineux',
   unknownRoom:'n’est pas confirmée dans ce couloir ; aucun numéro n’a été attribué au hasard.',
-  unknownFloor:'Couloir schématique : les portes de cet étage n’ont pas de numéros confirmés.',
+  unknownFloor:'Couloir complet modélisé (toilettes, renfoncement, double sortie) ; les numéros de portes restent à confirmer.',
   knownStatus:'Côté droit : 102 → 128 · côté gauche : 170 → 132',
   turnLeft:'Tourner à gauche',turnRight:'Tourner à droite',backStep:'Reculer',forwardStep:'Avancer'
  },
@@ -73,13 +75,14 @@ const CORRIDOR_TEXT={
   back:'↩ Back to campus map',startWalk:'Start exploring',stopWalk:'Stop exploring',resumeWalk:'Resume exploring',
   ground:'Ground Floor',first:'First Floor',rooms:'Rooms',blockA:'Classroom Block A',blockB:'Classroom Block B',
   knownHelp:'Block 100 corridor: flush wooden doors, with gray lower walls and white upper walls. From Room 102, the restroom comes first, followed by the 300/400 exit through a wide, straight recessed lobby. A double door marks the end. Dimensions are approximate.',
+  corridorHelp:'Full {floor} corridor layout: flush wooden doors, gray lower walls and white upper walls, restroom, wide recessed exit lobby, and double exit door at the end. Door room numbers are pending confirmation.',
   unknownHelp:'This corridor is schematic; room numbers, door count, and placement on this floor are unconfirmed. Use WASD or the arrow keys to move, drag to look around, and press Esc to stop exploring.',
   entranceCorridor:'Corridor Entrance',rightCorridor:'Right Side',leftCorridor:'Left Side',
-  facultyExit:'Exit to Rooms 300/400',wc:'Restroom',doubleExit:'Double Exit',
-  exitTo300:'Exit to Rooms 300/400',exit:'Exit',
+  facultyExit:'Exit to Rooms 300/400',facultyExitTo100:'Exit to Rooms 100/200',wc:'Restroom',doubleExit:'Double Exit',
+  exitTo300:'Exit to Rooms 300/400',exitTo100:'Exit to Rooms 100/200',exit:'Exit',
   room:'Room',right:'on the right',left:'on the left',followSign:'Follow the illuminated sign',
   unknownRoom:'is not confirmed for this corridor; no door was labeled by guesswork.',
-  unknownFloor:'This is a schematic corridor; room numbers on this floor are unconfirmed.',
+  unknownFloor:'Full corridor layout ready (restroom, lobby, double exit); door room numbers are pending confirmation.',
   knownStatus:'Right side: 102 → 128 · left side: 170 → 132',
   turnLeft:'Turn left',turnRight:'Turn right',backStep:'Move back',forwardStep:'Move forward'
  }
@@ -104,29 +107,30 @@ document.getElementById('heading').textContent=ct('heading');
 document.getElementById('floorName').textContent=ct('rooms')+' '+floor.number+' — '+ct(floor.level)+' · '+ct(floor.block)+' · '+ct('model');
 document.getElementById('back').textContent=ct('back');
 document.getElementById('walk').textContent=ct('startWalk');
-document.getElementById('help').textContent=ct(floorId==='bAa'?'knownHelp':'unknownHelp');
+document.getElementById('help').textContent=floorId==='bAa'?ct('knownHelp'):ct('corridorHelp').replace('{floor}',floor.number);
 const languageSelector=document.getElementById('languageSelector');
 languageSelector.value=language;languageSelector.setAttribute('aria-label',language==='ar'?'اللغة':language==='fr'?'Langue':'Language');
 languageSelector.onchange=event=>{params.set('lang',event.target.value);try{localStorage.setItem('usthbLanguage',event.target.value)}catch(e){}const pageUrl=new URL(location.href);pageUrl.searchParams.set('lang',event.target.value);history.replaceState(null,'',pageUrl);location.reload()};
 const moveLabels={turnLeft:'turnLeft',turnRight:'turnRight',back:'backStep',forward:'forwardStep'};
 document.querySelectorAll('[data-turn]').forEach(button=>button.setAttribute('aria-label',ct(Number(button.dataset.turn)<0?'turnLeft':'turnRight')));
 document.querySelectorAll('[data-move]').forEach(button=>button.setAttribute('aria-label',ct(moveLabels[button.dataset.move])));
-const known=floorId==='bAa';
-const rightNumbers=known?Array.from({length:14},(_,i)=>102+i*2):Array(10).fill(null);
-const leftNumbers=known?Array.from({length:20},(_,i)=>170-i*2):Array(10).fill(null);
+const known=floorId==='bAa',fullCorridor=Boolean(floorInfo[floorId]),isBlockB=floorId==='bBa'||floorId==='bBb';
+const sideExitText=ct(isBlockB?'facultyExitTo100':'facultyExit'),sideExitStatus=ct(isBlockB?'exitTo100':'exitTo300');
+const rightNumbers=known?Array.from({length:14},(_,i)=>102+i*2):Array(14).fill(null);
+const leftNumbers=known?Array.from({length:20},(_,i)=>170-i*2):Array(20).fill(null);
 const doorStep=3.4,doorStart=7,doorCount=Math.max(rightNumbers.length,leftNumbers.length);
-const roomEnd=doorStart+(doorCount-1)*doorStep,corridorLength=roomEnd+doorStep,endExitZ=corridorLength,lobbyStart=known?roomEnd+1.4:endExitZ;
+const roomEnd=doorStart+(doorCount-1)*doorStep,corridorLength=roomEnd+doorStep,endExitZ=corridorLength,lobbyStart=fullCorridor?roomEnd+1.4:endExitZ;
 const exitGapIndex=Math.floor((doorCount-1)*.25),featureGapStart=doorStart+exitGapIndex*doorStep+.82,wcDoorWidth=.74,wcFrameHalf=wcDoorWidth/2+.07,wcZ=featureGapStart+wcFrameHalf+1.15,exitOpeningHalf=2.5,facultyExitZ=wcZ+wcFrameHalf+exitOpeningHalf+.6,postExitRoomIndex=exitGapIndex+1,rightPostExitStartZ=facultyExitZ+exitOpeningHalf+doorStep,rightPostExitStep=4.4;
 const doors=[];
 function addDoorRow(side,numbers){
  numbers.forEach((code,i)=>{
-  const z=known&&side==='right'&&i>=postExitRoomIndex?rightPostExitStartZ+(i-postExitRoomIndex)*rightPostExitStep:doorStart+i*doorStep;
+  const z=fullCorridor&&side==='right'&&i>=postExitRoomIndex?rightPostExitStartZ+(i-postExitRoomIndex)*rightPostExitStep:doorStart+i*doorStep;
   doors.push({side,code,z,panel:null,plaque:null})
  })
 }
 addDoorRow('right',rightNumbers);addDoorRow('left',leftNumbers);
-const wallFeatures=known?[
- {side:'right',z:facultyExitZ,label:ct('facultyExit'),lobby:true,openingHalf:exitOpeningHalf},
+const wallFeatures=fullCorridor?[
+ {side:'right',z:facultyExitZ,label:sideExitText,lobby:true,openingHalf:exitOpeningHalf},
  {side:'right',z:wcZ,label:ct('wc'),openingHalf:wcFrameHalf,doorWidth:wcDoorWidth,plaqueWidth:.82}
 ]:[];
 const scene=new THREE.Scene();scene.background=new THREE.Color(0xd8d8d2);scene.fog=new THREE.Fog(0xd8d8d2,35,corridorLength+30);
@@ -139,7 +143,7 @@ scene.add(new THREE.HemisphereLight(0xfff8ee,0x77766f,1.15));
 const light=new THREE.DirectionalLight(0xffeed6,1.05);light.position.set(-5,9,8);light.castShadow=true;scene.add(light);
 const floorMat=new THREE.MeshStandardMaterial({color:0xb8b5aa,roughness:.92}),wallMat=new THREE.MeshStandardMaterial({color:0xf0eee8,roughness:.95}),lowerWallMat=new THREE.MeshStandardMaterial({color:0x77797b,roughness:.95}),ceilingMat=new THREE.MeshStandardMaterial({color:0xf5f2ea,roughness:1});
 const doorMat=new THREE.MeshStandardMaterial({color:0x70472f,roughness:.82}),frameMat=new THREE.MeshStandardMaterial({color:0xc2b9a7,roughness:.9}),accentMat=new THREE.MeshStandardMaterial({color:0x9b835f,roughness:.8});
-const width=6.4,height=3.35,wallX=width/2,lobbyWallX=known?wallX+1:wallX;
+const width=6.4,height=3.35,wallX=width/2,lobbyWallX=fullCorridor?wallX+1:wallX;
 function sideSign(side){return side==='right'?-1:1}
 function box(w,h,d,material,x,y,z,cast=true){
  const mesh=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),material);mesh.position.set(x,y,z);mesh.castShadow=cast;mesh.receiveShadow=true;scene.add(mesh);return mesh
@@ -151,7 +155,7 @@ function wallStack(w,d,x,z){
 }
 box(width,.22,corridorLength+18,floorMat,0,-.12,corridorLength/2-2,false);
 box(width,.16,corridorLength+18,ceilingMat,0,height,corridorLength/2-2,false);
-if(known){
+if(fullCorridor){
  const lobbyDepth=endExitZ-lobbyStart,lobbyCenter=(lobbyStart+endExitZ)/2;
  for(const side of [-1,1]){
   box(lobbyWallX-wallX,.22,lobbyDepth,floorMat,side*(wallX+(lobbyWallX-wallX)/2),-.12,lobbyCenter,false);
@@ -209,7 +213,7 @@ function addDoubleExit(){
  makePlaque(ct('doubleExit'),0,2.78,endExitZ-.15,2.15,.62);
  box(totalWidth,.16,.3,frameMat,0,.08,endExitZ-.13,false)
 }
-if(known)addDoubleExit();
+if(fullCorridor)addDoubleExit();
 for(let z=3;z<endExitZ;z+=10){
  const lamp=box(1.25,.12,.48,new THREE.MeshStandardMaterial({color:0xfff6d8,emissive:0xffe6a8,emissiveIntensity:.75}),0,height-.15,z,false);
  lamp.castShadow=false
@@ -221,7 +225,7 @@ function sign(text,x,y,z,w=4.2,h=1.05){
  sprite.position.set(x,y,z);sprite.scale.set(w,h,1);scene.add(sprite)
 }
 let exitPathEndX=-wallX,exitBranchWidth=0;
-if(known){
+if(fullCorridor){
  const branchLength=4.2,branchWidth=5.2,branchCenterX=-wallX-branchLength/2,exitDoorWidth=4.2;
  exitBranchWidth=branchWidth;exitPathEndX=-wallX-branchLength;
  box(branchLength,.22,branchWidth,floorMat,branchCenterX,-.12,facultyExitZ,false);
@@ -233,14 +237,14 @@ if(known){
  wallStack(.18,backWallWidth,exitPathEndX,facultyExitZ+exitDoorWidth/2+backWallWidth/2);
  box(.18,.72,exitDoorWidth,wallMat,exitPathEndX,height-.36,facultyExitZ);
  const exitDoor=box(.12,2.18,exitDoorWidth,doorMat,doorX,1.09,facultyExitZ);
- const exitInfo={code:null,label:ct('exitTo300'),side:'forward'};
+ const exitInfo={code:null,label:sideExitStatus,side:'forward'};
  exitDoor.userData.door=exitInfo;doorHits.push(exitDoor);
  const jambZ=exitDoorWidth/2+.07;
  box(.16,2.35,.1,frameMat,doorX,1.175,facultyExitZ-jambZ,false);
  box(.16,2.35,.1,frameMat,doorX,1.175,facultyExitZ+jambZ,false);
  box(.16,.16,exitDoorWidth+.22,frameMat,doorX,2.29,facultyExitZ,false);
  box(.08,.2,.08,accentMat,doorX-.08,1.05,facultyExitZ+exitDoorWidth*.3,false);
- makePlaque(ct('facultyExit'),exitPathEndX-.1,2.58,facultyExitZ,2.2,.53,true);
+ makePlaque(sideExitText,exitPathEndX-.1,2.58,facultyExitZ,2.2,.53,true);
  makePlaque(ct('exit'),sideSign('right')*(wallX-.02),3.08,facultyExitZ,1.4,.48)
 }
 sign(ct('entranceCorridor'),0,2.65,-4.65);
@@ -289,8 +293,8 @@ renderer.domElement.addEventListener('pointerdown',e=>{
  const hit=raycaster.intersectObjects(doorHits,false)[0];if(hit&&hit.object.userData.door){const d=hit.object.userData.door;showStatus(d.code==null?d.label:ct('room')+' '+d.code+' — '+(d.side==='right'?ct('right'):ct('left')))}
 });
 function clampPosition(p){
- const inFacultyConnector=known&&p.x<=-wallX+.5&&p.x>=exitPathEndX-.6&&Math.abs(p.z-facultyExitZ)<=exitBranchWidth/2;
- const lateralLimit=inFacultyConnector?wallX+4.5:known&&p.z>=lobbyStart?3.05:2.05;
+ const inFacultyConnector=fullCorridor&&p.x<=-wallX+.5&&p.x>=exitPathEndX-.6&&Math.abs(p.z-facultyExitZ)<=exitBranchWidth/2;
+ const lateralLimit=inFacultyConnector?wallX+4.5:fullCorridor&&p.z>=lobbyStart?3.05:2.05;
  p.x=THREE.MathUtils.clamp(p.x,-lateralLimit,lateralLimit);p.z=THREE.MathUtils.clamp(p.z,-4.2,corridorLength+5);p.y=eyeHeight
 }
 let previous=performance.now();
