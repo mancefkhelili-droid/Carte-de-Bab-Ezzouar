@@ -22,24 +22,28 @@ const bFeatures=d.buildings.filter(f=>!/^14420080(5[5-9]|6\d|7[1-4])$/.test(f.id
  return{type:'Feature',properties:{id:f.id,name:f.n||(Number(f.id)>=1442634336&&Number(f.id)<=1442634377?'مبنى قاعات الماستر':''),b:f.b||0,h:isPlinth?0.2:Math.max(2,f.h||6),col:buildingColor(f)},geometry:{type:'Polygon',coordinates:[ring,...holes]}};
 });
 
-const roadFeatures=d.roads.filter(r=>!/futur/i.test(r.n||'')).map(r=>({
+const roadFeatures=d.roads.map(r=>({
  type:'Feature',properties:{w:r.w||4,drive:/primary|secondary|tertiary|residential|service|unclassified/.test(r.t)},
  geometry:{type:'LineString',coordinates:r.p.map(toLngLat)}
 }));
 
 const waterFeatures=d.water.map(w=>{const r=w.p.map(toLngLat);r.push(r[0]);return{type:'Feature',properties:{name:w.n||''},geometry:{type:'Polygon',coordinates:[r]}}});
 const campusRing=d.campus.map(toLngLat);campusRing.push(campusRing[0]);
-
+const stadiumRing=[
+ [-317.8,103.4],[-361.9,36.9],[-366.2,33.5],[-372.6,31.6],[-379.9,31.7],[-386.6,32.9],[-392.7,34.7],[-398.7,37.9],[-405.7,41.9],[-410.7,45.2],[-416.1,49.7],[-420.5,53.8],[-424.9,58.9],[-428.1,63.3],[-430.8,68.7],[-431.7,73.0],[-431.6,77.4],[-431.0,79.9],[-430.2,82.2],[-387.4,146.6],[-384.9,149.5],[-381.8,152.0],[-378.8,153.4],[-375.2,154.6],[-371.6,154.9],[-366.8,154.6],[-361.8,153.6],[-355.7,151.5],[-348.7,148.5],[-342.9,145.3],[-337.7,142.0],[-332.6,137.8],[-328.4,133.8],[-324.6,129.6],[-320.8,124.9],[-318.0,120.6],[-316.5,117.4],[-315.7,113.5],[-315.8,110.2],[-316.6,106.5],[-317.8,103.4]
+].map(toLngLat);
 const map=new maplibregl.Map({
  container:'map',
  style:{version:8,sources:{
   campus:{type:'geojson',data:{type:'Feature',geometry:{type:'Polygon',coordinates:[campusRing]}}},
+  stadium:{type:'geojson',data:{type:'Feature',properties:{name:'Terrain football de l\'USTHB'},geometry:{type:'Polygon',coordinates:[stadiumRing]}}},
   water:{type:'geojson',data:{type:'FeatureCollection',features:waterFeatures}},
   roads:{type:'geojson',data:{type:'FeatureCollection',features:roadFeatures}},
   buildings:{type:'geojson',data:{type:'FeatureCollection',features:bFeatures}}
  },layers:[
   {id:'bg',type:'background',paint:{'background-color':'#e4ded1'}},
   {id:'campus-fill',type:'fill',source:'campus',paint:{'fill-color':'#dbe0cf'}},
+  {id:'stadium-fill',type:'fill',source:'stadium',paint:{'fill-color':'#76944e','fill-outline-color':'#b5654a'}},
   {id:'water-fill',type:'fill',source:'water',paint:{'fill-color':'#4b7d8a'}},
   {id:'roads-walk',type:'line',source:'roads',filter:['!',['get','drive']],paint:{'line-color':'#cfc8b8','line-width':2.5}},
   {id:'roads-drive',type:'line',source:'roads',filter:['get','drive'],paint:{'line-color':'#68706d','line-width':5}},

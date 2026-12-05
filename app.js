@@ -869,19 +869,30 @@ addOsmParking('pk-nw',-190,-335,44,24,-.6,'موقف سيارات رئاسة ال
 addOsmParking('pk-ne',625,-425,52,26,.65,'موقف سيارات الكليات الشمالية — الرياضيات والإعلام الآلي.');
 addOsmParking('pk-se',335,160,42,24,-.55,'موقف سيارات الأرشيف وCEIL والعيادة.');
 {
- const sx=-315,sz=235,sw=82,sd=116,g=new THREE.Group();
- const rr=(s,w,d,r)=>{const a=w/2,b=d/2;s.moveTo(-a+r,-b);s.lineTo(a-r,-b);s.quadraticCurveTo(a,-b,a,-b+r);s.lineTo(a,b-r);s.quadraticCurveTo(a,b,a-r,b);s.lineTo(-a+r,b);s.quadraticCurveTo(-a,b,-a,b-r);s.lineTo(-a,-b+r);s.quadraticCurveTo(-a,-b,-a+r,-b)};
- const base=new THREE.Mesh(new THREE.BoxGeometry(sw,.26,sd),mat(0x76944e,.95));base.position.y=.15;base.receiveShadow=true;g.add(base);
- const sh=new THREE.Shape();rr(sh,78,110,34);const hole=new THREE.Path();rr(hole,64,96,24);sh.holes.push(hole);
- const tg=new THREE.ExtrudeGeometry(sh,{depth:.12,bevelEnabled:false});tg.rotateX(-Math.PI/2);
- const tr=new THREE.Mesh(tg,mat(0xb5654a,.95));tr.position.y=.3;tr.receiveShadow=true;g.add(tr);
- const pitch=new THREE.Mesh(new THREE.BoxGeometry(62,.14,82),mat(0x4b943a,.95));pitch.position.y=.3;pitch.receiveShadow=true;g.add(pitch);
- const lineMat=mat(0xfaf8f2,.9),mid=new THREE.Mesh(new THREE.BoxGeometry(58,.04,.45),lineMat);mid.position.y=.39;g.add(mid);
- g.position.set(sx,0,sz);g.rotation.y=-.58;scene.add(g);
- addedGroundBoxes.push({x:sx,z:sz,r:65});
+ const [originLon,originLat]=mapData.origin||[3.1797,36.7117];
+ const stadiumLon=3.175512,stadiumLat=36.71085774;
+ const sx=(stadiumLon-originLon)*111320*Math.cos(originLat*Math.PI/180),sz=-(stadiumLat-originLat)*110574;
+ const sw=70,sd=109,rotation=.657,pitchWidth=48,pitchLength=84,g=new THREE.Group();
+ const stadiumOutline=[
+  [-317.8,103.4],[-361.9,36.9],[-366.2,33.5],[-372.6,31.6],[-379.9,31.7],[-386.6,32.9],[-392.7,34.7],[-398.7,37.9],[-405.7,41.9],[-410.7,45.2],[-416.1,49.7],[-420.5,53.8],[-424.9,58.9],[-428.1,63.3],[-430.8,68.7],[-431.7,73.0],[-431.6,77.4],[-431.0,79.9],[-430.2,82.2],[-387.4,146.6],[-384.9,149.5],[-381.8,152.0],[-378.8,153.4],[-375.2,154.6],[-371.6,154.9],[-366.8,154.6],[-361.8,153.6],[-355.7,151.5],[-348.7,148.5],[-342.9,145.3],[-337.7,142.0],[-332.6,137.8],[-328.4,133.8],[-324.6,129.6],[-320.8,124.9],[-318.0,120.6],[-316.5,117.4],[-315.7,113.5],[-315.8,110.2],[-316.6,106.5],[-317.8,103.4]
+ ];
+ const baseShape=new THREE.Shape();
+ stadiumOutline.forEach((p,i)=>{
+  const x=p[0]-sx,y=-(p[1]-sz);
+  i?baseShape.lineTo(x,y):baseShape.moveTo(x,y);
+ });
+ const baseGeometry=new THREE.ShapeGeometry(baseShape);baseGeometry.rotateX(-Math.PI/2);
+ const base=new THREE.Mesh(baseGeometry,mat(0x76944e,.95));base.position.y=.14;base.receiveShadow=true;g.add(base);
+ const pitch=new THREE.Mesh(new THREE.BoxGeometry(pitchWidth,.14,pitchLength),mat(0x4b943a,.95));pitch.position.y=.3;pitch.rotation.y=rotation;pitch.receiveShadow=true;g.add(pitch);
+ const lineMat=mat(0xfaf8f2,.9),mid=new THREE.Mesh(new THREE.BoxGeometry(pitchWidth-4,.04,.45),lineMat);mid.position.y=.39;mid.rotation.y=rotation;g.add(mid);
+ const c=Math.cos(rotation),s=Math.sin(rotation);
+ const pitchCorners=[[-pitchWidth/2,-pitchLength/2],[pitchWidth/2,-pitchLength/2],[pitchWidth/2,pitchLength/2],[-pitchWidth/2,pitchLength/2]]
+  .map(([x,z])=>[sx+x*c+z*s,sz-x*s+z*c]);
+ g.position.set(sx,0,sz);scene.add(g);
+ addedGroundBoxes.push({x:sx,z:sz,r:58});
  const footItem=buildings.find(b=>b.id==='terrain-foot');
  if(footItem){
-  Object.assign(footItem,{x:sx,z:sz,desc:'ملعب كرة القدم بملعب صلاح جبائيلي ومضمار ألعاب القوى.',mapFeatures:[{mesh:pitch,meshes:[pitch],p:[[sx-40,sz-55],[sx+40,sz-55],[sx+40,sz+55],[sx-40,sz+55]]}],group:{traverse:fn=>fn(pitch)},label:label(footItem.name,sx,sz,4,1.25)});
+  Object.assign(footItem,{x:sx,z:sz,desc:'ملعب كرة القدم بملعب صلاح جبائيلي ومضمار ألعاب القوى.',mapFeatures:[{mesh:pitch,meshes:[pitch],p:pitchCorners}],group:{traverse:fn=>fn(pitch)},label:label(footItem.name,sx,sz,4,1.25)});
   pitch.userData.mapItem=footItem;base.userData.mapItem=footItem;actualMeshes.push(pitch,base);
  }
 }
@@ -992,7 +1003,6 @@ mapData.buildings.forEach(f=>{if(f.item&&tpBlockIds.has(f.item.id)){f.mesh.mater
 const roadTypes=new Set(['primary','primary_link','secondary','secondary_link','tertiary','tertiary_link','residential','unclassified','service','busway','track','living_street']);
 const roadBuffers={walk:{positions:[],indices:[],uvs:[]},drive:{positions:[],indices:[],uvs:[]}};
 mapData.roads.forEach(r=>{
- if(/futur/i.test(r.n||''))return;
  const walk=!roadTypes.has(r.t),buffer=roadBuffers[walk?'walk':'drive'];
  for(let i=1;i<r.p.length;i++){
   const a=r.p[i-1],b=r.p[i],length=Math.hypot(b[0]-a[0],b[1]-a[1]);

@@ -6,6 +6,9 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; worker-src blob: 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>USTHB — خريطة الحرم الجامعي (MapLibre 3D)</title>
 <link href="vendor/maplibre/maplibre-gl.css" rel="stylesheet">
+<link rel="manifest" href="./manifest.json">
+<meta name="theme-color" content="#3d6755">
+<link rel="apple-touch-icon" href="./icon-192.png">
 <style>
 :root{--ink:#28312f;--muted:#6e746c;--glass:rgba(250,247,239,.96);--green:#3d6755;--mint:#e2eadc}
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;font-family:Inter,"Segoe UI",Tahoma,Arial,sans-serif;color:var(--ink);background:#e9e3d7}
@@ -43,6 +46,7 @@
 </div>
 <script src="vendor/maplibre/maplibre-gl.js"></script>
 <script src="usthb-map-data.js"></script>
-<script src="maplibre-app.js"></script>
+<script src="maplibre-app.js?v=10"></script>
+<script src="pwa-register.js"></script>
 </body>
 </html>
